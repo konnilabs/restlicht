@@ -1,0 +1,11 @@
+{
+  browser: 'WebKit 27.2',
+  offline: false,
+  maps: [],
+  checks: [
+    'Katalogfehler und Klassiker',
+    'Dateiintegrität',
+    'Nur gewählte Karte geladen',
+    'GLB-Download beim Themenwechsel abgebrochen'
+  ]
+}

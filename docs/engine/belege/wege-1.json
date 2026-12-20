@@ -1,0 +1,421 @@
+{
+  "browser": "161.0.8219.4",
+  "viewport": {
+    "width": 640,
+    "height": 420
+  },
+  "source": ".tmp/extract/phase1",
+  "stepMs": 83.33333333,
+  "quality": "Sparsam",
+  "sound": false,
+  "serviceWorkers": "block",
+  "reloaded": true,
+  "results": [
+    {
+      "id": "office",
+      "seed": 2117,
+      "version": 2,
+      "start": {
+        "x": 9,
+        "z": 22.7,
+        "yaw": 0,
+        "pitch": -0.045,
+        "crouch": 0
+      },
+      "exit": {
+        "x": 17.5,
+        "z": 1.1,
+        "yaw": 0,
+        "pitch": 0,
+        "crouch": 0
+      },
+      "beforeGoal": {
+        "x": 17.542590105242247,
+        "z": 1.2303013751633836,
+        "yaw": -0.5195129497816631,
+        "pitch": -0.045,
+        "crouch": 0
+      },
+      "key": "restlicht:best:office:2117:2",
+      "ms": 15583.333332709968,
+      "score": "00:15,58",
+      "writes": 1,
+      "frames": 188,
+      "metresBeforeGoal": 38.74919951884752,
+      "longestStep": 0.25833333333333797,
+      "retry": {
+        "slower": "00:16,66",
+        "maps": 1,
+        "writes": 0
+      }
+    },
+    {
+      "id": "airport",
+      "seed": 542,
+      "version": 2,
+      "start": {
+        "x": 21,
+        "z": 35.9,
+        "yaw": -0.14,
+        "pitch": -0.035,
+        "crouch": 0
+      },
+      "exit": {
+        "x": 4,
+        "z": 1.2,
+        "yaw": 0,
+        "pitch": 0,
+        "crouch": 0
+      },
+      "beforeGoal": {
+        "x": 3.939854151493678,
+        "z": 1.3919289014358691,
+        "yaw": 0.7145729806364771,
+        "pitch": -0.035,
+        "crouch": 0
+      },
+      "key": "restlicht:best:airport:542:2",
+      "ms": 18499.999999260748,
+      "score": "00:18,49",
+      "writes": 1,
+      "frames": 223,
+      "metresBeforeGoal": 52.65754812021416,
+      "longestStep": 0.2583333333333405
+    },
+    {
+      "id": "tunnels",
+      "seed": 208,
+      "version": 2,
+      "start": {
+        "x": 19.95,
+        "z": 30.28,
+        "yaw": 0,
+        "pitch": -0.055,
+        "crouch": 0
+      },
+      "exit": {
+        "x": 1.65,
+        "z": 1.23,
+        "yaw": 0,
+        "pitch": 0,
+        "crouch": 0
+      },
+      "beforeGoal": {
+        "x": 1.6258263454691229,
+        "z": 1.4300955404305526,
+        "yaw": 0.31085156240832323,
+        "pitch": -0.055,
+        "crouch": 0
+      },
+      "key": "restlicht:best:tunnels:208:2",
+      "ms": 22416.666665770048,
+      "score": "00:22,41",
+      "writes": 1,
+      "frames": 270,
+      "metresBeforeGoal": 57.398458282529155,
+      "longestStep": 0.2583333333333489
+    },
+    {
+      "id": "office-01",
+      "seed": 387349,
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 11.25,
+        "yaw": 0,
+        "z": 41.25
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 48.75,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "beforeGoal": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 48.315955991118265,
+        "yaw": 0.009016436743246098,
+        "z": 1.2060247234056964
+      },
+      "key": "restlicht:best:campaign:office-01:6a6bdda249472b32",
+      "ms": 42083.33333164803,
+      "score": "00:42,08",
+      "writes": 1,
+      "frames": 506,
+      "metresBeforeGoal": 120.67307133001954,
+      "longestStep": 0.25833333333334685,
+      "retry": {
+        "slower": "00:43,50",
+        "maps": 1,
+        "writes": 0
+      }
+    },
+    {
+      "id": "office-02",
+      "seed": 387296,
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 11.25,
+        "yaw": 0,
+        "z": 48.75
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 48.75,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "beforeGoal": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 48.254291863747056,
+        "yaw": -0.9555110085360933,
+        "z": 1.142909528657146
+      },
+      "key": "restlicht:best:campaign:office-02:e24f8320f1d124cb",
+      "ms": 51083.333331287606,
+      "score": "00:51,08",
+      "writes": 1,
+      "frames": 614,
+      "metresBeforeGoal": 139.72312951158358,
+      "longestStep": 0.25833333333335184
+    },
+    {
+      "id": "office-03",
+      "seed": 387341,
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 11.25,
+        "yaw": 0,
+        "z": 56.25
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 56.25,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "beforeGoal": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 56.69668288878354,
+        "yaw": 0.8077504650792854,
+        "z": 1.1111719455405056
+      },
+      "key": "restlicht:best:campaign:office-03:237614f6d84bc9b0",
+      "ms": 60333.33333091717,
+      "score": "01:00,33",
+      "writes": 1,
+      "frames": 725,
+      "metresBeforeGoal": 162.24796653987875,
+      "longestStep": 0.2583333333333543
+    },
+    {
+      "id": "airport-01",
+      "seed": 387332,
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 5,
+        "yaw": 0,
+        "z": 75
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 75,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "beforeGoal": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 74.94732069011394,
+        "yaw": -1.1146609053715897,
+        "z": 1.1258468258007472
+      },
+      "key": "restlicht:best:campaign:airport-01:c6f8bd6f81727c84",
+      "ms": 95999.9999961555,
+      "score": "01:35,99",
+      "writes": 1,
+      "frames": 1153,
+      "metresBeforeGoal": 267.473121502723,
+      "longestStep": 0.2583333333333884
+    },
+    {
+      "id": "airport-02",
+      "seed": 387297,
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 15,
+        "yaw": -1.570796,
+        "z": 85
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 95,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "beforeGoal": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 95.86982091798355,
+        "yaw": -0.003406569950072747,
+        "z": 1.1525693957111904
+      },
+      "key": "restlicht:best:campaign:airport-02:0185f8dd5afc8a01",
+      "ms": 111333.33332887478,
+      "score": "01:51,33",
+      "writes": 1,
+      "frames": 1337,
+      "metresBeforeGoal": 311.3573127574546,
+      "longestStep": 0.2583333333333961
+    },
+    {
+      "id": "airport-03",
+      "seed": 387340,
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 15,
+        "yaw": 1.570796,
+        "z": 95
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 115,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "beforeGoal": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 114.53606867153651,
+        "yaw": -0.971032711141279,
+        "z": 1.1197829486648132
+      },
+      "key": "restlicht:best:campaign:airport-03:9594ac2ae4703d08",
+      "ms": 135249.99999458366,
+      "score": "02:15,24",
+      "writes": 1,
+      "frames": 1624,
+      "metresBeforeGoal": 382.2590077236925,
+      "longestStep": 0.2583333333334025
+    },
+    {
+      "id": "tunnels-01",
+      "seed": 387354,
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 3,
+        "yaw": -1.570796,
+        "z": 69
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 75,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "beforeGoal": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 74.54671400048841,
+        "yaw": -0.8517545144578705,
+        "z": 1.1160069661820076
+      },
+      "key": "restlicht:best:campaign:tunnels-01:9a63fd7a80160316",
+      "ms": 169749.99999320204,
+      "score": "02:49,74",
+      "writes": 1,
+      "frames": 2038,
+      "metresBeforeGoal": 435.51309997245824,
+      "longestStep": 0.2583333333322573
+    },
+    {
+      "id": "tunnels-02",
+      "seed": 387339,
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 3,
+        "yaw": 0,
+        "z": 81
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 87,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "beforeGoal": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 86.51388814500176,
+        "yaw": -0.8496218999515035,
+        "z": 1.1449348801353736
+      },
+      "key": "restlicht:best:campaign:tunnels-02:7eeed3f8e96a0dcf",
+      "ms": 206666.6666583903,
+      "score": "03:26,66",
+      "writes": 1,
+      "frames": 2481,
+      "metresBeforeGoal": 528.0169523796254,
+      "longestStep": 0.25833333333264896
+    },
+    {
+      "id": "tunnels-03",
+      "seed": 387295,
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 9,
+        "yaw": 0,
+        "z": 87
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 111,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "beforeGoal": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 110.56526609920921,
+        "yaw": 0.031325105144378786,
+        "z": 1.1084919139913318
+      },
+      "key": "restlicht:best:campaign:tunnels-03:38102a4db6acb23b",
+      "ms": 246833.33332344843,
+      "score": "04:06,83",
+      "writes": 1,
+      "frames": 2963,
+      "metresBeforeGoal": 635.4479614954994,
+      "longestStep": 0.25833333333274
+    }
+  ]
+}

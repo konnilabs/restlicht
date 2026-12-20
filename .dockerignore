@@ -1,0 +1,16 @@
+*
+!package.json
+!package-lock.json
+!tsconfig*.json
+!vite*.config.ts
+!index.html
+!nginx.conf
+!sdk/
+!.sdk/
+!src/
+!engine/
+!arcade/
+!public/
+!tests/
+!tools/
+**/.DS_Store

@@ -1,0 +1,194 @@
+diff --git a/arcade/README.md b/arcade/README.md
+index b644679..4c48078 100644
+--- a/arcade/README.md
++++ b/arcade/README.md
+@@ -21,4 +21,4 @@ Nach beiden Builds prüft `node tools/arcade-browser.mjs` die Produktionsdateien
+ 
+ 1. Tastaturereignisse setzen gehaltene Werte mit `rt.hold`. Ein Tipp übergibt mit `rt.action` die Zielkoordinaten. Pause, Fortsetzen und Neustart nehmen über `rt.control` auch im Stillstand Befehle entgegen.
+ 2. [Round.step](round.ts) bewegt die Kugel im festen Zeitschritt und zählt eingesammelte Kristalle. [board.ts](board.ts) zeichnet die Runde mit `ThreeSurface` aus `@engine/three`. Alle Formen entstehen lokal in THREE.js.
+-3. [hud.ts](hud.ts) bindet über `@engine/xtend` nur Punktzahl und Pausenstatus. Klicks senden dieselben Steuerbefehle wie die Tastatur. Für die zweite Fassung löst Vite den Import `./hud` vor dem Bündeln auf [bare.ts](bare.ts) auf. Dieser Einstieg benötigt weder XTend noch die HUD-Styles.
++3. [hud.ts](hud.ts) bindet über `@engine/xtend` nur Punktzahl und Pausenstatus. Klicks senden dieselben Steuerbefehle wie die Tastatur. Für die zweite Fassung löst Vite den Import `@arcade/hud` vor dem Bündeln auf [bare.ts](bare.ts) auf. Dieser Einstieg benötigt weder XTend noch die HUD-Styles.
+diff --git a/engine/browser/index.ts b/engine/browser/index.ts
+index 3ad0390..9d526f8 100644
+--- a/engine/browser/index.ts
++++ b/engine/browser/index.ts
+@@ -1,8 +1,13 @@
+ /** One request at a time, including while paused (menus, telemetry, previews). */
+ export function frames(target: { frame(now: number): void }) {
++  const waiting = new Map<() => void, number>()
+   let request: number | undefined
+   function loop(now: number) {
+     request = requestAnimationFrame(loop)
++    for (const [done, remaining] of waiting) {
++      if (remaining === 1) done()
++      else waiting.set(done, remaining - 1)
++    }
+     target.frame(now)
+   }
+   return {
+@@ -10,12 +15,26 @@ export function frames(target: { frame(now: number): void }) {
+     get active() {
+       return Number(request !== undefined)
+     },
++    // Let a loading screen paint without creating a second chain of frame callbacks.
++    afterPaint(signal: AbortSignal) {
++      return new Promise<void>((resolve) => {
++        if (signal.aborted || request === undefined) return resolve()
++        const finish = () => {
++          signal.removeEventListener('abort', finish)
++          waiting.delete(finish)
++          resolve()
++        }
++        waiting.set(finish, 2)
++        signal.addEventListener('abort', finish, { once: true })
++      })
++    },
+     start() {
+       request = requestAnimationFrame(loop)
+     },
+     dispose() {
+       if (request !== undefined) cancelAnimationFrame(request)
+       request = undefined
++      for (const finish of waiting.keys()) finish()
+     },
+   }
+ }
+diff --git a/src/input.ts b/src/input.ts
+index 21b5b3b..d1caee0 100644
+--- a/src/input.ts
++++ b/src/input.ts
+@@ -1,7 +1,16 @@
+ import type { Runtime } from '@engine/core'
+ import type { Command, Game } from './sim'
+ 
+-export type Control = 'tour' | 'stats' | 'map' | 'pause' | 'resume'
++export type Control =
++  | 'tour'
++  | 'stats'
++  | 'map'
++  | 'pause'
++  | 'resume'
++  | 'restart'
++  | 'menu'
++  | 'next'
++  | { select: number }
+ export type GameRuntime = Runtime<'crouch', 'forward' | 'right' | 'turn' | 'crouch', 'lookX' | 'lookY', Control>
+ 
+ export function sample(runtime: GameRuntime, input: Command) {
+diff --git a/src/main.ts b/src/main.ts
+index 27a6f0e..25e7aab 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -75,7 +75,20 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+     .catch((error) => console.warn('Offline-Modus nicht verfügbar', error))
+ }
+ function control(command: Control) {
+-  const handlers = { stats: toggleStats, tour: toggleTour, map: toggleMap, pause, resume }
++  if (typeof command === 'object') return void start(command.select)
++  const handlers = {
++    stats: toggleStats,
++    tour: toggleTour,
++    map: toggleMap,
++    pause,
++    resume,
++    restart: () => void start(ui.get().index),
++    next: () => void start(ui.get().index + 1),
++    menu: () => {
++      reset()
++      ui.menu()
++    },
++  }
+   handlers[command]()
+ }
+ function toggleStats() {
+@@ -118,7 +131,7 @@ function pause() {
+   if (tour) {
+     tour = null
+     view?.resetGait()
+-    view?.render(game.pose, performance.now())
++    resized = true
+   }
+   monitor.reset()
+   runtime.pause()
+@@ -162,7 +175,7 @@ async function start(index: number) {
+   try {
+     const [selected] = await Promise.all([
+       entry ? loadSelected(entry, signal) : undefined,
+-      new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
++      host.afterPaint(signal),
+       Promise.allSettled([
+         document.fonts.load('600 24px "Manrope Variable"'),
+         document.fonts.load('500 48px "IBM Plex Mono"'),
+@@ -252,10 +265,10 @@ function connectUI() {
+   ui.listen((a) => {
+     if (!a || ((loading || screen() === 'loading') && a !== 'menu')) return
+     if (screen() === 'menu') {
+-      if (/^level[012]$/.test(a)) return void start(Number(a.at(-1)))
++      if (/^level[012]$/.test(a)) return runtime.control({ select: Number(a.at(-1)) })
+       if (/^theme[012]$/.test(a)) return ui.set({ theme: Number(a.at(-1)) })
+       const selected = ui.get().entries.findIndex((e) => e.id === a)
+-      if (selected !== -1) return void start(levels.length + selected)
++      if (selected !== -1) return runtime.control({ select: levels.length + selected })
+     }
+     switch (a) {
+       case 'reload':
+@@ -270,9 +283,7 @@ function connectUI() {
+         ui.set({ classics: a === 'classics', theme: null })
+         break
+       case 'menu':
+-        reset()
+-        ui.menu()
+-        break
++      case 'next':
+       case 'tour':
+       case 'stats':
+       case 'map':
+@@ -287,10 +298,7 @@ function connectUI() {
+         runtime.action('crouch')
+         break
+       case 'retry':
+-        void start(ui.get().index)
+-        break
+-      case 'next':
+-        void start(ui.get().index + 1)
++        runtime.control('restart')
+         break
+       case 'settings':
+       case 'help':
+@@ -326,8 +334,7 @@ function connectUI() {
+         ui.set({ theme: null })
+       } else if (screen() === 'loading' || screen() === 'error') {
+         e.preventDefault()
+-        reset()
+-        ui.menu()
++        runtime.control('menu')
+       }
+     },
+     { ...listeners, capture: true }
+@@ -464,3 +471,4 @@ runtime.add({
+ runtime.add({ id: 'presentation', dependsOn: ['game'], render: draw })
+ runtime.add(host)
+ runtime.start()
++runtime.pause()
+diff --git a/tools/engine/xtend.mjs b/tools/engine/xtend.mjs
+index 584b251..01e600c 100644
+--- a/tools/engine/xtend.mjs
++++ b/tools/engine/xtend.mjs
+@@ -51,6 +51,8 @@ try {
+       const unchanged = ui.stats()
+       root.firstChild.click()
+       ui.set({ score: 82 })
++      ui.set({ other: { same: false } })
++      if (ui.get().score !== 82 || ui.get().other.same) throw Error('Lost synchronous update')
+       await wait()
+       const changed = root.textContent
+       ui.dispose()
+@@ -69,7 +71,7 @@ try {
+       '81',
+       { subscriptions: 1, publications: 0 },
+       '82',
+-      { subscriptions: 0, publications: 1 },
++      { subscriptions: 0, publications: 2 },
+       '',
+     ])
+   for (const suffix of ['xtend.js', 'xtend-registry.mjs', 'rmt-kernel/dist/scheduler.js'])

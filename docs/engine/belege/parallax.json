@@ -1,0 +1,42 @@
+{
+  "city": {
+    "city-towers": {
+      "tower": {
+        "x": 865,
+        "y": 205
+      },
+      "antenna": {
+        "x": 1087,
+        "y": 410
+      }
+    },
+    "city-step": {
+      "tower": {
+        "x": 855,
+        "y": 205
+      },
+      "antenna": {
+        "x": 1005,
+        "y": 410
+      }
+    },
+    "city-crouch": {
+      "tower": {
+        "x": 855,
+        "y": 199
+      },
+      "antenna": {
+        "x": 1005,
+        "y": 359
+      }
+    }
+  },
+  "tower": {
+    "side": 10,
+    "down": 6
+  },
+  "antenna": {
+    "side": 82,
+    "down": 51
+  }
+}

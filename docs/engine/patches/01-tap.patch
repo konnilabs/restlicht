@@ -1,0 +1,53 @@
+diff --git a/src/input.ts b/src/input.ts
+index d78da11..9c9ea93 100644
+--- a/src/input.ts
++++ b/src/input.ts
+@@ -31,6 +31,7 @@ export function bindInput(canvas: HTMLCanvasElement, controls: Controls) {
+   const controller = new AbortController()
+   const { signal } = controller
+   const held = new Set<string>()
++  const pressed = new Set<string>()
+   const previousTouchAction = canvas.style.touchAction
+   canvas.style.touchAction = 'none'
+   let stick: Contact | null = null,
+@@ -47,6 +48,7 @@ export function bindInput(canvas: HTMLCanvasElement, controls: Controls) {
+ 
+   function reset() {
+     held.clear()
++    pressed.clear()
+     for (const point of [stick, drag]) {
+       if (point && canvas.hasPointerCapture(point.id)) canvas.releasePointerCapture(point.id)
+     }
+@@ -95,7 +97,10 @@ export function bindInput(canvas: HTMLCanvasElement, controls: Controls) {
+         }
+       } else if (moveKeys.has(e.code)) {
+         e.preventDefault()
+-        if (mode === 'play' && !e.repeat) held.add(e.code)
++        if (mode === 'play' && !e.repeat) {
++          held.add(e.code)
++          pressed.add(e.code)
++        }
+       }
+     },
+     { signal }
+@@ -220,7 +225,7 @@ export function bindInput(canvas: HTMLCanvasElement, controls: Controls) {
+   canvas.addEventListener('pointercancel', end, { signal })
+   canvas.addEventListener('lostpointercapture', end, { signal })
+ 
+-  const down = (key: string) => Number(held.has(key))
++  const down = (key: string) => Number(held.has(key) || pressed.has(key))
+   function read(touchCrouch = false): Command {
+     const sensitivity = controls.sensitivity?.() ?? 1
+     const command = {
+@@ -229,8 +234,10 @@ export function bindInput(canvas: HTMLCanvasElement, controls: Controls) {
+       turn: down('ArrowRight') - down('ArrowLeft'),
+       lookX: dx * sensitivity,
+       lookY: dy * sensitivity,
+-      crouch: touchCrouch || held.has('ShiftLeft') || held.has('ShiftRight'),
++      crouch: touchCrouch || !!down('ShiftLeft') || !!down('ShiftRight'),
+     }
++    // The first sample only starts the run. Retain the edge through the first movement step.
++    if (controls.game()?.started) pressed.clear()
+     dx = dy = 0
+     return command
+   }

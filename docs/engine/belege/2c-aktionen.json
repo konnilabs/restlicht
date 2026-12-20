@@ -1,0 +1,119 @@
+{
+  "system": {
+    "browser": "Chromium 161.0.8219.4",
+    "cpu": "Apple M4",
+    "os": "darwin 27.3.0 arm64",
+    "node": "v26.0.0",
+    "dpr": 1
+  },
+  "exact": {
+    "themes": [
+      "theme0",
+      "theme1",
+      "theme2"
+    ],
+    "classics": [
+      "level0",
+      "level1",
+      "level2"
+    ],
+    "office": [
+      "office-01",
+      "office-02",
+      "office-03"
+    ],
+    "start": {
+      "crouch": 0,
+      "pitch": -0.04,
+      "x": 11.25,
+      "yaw": 0,
+      "z": 41.25
+    },
+    "map": {
+      "width": 1838,
+      "height": 1598,
+      "sha": "312cd19631bcff874c9851bff11a735b99387b15b7968190f9afff9e2732b2bc"
+    },
+    "drag": {
+      "crouch": 0,
+      "pitch": -0.10840000000000001,
+      "x": 11.25,
+      "yaw": -0.22799999999999998,
+      "z": 41.25
+    },
+    "audio": [
+      "/audio/office.flac"
+    ],
+    "storage": {
+      "restlicht:best:campaign:office-01:6a6bdda249472b32": "78650",
+      "restlicht:best:office:2117:2": "66120",
+      "restlicht:settings:v1": {
+        "quality": "Sparsam",
+        "calm": true,
+        "fov": 90,
+        "bob": 44,
+        "sensitivity": 1.5,
+        "sound": true,
+        "footsteps": true,
+        "developer": true
+      }
+    },
+    "desktop": [
+      "old records",
+      "settings",
+      "reload",
+      "map starts clock",
+      "repeat M",
+      "5",
+      "HUD map",
+      "zoom",
+      "no map motion",
+      "mouse drag",
+      "pointer lock",
+      "map exits lock",
+      "K",
+      "I",
+      "Escape",
+      "paused inputs discarded",
+      "XTend resume",
+      "retry",
+      "movement starts clock",
+      "blur",
+      "hidden event",
+      "stable canvas",
+      "audio fetch",
+      "menu"
+    ],
+    "mobileStart": {
+      "x": 19.95,
+      "z": 30.28,
+      "yaw": 0,
+      "pitch": -0.055,
+      "crouch": 0
+    },
+    "touchDelta": [
+      0.3624914600295915,
+      -0.12083048667653051
+    ],
+    "touch": [
+      "390x844",
+      "crouch",
+      "stand",
+      "two points",
+      "cancel",
+      "map",
+      "844x390",
+      "pause",
+      "resume"
+    ],
+    "failures": [
+      "catalog 503",
+      "invalid digest",
+      "chair.glb malformed",
+      "retry loaded"
+    ]
+  },
+  "notes": {
+    "resumeDelay": 120
+  }
+}

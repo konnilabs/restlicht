@@ -1,0 +1,126 @@
+diff --git a/engine/xtend/index.ts b/engine/xtend/index.ts
+index 6b90461..712cb3e 100644
+--- a/engine/xtend/index.ts
++++ b/engine/xtend/index.ts
+@@ -41,7 +41,11 @@ export function mount<S extends object>(
+       { id: 'label', type: 'string', initial: '' },
+     ],
+   })
+-  const get = () => store.getState('model')
++  // Kernel publications are deferred. Compose synchronous patches against the
++  // latest submitted projection, never against a stale committed snapshot.
++  let latest = initial
++  let latestLabel = ''
++  const get = () => latest
+   const lifetime = new AbortController()
+   let dirty = true,
+     pending = false,
+@@ -59,7 +63,7 @@ export function mount<S extends object>(
+         if (disposed()) return
+         if (dirty) {
+           dirty = false
+-          const state = get()
++          const state = store.getState('model')
+           const focus = root.contains(document.activeElement) && document.activeElement?.getAttribute('data-act')
+           render(root, descriptor(state))
+           cancelTask(after)
+@@ -97,11 +101,13 @@ export function mount<S extends object>(
+       if (!Object.keys(changed).length) return
+       dirty ||= draw
+       publications++
+-      store.setState('model', { ...state, ...changed })
++      latest = { ...state, ...changed }
++      store.patchState('model', changed as S extends Record<string, unknown> ? Partial<S> : never)
+     },
+     text(label: string) {
+-      if (disposed() || !options.textTarget || store.getState('label') === label) return
++      if (disposed() || !options.textTarget || latestLabel === label) return
+       publications++
++      latestLabel = label
+       store.setState('label', label)
+     },
+     listen(dispatch: (action: string) => void) {
+diff --git a/src/main.ts b/src/main.ts
+index 0a71fe7..27a6f0e 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -367,8 +367,10 @@ type Sample = {
+   stats: ReturnType<View['stats']>
+ }
+ const probe = (window as Window & { restlichtFrame?: (s: Sample) => Command | undefined }).restlichtFrame
++let sampledAt = 0
+ function collect(t: number) {
+   if (!game || !view || document.hidden || (!tour && game.mode !== 'play')) return
++  sampledAt = performance.now()
+   const command = probe?.({
+     id: game.level.campaign?.id ?? game.level.id,
+     index: ui.get().index,
+@@ -389,7 +391,7 @@ function simulate({
+   if (!game || game.mode !== 'play') return
+   const before = game.started
+   for (const action of actions) if (action === 'crouch') toggleCrouch()
+-  game.fixed(
++  const integrated = game.fixed(
+     {
+       forward: held.forward ?? 0,
+       right: held.right ?? 0,
+@@ -398,9 +400,10 @@ function simulate({
+       lookX: deltas.lookX ?? 0,
+       lookY: deltas.lookY ?? 0,
+     },
+-    dt
++    dt,
++    sampledAt
+   )
+-  if (before) input.consumed()
++  if (integrated) input.consumed()
+   if (!before && game.started) ui.game(game)
+ }
+ function draw({ now: t }: Frame) {
+diff --git a/src/sim.ts b/src/sim.ts
+index 8f62a4f..1d2f08c 100644
+--- a/src/sim.ts
++++ b/src/sim.ts
+@@ -182,8 +182,12 @@ export class Game {
+ 
+   // Browser physics uses the engine tick. step() remains the time-sampled entry for
+   // the existing offline route analyzer. Both use the same integrator and scoring.
+-  fixed(input: Command, seconds: number) {
+-    if (this.mode === 'play') this.advance(input, this.started ? seconds : 0, this.now())
++  fixed(input: Command, seconds: number, sampledAt = this.now()) {
++    // All catch-up ticks from the frame that started the clock predate the first input.
++    if (this.mode !== 'play') return false
++    const integrate = this.started && sampledAt > this.since
++    this.advance(input, integrate ? seconds : 0, sampledAt)
++    return integrate
+   }
+ 
+   private advance(input: Command, dt: number, now: number) {
+diff --git a/tests/engine-reference.test.ts b/tests/engine-reference.test.ts
+index bada2ae..2d6c032 100644
+--- a/tests/engine-reference.test.ts
++++ b/tests/engine-reference.test.ts
+@@ -155,3 +155,23 @@ it('uses active wall time for the map, pause, movement and overload on the fixed
+   expect(before - g.pose.z).toBeLessThan(0.26)
+   expect(g.elapsed).toBe(10000)
+ })
++
++it('does not simulate time before the very first movement on a stalled browser frame', () => {
++  let ms = 0
++  const g = new Game(course, null, () => ms)
++  const rt = new Runtime()
++  rt.add({
++    id: 'sim',
++    tick({ dt }) {
++      g.fixed(walk, dt)
++    },
++  })
++  rt.start()
++  rt.frame(0)
++  rt.frame((ms = 500))
++  expect(g.elapsed).toBe(0)
++  expect(g.pose).toEqual(course.start)
++  rt.frame((ms += 50))
++  expect(g.elapsed).toBe(50)
++  expect(course.start.z - g.pose.z).toBeGreaterThan(0)
++})

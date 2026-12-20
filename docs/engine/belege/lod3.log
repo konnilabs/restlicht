@@ -1,0 +1,15 @@
+
+> restlicht@1.0.0 test:lod
+> node tools/levels/lod.mjs
+
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+┌─────────┬───────────┬──────────┬───────┬────────┬───────┬───────────────────┬───────────────────────────────────────────────────────────────┬──────────────┬───────────────┬────────────────┐
+│ (index) │ quality   │ distance │ width │ height │ hdr   │ visiblePrimitives │ materialSlots                                                 │ proxiesDrawn │ changedPixels │ residualPixels │
+├─────────┼───────────┼──────────┼───────┼────────┼───────┼───────────────────┼───────────────────────────────────────────────────────────────┼──────────────┼───────────────┼────────────────┤
+│ 0       │ 'Hoch'    │ 2        │ 1280  │ 720    │ true  │ 4                 │ [ 'DeskFrame', 'DeskLaminate', 'DeskSteel', ... 1 more item ] │ 0            │ 121515        │ 0              │
+│ 1       │ 'Hoch'    │ 12       │ 1280  │ 720    │ true  │ 4                 │ [ 'DeskFrame', 'DeskLaminate', 'DeskSteel', ... 1 more item ] │ 0            │ 1743          │ 0              │
+│ 2       │ 'Hoch'    │ 36       │ 1280  │ 720    │ true  │ 4                 │ [ 'DeskFrame', 'DeskLaminate', 'DeskSteel', ... 1 more item ] │ 0            │ 129           │ 0              │
+│ 3       │ 'Sparsam' │ 2        │ 934   │ 526    │ false │ 4                 │ [ 'DeskFrame', 'DeskLaminate', 'DeskSteel', ... 1 more item ] │ 0            │ 65298         │ 0              │
+│ 4       │ 'Sparsam' │ 12       │ 934   │ 526    │ false │ 4                 │ [ 'DeskFrame', 'DeskLaminate', 'DeskSteel', ... 1 more item ] │ 0            │ 928           │ 0              │
+│ 5       │ 'Sparsam' │ 36       │ 934   │ 526    │ false │ 4                 │ [ 'DeskFrame', 'DeskLaminate', 'DeskSteel', ... 1 more item ] │ 0            │ 112           │ 0              │
+└─────────┴───────────┴──────────┴───────┴────────┴───────┴───────────────────┴───────────────────────────────────────────────────────────────┴──────────────┴───────────────┴────────────────┘

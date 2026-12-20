@@ -1,0 +1,253 @@
+
+> restlicht@1.0.0 test:visual
+> node tools/visual.mjs
+
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+docs/shredder.jpg 305369
+docs/shredder-copy.jpg 343715
+docs/shredder-panel.jpg 198595
+docs/shredder-top.jpg 341022
+docs/shredder-low.jpg 207979
+docs/ceilingvent.jpg 342013
+docs/ceilingvent-copy.jpg 365239
+docs/ceilingvent-glint.jpg 377804
+docs/ceilingvent-screen.jpg 280374
+docs/ceilingvent-low.jpg 403254
+docs/phone.jpg 94113
+docs/phone-wide.jpg 150310
+docs/phone-dial.jpg 96086
+docs/phone-note.jpg 122092
+docs/phone-low.jpg 76581
+docs/pinboard.jpg 321589
+docs/pinboard-hall.jpg 212062
+docs/pinboard-print.jpg 298018
+docs/pinboard-edge.jpg 212385
+docs/pinboard-low.jpg 190195
+docs/office.jpg 279357
+docs/office-2.jpg 300128
+docs/office-low.jpg 212246
+docs/mug.jpg 183349
+docs/mug-top.jpg 193049
+docs/mug-detail.jpg 89338
+docs/mug-rim.jpg 74589
+docs/mug-low.jpg 75450
+docs/notepad.jpg 180085
+docs/notepad-edge.jpg 248483
+docs/notepad-pen.jpg 153526
+docs/notepad-page.jpg 149069
+docs/notepad-low.jpg 131996
+docs/wallclock.jpg 316958
+docs/wallclock-lintel.jpg 314554
+docs/wallclock-face.jpg 136304
+docs/wallclock-side.jpg 157807
+docs/wallclock-low.jpg 200632
+docs/sidedoor.jpg 255837
+docs/sidedoor-east.jpg 229556
+docs/sidedoor-handle.jpg 206615
+docs/sidedoor-vent.jpg 242325
+docs/sidedoor-low.jpg 162286
+docs/partition.jpg 289693
+docs/partition-aisle.jpg 314532
+docs/partition-cap.jpg 331154
+docs/partition-clamp.jpg 293989
+docs/partition-low.jpg 221276
+docs/workstation.jpg 225316
+docs/workstation-crouch.jpg 166011
+docs/plant.jpg 333651
+docs/plant-b.jpg 293770
+docs/plant-close.jpg 282780
+docs/pedestal.jpg 269866
+docs/pedestal-pair.jpg 288548
+docs/pedestal-standing.jpg 339796
+docs/cabinet.jpg 224593
+docs/cabinet-copy.jpg 310454
+docs/city-rail.jpg 256092
+docs/city-canal.jpg 237929
+docs/city-towers.jpg 262349
+docs/city-step.jpg 287414
+docs/city-crouch.jpg 247733
+docs/tray.jpg 181103
+docs/tray-angle.jpg 252076
+docs/tray-room.jpg 289191
+docs/tray-crouch.jpg 173875
+docs/tray-low.jpg 165513
+docs/copier.jpg 355801
+docs/copier-display.jpg 281512
+docs/panel.jpg 404324
+docs/panel-warm.jpg 441547
+docs/light-off.jpg 197792
+docs/light-on.jpg 218986
+docs/exit.jpg 327350
+public/office.jpg 271827
+docs/speaker.jpg 322677
+docs/speaker-gate.jpg 164785
+docs/speaker-front.jpg 303677
+docs/speaker-hatch.jpg 227658
+docs/speaker-low.jpg 262103
+docs/beacon.jpg 376703
+docs/beacon-tower.jpg 254608
+docs/beacon-lens.jpg 248192
+docs/beacon-row.jpg 300947
+docs/beacon-low.jpg 302954
+docs/chargebench.jpg 365487
+docs/chargebench-front.jpg 312691
+docs/chargebench-panel.jpg 140227
+docs/chargebench-left.jpg 233734
+docs/chargebench-low.jpg 111257
+docs/trailer.jpg 374159
+docs/trailer-front.jpg 352201
+docs/trailer-hitch.jpg 336058
+docs/trailer-rear.jpg 354693
+docs/trailer-low.jpg 287554
+docs/kiosk.jpg 343234
+docs/kiosk-front.jpg 309775
+docs/kiosk-lock.jpg 208597
+docs/kiosk-print.jpg 150800
+docs/kiosk-low.jpg 229796
+docs/tug.jpg 256292
+docs/tug-apron.jpg 298673
+docs/tug-front.jpg 325527
+docs/tug-hitch.jpg 310402
+docs/tug-low.jpg 287428
+docs/lightstrip.jpg 266802
+docs/lightstrip-window.jpg 246728
+docs/lightstrip-detail.jpg 216819
+docs/lightstrip-glass.jpg 239064
+docs/lightstrip-low.jpg 180887
+docs/sizer.jpg 337843
+docs/sizer-window.jpg 317070
+docs/sizer-front.jpg 307789
+docs/sizer-tray.jpg 329170
+docs/sizer-low.jpg 261797
+docs/pillar.jpg 302495
+docs/pillar-base.jpg 284668
+docs/pillar-head.jpg 254060
+docs/pillar-gate.jpg 191436
+docs/pillar-low.jpg 276806
+docs/gateplate-b2.jpg 263942
+docs/gateplate-aisle.jpg 272855
+docs/gateplate-b3.jpg 226685
+docs/gateplate-b4.jpg 214103
+docs/gateplate-low.jpg 214119
+docs/cart.jpg 362654
+docs/cart-crouch.jpg 327062
+docs/cart-bay.jpg 327642
+docs/counter.jpg 291371
+docs/counter-front.jpg 277212
+docs/counter-back.jpg 255664
+docs/departure.jpg 306106
+docs/departure-b.jpg 275080
+docs/airport.jpg 358839
+tower {
+  mast: { x: 762, y: 67 },
+  inset: { x: 1282, y: 804 },
+  floodlight: { x: 1185, y: 534 }
+}
+docs/tower.jpg 232306
+tower-step {
+  mast: { x: 744, y: 71 },
+  inset: { x: 1197, y: 798 },
+  floodlight: { x: 1182, y: 534 }
+}
+docs/tower-step.jpg 244754
+tower-crouch {
+  mast: { x: 744, y: 60 },
+  inset: { x: 1193, y: 748 },
+  floodlight: { x: 1177, y: 531 }
+}
+docs/tower-crouch.jpg 250018
+docs/tower-low.jpg 230067
+docs/apron.jpg 305221
+docs/apron-detail.jpg 282638
+docs/apron-wide.jpg 284359
+docs/airport-2.jpg 316210
+public/airport.jpg 277749
+docs/upperclamp.jpg 267045
+docs/upperclamp-bend.jpg 234541
+docs/upperclamp-front.jpg 221867
+docs/upperclamp-sign.jpg 372601
+docs/upperclamp-low.jpg 243527
+docs/junctionbox.jpg 371462
+docs/junctionbox-hall.jpg 446698
+docs/junctionbox-detail.jpg 244320
+docs/junctionbox-conduit.jpg 251802
+docs/junctionbox-low.jpg 331508
+docs/grille.jpg 365702
+docs/grille-hall.jpg 413387
+docs/grille-detail.jpg 358685
+docs/grille-warm.jpg 330706
+docs/grille-low.jpg 321226
+docs/pipesleeve.jpg 268702
+docs/pipesleeve-wide.jpg 368600
+docs/pipesleeve-left.jpg 255859
+docs/pipesleeve-end.jpg 151728
+docs/pipesleeve-low.jpg 254731
+docs/condensate.jpg 404117
+docs/condensate-hall.jpg 421140
+docs/condensate-detail.jpg 346232
+docs/condensate-valve.jpg 309658
+docs/condensate-low.jpg 307250
+docs/cornerguard.jpg 388603
+docs/cornerguard-shaft.jpg 387268
+docs/cornerguard-detail.jpg 373654
+docs/cornerguard-side.jpg 380381
+docs/cornerguard-low.jpg 266571
+docs/pipeclamp.jpg 325407
+docs/pipeclamp-control.jpg 331651
+docs/pipeclamp-detail.jpg 191946
+docs/pipeclamp-inlet.jpg 331718
+docs/pipeclamp-low.jpg 261662
+docs/hosereel.jpg 429633
+docs/hosereel-turn.jpg 382984
+docs/hosereel-detail.jpg 351807
+docs/hosereel-nozzle.jpg 310636
+docs/hosereel-low.jpg 338055
+docs/traverse.jpg 395263
+docs/traverse-shaft.jpg 420828
+docs/traverse-detail.jpg 384747
+docs/traverse-warm.jpg 341368
+docs/traverse-low.jpg 316032
+docs/shaft.jpg 334230
+docs/shaft-detail.jpg 251291
+docs/shaft-low.jpg 311112
+docs/shaft-room.jpg 352595
+puddle { water: 7251, wall: 0 }
+docs/puddle.jpg 324198
+docs/puddle-close.jpg 309495
+puddle-low { water: 6383, wall: 0 }
+docs/puddle-low.jpg 266376
+docs/puddle-edge.jpg 359457
+docs/drain.jpg 303934
+docs/drain-puddle.jpg 362843
+docs/drain-pump.jpg 314469
+docs/drain-aisle.jpg 225303
+docs/drain-low.jpg 251073
+docs/crate.jpg 363073
+docs/controller.jpg 298313
+docs/controller-hall.jpg 349544
+docs/crate-low.jpg 335871
+docs/crate-pump.jpg 233832
+docs/tunnels.jpg 395719
+docs/tunnels-2.jpg 402499
+docs/pump.jpg 345941
+docs/aggregate.jpg 360041
+docs/aggregate-fan.jpg 348786
+docs/valve.jpg 345900
+docs/leuchte.jpg 311956
+public/tunnels.jpg 360419
+{
+  mast: { side: 18, down: 11 },
+  inset: { side: 85, down: 50 },
+  floodlight: { side: 3, down: 3 }
+}
+{
+  visible: {
+    x: 1020,
+    y: 345,
+    w: 265,
+    h: 215,
+    mean: 44.99195553605382,
+    maximum: 107
+  },
+  shielded: { x: 741, y: 376, w: 118, h: 144, mean: 0, maximum: 0 }
+}

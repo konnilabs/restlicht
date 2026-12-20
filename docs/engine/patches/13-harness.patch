@@ -1,0 +1,1566 @@
+diff --git a/README.md b/README.md
+index dd6aecc..53fd8f2 100644
+--- a/README.md
++++ b/README.md
+@@ -10,6 +10,12 @@ Die Kartenwerkzeuge liegen in `tools/levels` und laufen auf dem Entwicklungsrech
+ 
+ ![Levelauswahl](docs/menu.jpg)
+ 
++## RESTLICHT Engine
++
++[Integration, Builds und Tests](docs/engine/README.md) · [Migrationsprotokoll](docs/engine/Migration.md) · [Vorher und nachher](docs/engine/vergleich/README.md) · [Alle zwölf Ziele](docs/engine/wege.md)
++
++`npm run build` erzeugt die Engine und die RESTLICHT-PWA. `npm run build:all` baut zusätzlich [Farbflug](arcade/README.md) mit und ohne XTend-HUD. Die beiden Arcade-Ausgaben liegen außerhalb von `dist` und des Spielcontainers.
++
+ ## Start mit Docker
+ 
+ Mit Docker und Compose im Projektverzeichnis ausführen.
+diff --git a/tools/engine-qa/actions.mjs b/tools/engine-qa/actions.mjs
+new file mode 100644
+index 0000000..dfd776f
+--- /dev/null
++++ b/tools/engine-qa/actions.mjs
+@@ -0,0 +1,338 @@
++import { writeFile, mkdir } from 'node:fs/promises'
++import assert from 'node:assert/strict'
++import { readJSON, reference, mode, dest, click, sel, url, run, page } from './env.mjs'
++
++const dir = dest + '/actions'
++await mkdir(dest, { recursive: true })
++await mkdir(dir)
++const exact = {},
++  notes = {}
++const timer = async (p) => {
++  const time = await p.textContent('#timer')
++  assert.match(time, /^\d+:\d\d,\d\d$/)
++  return Number(time.slice(0, -6)) * 60000 + Number(time.slice(-5, -3)) * 1000 + Number(time.slice(-2)) * 10
++}
++const shot = (p, id) => p.screenshot({ path: dir + '/' + id + '.png' })
++const current = (p) => p.evaluate(() => window.last.pose)
++async function ready(p, id) {
++  await p.waitForSelector('.run')
++  await p.waitForFunction((id) => window.last?.id === id, id)
++}
++async function rest(p, ms = 200) {
++  const before = await p.evaluate(() => window.last.now)
++  await p.waitForFunction((t) => last.now >= t, before + ms)
++}
++async function healthy(p) {
++  assert.deepEqual(p.errors, [])
++  await p.close()
++}
++const save = {
++  'restlicht:best:office:2117:2': '66120',
++  'restlicht:best:campaign:office-01:6a6bdda249472b32': '78650',
++}
++async function controls(browser) {
++  const p = await page(browser, {}, { save, prefs: { fov: 81, bob: 31, sound: true } })
++  const audio = new Set()
++  p.on('response', (r) => {
++    if (r.url().includes('/audio/') && r.ok()) audio.add(new URL(r.url()).pathname)
++  })
++  const ids = (s) => p.locator(s).evaluateAll((els) => els.map((el) => el.dataset.act))
++  const clockEmpty = async () => assert.equal(await timer(p), 0)
++  await p.goto(url.base)
++  await p.waitForSelector(sel('theme0'))
++  exact.themes = await ids('.cards button')
++  assert.deepEqual(exact.themes, ['theme0', 'theme1', 'theme2'])
++  await click(p, 'theme0')
++  await p.waitForSelector(sel('office-01'))
++  assert.match(await p.textContent(sel('office-01')), /01:18,65/)
++  await click(p, 'places')
++  await click(p, 'settings')
++  assert.equal(await p.inputValue('[data-option=fov]'), '81')
++  assert.equal(await p.inputValue('[data-option=bob]'), '31')
++  await p.locator('[data-option=fov]').fill('90')
++  await p.locator('[data-option=bob]').fill('44')
++  await p.locator('[data-option=sensitivity]').fill('1.5')
++  await click(p, 'qualitySparsam')
++  await click(p, 'footsteps')
++  await p.waitForSelector(sel('footsteps') + '[aria-checked=false]')
++  await click(p, 'developer')
++  await p.waitForSelector(sel('developer') + '[aria-checked=true]')
++  await p.reload()
++  await click(p, 'settings')
++  assert.equal(await p.inputValue('[data-option=fov]'), '90')
++  assert.equal(await p.inputValue('[data-option=bob]'), '44')
++  assert.equal(await p.inputValue('[data-option=sensitivity]'), '1.5')
++  await p.waitForSelector(sel('qualitySparsam') + '.active')
++  await p.waitForSelector(sel('developer') + '[aria-checked=true]')
++  await p.waitForSelector(sel('footsteps') + '[aria-checked=false]')
++  await click(p, 'footsteps')
++  await p.waitForSelector(sel('footsteps') + '[aria-checked=true]')
++  await p.keyboard.press('Escape')
++  await click(p, 'classics')
++  await p.waitForSelector(sel('level0'))
++  exact.classics = await ids('.cards button')
++  assert.match(await p.textContent(sel('level0')), /01:06,12/)
++  await click(p, 'campaign')
++  await click(p, 'theme0')
++  await p.waitForSelector(sel('office-01'))
++  assert.match(await p.textContent(sel('office-01')), /01:18,65/)
++  exact.office = await ids('.routes button')
++  await click(p, 'office-01')
++  await ready(p, 'office-01')
++  const start = (exact.start = await current(p))
++  await p.evaluate(() => {
++    window.original = document.querySelector('#world')
++  })
++  await clockEmpty()
++  await p.keyboard.down('m')
++  await p.keyboard.down('m') // repeat
++  await p.keyboard.up('m')
++  await p.waitForFunction(() => document.querySelector('#floorplan')?.width > 400)
++  const timeStart = await timer(p)
++  await p.keyboard.down('w')
++  await p.keyboard.down('ArrowLeft')
++  await p.waitForTimeout(360)
++  assert((await timer(p)) - timeStart >= 200)
++  await p.keyboard.up('w')
++  await p.keyboard.up('ArrowLeft')
++  exact.map = await p.evaluate(async () => {
++    const canvas = document.querySelector('#floorplan')
++    const bytes = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data
++    const sha = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)))
++      .map((v) => v.toString(16).padStart(2, '0'))
++      .join('')
++    return { width: canvas.width, height: canvas.height, sha }
++  })
++  await click(p, 'zoom')
++  await p.waitForSelector('.mapview.detail')
++  await p.keyboard.press('5')
++  await ready(p, 'office-01')
++  await rest(p)
++  assert.deepEqual(await current(p), start)
++  await click(p, 'map')
++  await p.waitForSelector('.map')
++  await click(p, 'map')
++  await ready(p, 'office-01')
++  await p.mouse.move(380, 310)
++  await p.mouse.down()
++  // Keep the four events on separate frames. Native event coalescing changes
++  // the order of floating-point additions. drag.mjs tests both cases exactly.
++  for (let i = 1; i <= 4; i++) {
++    await p.mouse.move(380 + 10 * i, 310 + 3 * i)
++    await rest(p, 70)
++  }
++  await p.mouse.up()
++  await rest(p)
++  const turned = (exact.drag = await current(p))
++  assert(Math.abs(turned.yaw - start.yaw + 40 * 0.0038 * 1.5) < 1e-8)
++  assert(Math.abs(turned.pitch - start.pitch + 12 * 0.0038 * 1.5) < 1e-8)
++  await p.mouse.click(420, 322)
++  await p.waitForFunction(() => document.pointerLockElement === window.original)
++  await p.keyboard.press('m')
++  await p.waitForSelector('.map')
++  await p.waitForFunction(() => document.pointerLockElement === null)
++  await p.waitForTimeout(240)
++  assert(await p.locator('.map').isVisible())
++  await p.keyboard.press('5')
++  await ready(p, 'office-01')
++  await rest(p)
++  assert.deepEqual(await current(p), turned)
++  await p.keyboard.press('i')
++  await p.waitForSelector('#dev-stats')
++  await p.keyboard.press('k')
++  await p.waitForSelector('.tour')
++  await p.waitForFunction(() => last.tour)
++  await p.keyboard.press('k')
++  await p.waitForFunction(() => !last.tour)
++  await ready(p, 'office-01')
++  assert.deepEqual(await current(p), turned)
++  await p.keyboard.press('i')
++  await p.waitForSelector('#dev-stats', { state: 'detached' })
++  await p.keyboard.press('Escape')
++  await p.waitForSelector(sel('resume'))
++  await p.keyboard.down('s')
++  await p.keyboard.press('m')
++  await p.waitForTimeout(700)
++  await click(p, 'resume')
++  await ready(p, 'office-01')
++  await rest(p, 300)
++  assert.deepEqual(await current(p), turned)
++  await p.keyboard.up('s')
++  await click(p, 'pause')
++  await click(p, 'retry')
++  await ready(p, 'office-01')
++  await rest(p)
++  assert.deepEqual(await current(p), start)
++  await clockEmpty()
++  await p.keyboard.down('ArrowUp')
++  await p.waitForFunction((z) => window.last.pose.z < z - 0.1, start.z)
++  await p.waitForFunction(() => document.querySelector('#timer').textContent !== '00:00,00')
++  const before = await timer(p)
++  await p.evaluate(() => window.dispatchEvent(new Event('blur')))
++  await p.waitForSelector(sel('resume'))
++  await p.waitForTimeout(900)
++  await click(p, 'resume')
++  await ready(p, 'office-01')
++  await rest(p, 150)
++  notes.resumeDelay = (await timer(p)) - before
++  assert(notes.resumeDelay < 500)
++  const still = await current(p)
++  await rest(p, 250)
++  assert.deepEqual(await current(p), still)
++  await p.keyboard.up('ArrowUp')
++  // Playwright's headless Chromium can keep all tabs visible. Exercise the
++  // hidden branch directly, separate from the independent window blur.
++  await p.evaluate(() => {
++    Object.defineProperty(document, 'hidden', { value: true, configurable: true })
++    document.dispatchEvent(new Event('visibilitychange'))
++  })
++  await p.waitForSelector(sel('resume'))
++  await p.waitForTimeout(320)
++  await p.evaluate(() => {
++    delete document.hidden
++    document.dispatchEvent(new Event('visibilitychange'))
++  })
++  await click(p, 'resume')
++  await ready(p, 'office-01')
++  await rest(p)
++  assert.deepEqual(await current(p), still)
++  assert(await p.evaluate(() => window.original === document.querySelector('#world')))
++  exact.audio = [...audio].sort()
++  assert(exact.audio.includes('/audio/office.flac'))
++  await click(p, 'pause')
++  await click(p, 'menu')
++  await p.waitForSelector(sel('office-01'))
++  exact.storage = await p.evaluate(() =>
++    Object.fromEntries(
++      Object.keys(localStorage)
++        .filter((k) => k.startsWith('restlicht:'))
++        .sort()
++        .map((k) => [k, k === 'restlicht:settings:v1' ? JSON.parse(localStorage[k]) : localStorage[k]]),
++    ),
++  )
++  for (const [k, v] of Object.entries(save)) assert.equal(exact.storage[k], v)
++  exact.desktop = [
++    'old records',
++    'settings',
++    'reload',
++    'map starts clock',
++    'repeat M',
++    '5',
++    'HUD map',
++    'zoom',
++    'no map motion',
++    'mouse drag',
++    'pointer lock',
++    'map exits lock',
++    'K',
++    'I',
++    'Escape',
++    'paused inputs discarded',
++    'XTend resume',
++    'retry',
++    'movement starts clock',
++    'blur',
++    'hidden event',
++    'stable canvas',
++    'audio fetch',
++    'menu',
++  ]
++  await healthy(p)
++}
++async function touch(browser) {
++  const p = await page(
++    browser,
++    { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true },
++    { prefs: { quality: 'Sparsam' } },
++  )
++  const tap = (act) => p.tap(sel(act))
++  await p.goto(url.base)
++  await tap('classics')
++  await tap('level2')
++  await ready(p, 'tunnels')
++  const from = (exact.mobileStart = await current(p))
++  await tap('crouch')
++  await p.waitForFunction(() => last.pose.crouch === 1)
++  await shot(p, 'touch')
++  await tap('crouch')
++  await p.waitForFunction(() => last.pose.crouch === 0)
++  const cdp = await p.context().newCDPSession(p)
++  const send = (type, points = []) =>
++    cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map(([x, y], id) => ({ x, y, id })) })
++  await send('touchStart', [
++    [75, 630],
++    [325, 610],
++  ])
++  await send('touchMove', [
++    [75, 566],
++    [280, 625],
++  ])
++  await p.waitForFunction((a) => last.pose.z < a.z - 0.18 && Math.abs(last.pose.yaw - a.yaw) > 0.05, from)
++  await send('touchCancel')
++  await rest(p, 1200)
++  const stopped = await current(p)
++  await rest(p, 200)
++  assert.deepEqual(await current(p), stopped)
++  exact.touchDelta = [stopped.yaw - from.yaw, stopped.pitch - from.pitch]
++  await tap('map')
++  await p.waitForFunction(() => document.querySelector('#floorplan')?.width > 400)
++  assert(!(await p.locator(sel('crouch')).isVisible()))
++  await shot(p, 'touch-map')
++  await tap('map')
++  await ready(p, 'tunnels')
++  await p.setViewportSize({ width: 844, height: 390 })
++  await p.waitForFunction(() => last.stats.width > last.stats.height)
++  await tap('pause')
++  await tap('resume')
++  await ready(p, 'tunnels')
++  await rest(p)
++  assert.deepEqual(await current(p), stopped)
++  exact.touch = ['390x844', 'crouch', 'stand', 'two points', 'cancel', 'map', '844x390', 'pause', 'resume']
++  await healthy(p)
++}
++async function corrupt(browser) {
++  const p = await page(browser)
++  await p.route('**/levels/index.json', (route) => route.fulfill({ status: 503, body: '' }), { times: 1 })
++  await p.goto(url.base)
++  await click(p, 'reload')
++  await click(p, 'theme0')
++  await p.route(
++    '**/levels/office-01.json',
++    async (route) => {
++      const response = await route.fetch()
++      await route.fulfill({
++        status: 200,
++        contentType: 'application/json',
++        body: (await response.text()) + ' ',
++      })
++    },
++    { times: 1 },
++  )
++  await click(p, 'office-01')
++  await p.getByText('ist beschädigt', { exact: false }).waitFor()
++  await p.route('**/chair.glb', (route) => route.fulfill({ status: 200, body: 'invalid glb' }), { times: 1 })
++  await click(p, 'retry')
++  await p.getByText('chair.glb', { exact: false }).waitFor()
++  await click(p, 'retry')
++  await ready(p, 'office-01')
++  exact.failures = ['catalog 503', 'invalid digest', 'chair.glb malformed', 'retry loaded']
++  await healthy(p)
++}
++await run(async (browser, system) => {
++  for (const fn of [controls, touch, corrupt]) {
++    console.log(fn.name)
++    try {
++      await fn(browser)
++    } catch (e) {
++      for (const context of browser.contexts())
++        for (const p of context.pages()) {
++          console.error(p.errors, await p.locator('body').innerText())
++        }
++      throw e
++    }
++  }
++  await writeFile(dir + '/data.json', JSON.stringify({ system, exact, notes }, null, 2) + '\n', {
++    flag: 'wx',
++  })
++  if (mode !== 'vorher') assert.deepEqual(exact, (await readJSON(reference + '/actions/data.json')).exact)
++})
+diff --git a/tools/engine-qa/check.mjs b/tools/engine-qa/check.mjs
+new file mode 100644
+index 0000000..2a0328e
+--- /dev/null
++++ b/tools/engine-qa/check.mjs
+@@ -0,0 +1,15 @@
++import { mkdir, mkdtemp } from 'node:fs/promises'
++
++// The frozen reference is read-only. Each normal check writes into a fresh
++// private directory. Serve an existing production build on a random local port.
++const base = '.tmp/extract/qa'
++await mkdir(base, { recursive: true })
++const dist = process.argv[2] ?? 'dist'
++const output = await mkdtemp(base + '/check-')
++console.log('Vergleich', dist, '→', output)
++process.argv.splice(2, process.argv.length, 'probe', output, dist)
++for (const test of ['scenes', 'actions', 'drag', 'motion', 'results', 'resources']) {
++  console.log(test)
++  await import('./' + test + '.mjs')
++}
++console.log('Auswertung vollständig in', output)
+diff --git a/tools/engine-qa/drag.mjs b/tools/engine-qa/drag.mjs
+new file mode 100644
+index 0000000..51fd726
+--- /dev/null
++++ b/tools/engine-qa/drag.mjs
+@@ -0,0 +1,64 @@
++import { mkdir, writeFile } from 'node:fs/promises'
++import assert from 'node:assert/strict'
++import { click, dest, mode, page, readJSON, reference, run, url } from './env.mjs'
++
++// A real mouse press gives the canvas pointer capture. Dispatch exactly the
++// same four movements either in one task or across four separate frame groups.
++const dir = dest + '/drag'
++await mkdir(dest, { recursive: true })
++await mkdir(dir)
++const samples = []
++await run(async (browser) => {
++  const p = await page(browser, {}, { prefs: { quality: 'Sparsam', sensitivity: 1.5 } })
++  await p.goto(url.base)
++  await click(p, 'theme0')
++  await click(p, 'office-01')
++  for (const grouped of [true, false]) {
++    if (!grouped) {
++      await click(p, 'pause')
++      await click(p, 'retry')
++    }
++    await p.waitForSelector('.run')
++    await p.waitForFunction(() => window.last?.id === 'office-01')
++    await p.mouse.move(380, 310)
++    await p.mouse.down()
++    const sample = await p.evaluate(async (grouped) => {
++      const canvas = document.querySelector('#world')
++      const frame = () => new Promise((resolve) => requestAnimationFrame(resolve))
++      const settle = async () => {
++        for (let i = 0; i < 5; i++) await frame()
++      }
++      await settle()
++      const start = window.last.pose
++      for (let i = 1; i <= 4; i++) {
++        canvas.dispatchEvent(
++          new PointerEvent('pointermove', {
++            pointerType: 'mouse',
++            pointerId: 1,
++            clientX: 380 + 10 * i,
++            clientY: 310 + 3 * i,
++            buttons: 1,
++          }),
++        )
++        if (!grouped) await settle()
++      }
++      await settle()
++      return { grouped, start, end: window.last.pose }
++    }, grouped)
++    await p.mouse.up()
++    let pitch = sample.start.pitch,
++      yaw = sample.start.yaw
++    const steps = grouped ? 1 : 4
++    for (let i = 0; i < steps; i++) {
++      pitch -= (12 / steps) * 0.0038 * 1.5
++      yaw -= (40 / steps) * 0.0038 * 1.5
++    }
++    console.log(sample)
++    assert.deepEqual(sample.end, { ...sample.start, pitch, yaw })
++    samples.push(sample)
++  }
++  assert.deepEqual(p.errors, [])
++  await p.close()
++})
++await writeFile(dir + '/data.json', JSON.stringify(samples, null, 2) + '\n', { flag: 'wx' })
++if (mode !== 'vorher') assert.deepEqual(samples, await readJSON(reference + '/drag/data.json'))
+diff --git a/tools/engine-qa/env.mjs b/tools/engine-qa/env.mjs
+new file mode 100644
+index 0000000..3d6cd42
+--- /dev/null
++++ b/tools/engine-qa/env.mjs
+@@ -0,0 +1,97 @@
++import { createServer } from 'node:http'
++import { readFile, mkdir } from 'node:fs/promises'
++import { resolve, extname, sep } from 'node:path'
++import { cpus, platform, release, arch } from 'node:os'
++import { chromium } from 'playwright'
++import assert from 'node:assert/strict'
++
++// Only read an existing production build. The local server never writes to the app or SDK.
++export const readJSON = async (path) => JSON.parse(await readFile(path, 'utf8'))
++export const reference = 'docs/engine/vergleich/vorher'
++export const mode = process.argv[2]
++assert.ok(['vorher', 'nachher', 'probe'].includes(mode), 'Erstes Argument vorher, nachher oder probe')
++export const dest = process.argv[3] ?? 'docs/engine/vergleich/' + mode
++export const dist = resolve(process.argv[4] ?? (mode === 'vorher' ? '.tmp/extract/old/dist' : 'dist'))
++export const sel = (act) => '[data-act="' + act + '"]'
++export const click = (p, act) => p.locator(sel(act)).first().click()
++export const pct = (values, n) => +values.toSorted((a, b) => a - b)[Math.floor(n * values.length)].toFixed(2)
++export const desktop = { width: 960, height: 540 }
++export const url = {}
++const mime = {
++  '.html': 'text/html',
++  '.js': 'text/javascript',
++  '.css': 'text/css',
++  '.json': 'application/json',
++  '.jpg': 'image/jpeg',
++  '.svg': 'image/svg+xml',
++  '.glb': 'model/gltf-binary',
++  '.png': 'image/png',
++  '.woff2': 'font/woff2',
++  '.flac': 'audio/flac',
++  '.webmanifest': 'application/manifest+json',
++}
++export async function run(test) {
++  await mkdir(dest, { recursive: true })
++  const server = createServer(async (req, res) => {
++    const pathname = new URL(req.url, 'http://127.0.0.1/').pathname
++    const path = resolve(dist, pathname === '/' ? 'index.html' : '.' + pathname)
++    try {
++      assert(path.startsWith(dist + sep))
++      const bytes = await readFile(path)
++      res.writeHead(200, {
++        'Content-Type': mime[extname(path)] ?? 'application/octet-stream',
++        'Cache-Control': 'no-store',
++      })
++      res.end(bytes)
++    } catch {
++      res.writeHead(404)
++      res.end()
++    }
++  })
++  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
++  url.base = 'http://127.0.0.1:' + server.address().port + '/'
++  let browser
++  try {
++    browser = await chromium.launch({
++      channel: 'chromium',
++      args: ['--enable-gpu', ...(platform() === 'darwin' ? ['--use-angle=metal'] : [])],
++    })
++    await test(browser, {
++      browser: 'Chromium ' + browser.version(),
++      cpu: cpus()[0]?.model,
++      os: [platform(), release(), arch()].join(' '),
++      node: process.version,
++      dpr: 1,
++    })
++  } finally {
++    server.close()
++    await browser?.close()
++  }
++}
++export async function page(browser, options = {}, extra = {}) {
++  const p = await browser.newPage({
++    viewport: desktop,
++    deviceScaleFactor: 1,
++    serviceWorkers: 'block',
++    ...options,
++  })
++  p.setDefaultTimeout(15000)
++  const errors = []
++  p.on('pageerror', (e) => errors.push(e.message))
++  p.errors = errors
++  await p.addInitScript(({ prefs, save }) => {
++    if (!sessionStorage.getItem('prepared')) {
++      for (const [key, value] of Object.entries(save ?? {})) localStorage.setItem(key, value)
++      localStorage.setItem(
++        'restlicht:settings:v1',
++        JSON.stringify({ quality: 'Hoch', sound: false, calm: true, developer: false, ...prefs }),
++      )
++      sessionStorage.setItem('prepared', '1')
++    }
++    window.restlichtFrame = (sample) => {
++      window.last = sample
++      return window.plan?.(sample)
++    }
++  }, extra)
++  return p
++}
+diff --git a/tools/engine-qa/motion.mjs b/tools/engine-qa/motion.mjs
+new file mode 100644
+index 0000000..8e7b1b9
+--- /dev/null
++++ b/tools/engine-qa/motion.mjs
+@@ -0,0 +1,157 @@
++import { writeFile, mkdir } from 'node:fs/promises'
++import assert from 'node:assert/strict'
++import { readJSON, reference, mode, dest, click, url, run, page } from './env.mjs'
++
++// A real production page and regular DOM key events. Only the time handed to
++// browser callbacks is controlled. No game state, camera or score is set.
++const dir = dest + '/motion'
++await mkdir(dest, { recursive: true })
++await mkdir(dir)
++const plan = [
++  ['KeyW', 98],
++  ['', 34],
++  ['KeyS', 98],
++  ['', 34], // across the door and back
++  ['KeyD', 57],
++  ['KeyW', 28],
++  ['', 36], // desk, slide towards chair
++  ['KeyA', 28],
++  ['', 34],
++  ['ArrowRight', 22],
++  ['ArrowLeft', 14],
++  ['ShiftLeft ArrowDown', 28],
++  ['', 34],
++  ['ArrowDown', 12],
++  ['ArrowDown', 1, 500],
++  ['', 34], // long frame
++]
++const data = { id: 'office-01', plan, hz: 60, runs: [] }
++const marker = plan.findIndex(([, , stall]) => stall)
++async function trace(browser) {
++  const p = await page(browser, { viewport: { width: 640, height: 360 } }, { prefs: { quality: 'Sparsam' } })
++  await p.addInitScript(() => {
++    const native = window.requestAnimationFrame.bind(window)
++    const realNow = performance.now.bind(performance)
++    const queued = new Map()
++    let now = 0,
++      id = 0,
++      held = false
++    const registrations = new Map()
++    performance.now = () => (held ? now : realNow())
++    const cancel = window.cancelAnimationFrame.bind(window)
++    window.requestAnimationFrame = (fn) => {
++      const key = ++id
++      if (held) queued.set(key, fn)
++      else
++        registrations.set(
++          key,
++          native((t) => {
++            registrations.delete(key)
++            if (held) queued.set(key, fn)
++            else fn(t)
++          }),
++        )
++      return key
++    }
++    window.cancelAnimationFrame = (key) => {
++      if (registrations.has(key)) cancel(registrations.get(key))
++      registrations.delete(key)
++      queued.delete(key)
++    }
++    window.trace = async ({ plan, hz }) => {
++      const out = []
++      const heldKeys = new Set()
++      function keys(value) {
++        const next = new Set(value.split(' ').filter(Boolean))
++        for (const code of heldKeys)
++          if (!next.has(code)) {
++            window.dispatchEvent(new KeyboardEvent('keyup', { code }))
++            heldKeys.delete(code)
++          }
++        for (const code of next)
++          if (!heldKeys.has(code)) {
++            window.dispatchEvent(new KeyboardEvent('keydown', { code }))
++            heldKeys.add(code)
++          }
++      }
++      function fire(delta) {
++        now += delta
++        const work = Array.from(queued.values())
++        queued.clear()
++        for (const callback of work) callback(now)
++        const { id, pose, stats } = window.last
++        if (id !== 'office-01') throw Error('wrong scene')
++        return { ...pose, eye: stats.eyeHeight }
++      }
++      now = Math.ceil(realNow() / 1000) * 1000
++      held = true
++      await new Promise((resolve) => native(() => native(resolve)))
++      for (let k = 0; k < 8; k++) fire(1000 / hz)
++      for (const [keysHeld, n, delta = 1000 / hz] of plan) {
++        keys(keysHeld)
++        const phase = []
++        for (let i = 0; i < n; i++) {
++          const sample = fire(delta)
++          if (i === 0 || i === 4 || i === 10 || i === 15 || i === n - 1) phase.push({ i, ...sample })
++        }
++        out.push(phase)
++      }
++      return out
++    }
++  })
++  await p.goto(url.base)
++  await click(p, 'theme0')
++  await click(p, 'office-01')
++  await p.waitForSelector('.run')
++  await p.waitForFunction(() => window.last?.stats.frame > 10)
++  const phases = await p.evaluate((input) => window.trace(input), { plan, hz: data.hz })
++  assert.deepEqual(p.errors, [])
++  await p.close()
++  assert(phases[1].at(-1).z < 37.4, 'Türrahmen nicht passiert')
++  assert(phases[4].at(-1).x < 13.45, 'Schreibtisch überlaufen')
++  assert(phases[11].at(-1).crouch === 1)
++  assert(phases[12].at(-1).crouch === 0)
++  return phases
++}
++function compare(a, b) {
++  const error = { distance: 0, turn: 0, stance: 0, eye: 0 }
++  for (let i = 0; i < marker; i++)
++    for (const [k, p] of a[i].entries()) {
++      const q = b[i][k]
++      error.distance = Math.max(error.distance, Math.hypot(p.x - q.x, p.z - q.z))
++      error.turn = Math.max(error.turn, Math.abs(p.yaw - q.yaw), Math.abs(p.pitch - q.pitch))
++      error.stance = Math.max(error.stance, Math.abs(p.crouch - q.crouch))
++      error.eye = Math.max(error.eye, Math.abs(p.eye - q.eye))
++    }
++  return error
++}
++function stall(phases) {
++  const p = phases[marker][0],
++    q = phases[marker + 1][0]
++  return Math.hypot(p.x - q.x, p.z - q.z)
++}
++await run(async (browser, system) => {
++  data.system = system
++  for (let i = 0; i < 2; i++) data.runs.push(await trace(browser))
++})
++data.repeat = compare(...data.runs)
++data.stall = data.runs.map(stall)
++if (mode !== 'vorher') {
++  const prior = await readJSON(reference + '/motion/data.json')
++  assert.deepEqual(plan, prior.plan)
++  data.budget = {
++    distance: prior.repeat.distance + 3.1 / 60,
++    turn: prior.repeat.turn + 2.25 / 60 + 1e-10,
++    stance: prior.repeat.stance + 1.5 / (60 * 0.23),
++    eye: prior.repeat.eye + (0.6 * 1.5) / (60 * 0.23),
++  }
++  data.delta = data.runs.map((r) => compare(r, prior.runs[0]))
++}
++await writeFile(dir + '/data.json', JSON.stringify(data, null, 2) + '\n', { flag: 'wx' })
++console.log({ repeat: data.repeat, stall: data.stall, delta: data.delta, budget: data.budget })
++if (data.delta) {
++  for (const error of data.delta)
++    for (const key of Object.keys(error))
++      assert(error[key] <= data.budget[key], key + ' outside 1 tick + measured spread')
++  for (const s of data.stall) assert(s <= (3.1 * 5) / 60 + 1e-9, 'excessive catch-up')
++}
+diff --git a/tools/engine-qa/resources.mjs b/tools/engine-qa/resources.mjs
+new file mode 100644
+index 0000000..0ecd70e
+--- /dev/null
++++ b/tools/engine-qa/resources.mjs
+@@ -0,0 +1,230 @@
++import { writeFile, mkdir } from 'node:fs/promises'
++import assert from 'node:assert/strict'
++import { mode, dest, click, sel, url, run, page } from './env.mjs'
++
++const dir = dest + '/resources'
++await mkdir(dest, { recursive: true })
++await mkdir(dir)
++const data = {
++  quality: 'Sparsam',
++  warmup: ['office-01', 'airport-01', 'office-01'],
++  samples: [],
++  failures: [],
++}
++const check = (condition, message) => {
++  if (!condition) data.failures.push(message)
++}
++const equal = (a, b) => {
++  try {
++    assert.deepEqual(a, b)
++    return true
++  } catch {
++    return false
++  }
++}
++
++// Record pending handles and live source IDs, never retain a scene or AudioNode.
++function instrument() {
++  const sources = new Set(),
++    ids = new WeakMap(),
++    pending = new Set()
++  let counter = 0
++  const start = AudioBufferSourceNode.prototype.start
++  AudioBufferSourceNode.prototype.start = function (...args) {
++    const id = ++counter
++    start.apply(this, args)
++    sources.add(id)
++    ids.set(this, id)
++    this.addEventListener('ended', () => sources.delete(id), { once: true })
++  }
++  // close() can prevent Chromium from delivering a final ended event. Account
++  // for immediate successful stops as well, never for a scheduled future stop.
++  const stop = AudioBufferSourceNode.prototype.stop
++  AudioBufferSourceNode.prototype.stop = function (...args) {
++    stop.apply(this, args)
++    if ((args[0] ?? 0) <= this.context.currentTime) sources.delete(ids.get(this))
++  }
++  const enqueue = requestAnimationFrame.bind(window)
++  const cancel = cancelAnimationFrame.bind(window)
++  window.requestAnimationFrame = (callback) => {
++    const key = enqueue((t) => {
++      pending.delete(key)
++      callback(t)
++    })
++    pending.add(key)
++    return key
++  }
++  window.cancelAnimationFrame = (key) => {
++    pending.delete(key)
++    cancel(key)
++  }
++  window.closedReports = []
++  window.restlichtDisposed = (sample) => window.closedReports.push(sample)
++  window.measures = () => ({
++    pending: pending.size,
++    sources: sources.size,
++    closed: window.closedReports,
++    sameCanvas: window.original === document.querySelector('#world'),
++  })
++}
++
++async function targets(cdp) {
++  const summary = {}
++  for (const [name, expression] of Object.entries({
++    window: 'window',
++    document: 'document',
++    canvas: 'document.querySelector("#world")',
++    ui: 'document.querySelector("#ui")',
++  })) {
++    const { result } = await cdp.send('Runtime.evaluate', { expression, objectGroup: 'listeners' })
++    const { listeners } = await cdp.send('DOMDebugger.getEventListeners', {
++      objectId: result.objectId,
++      depth: 1,
++    })
++    summary[name] = listeners.map((l) => (l.useCapture ? 'capture/' : '') + l.type).sort()
++  }
++  await cdp.send('Runtime.releaseObjectGroup', { objectGroup: 'listeners' })
++  return summary
++}
++async function test(browser, system) {
++  data.system = system
++  const p = await page(browser, {}, { prefs: { quality: data.quality, sound: true } })
++  await p.addInitScript(instrument)
++  const cdp = await p.context().newCDPSession(p)
++  await cdp.send('Performance.enable')
++  // Playwright installs capture listeners even on an empty page. Compare the
++  // final listener set to these exact targets in the same browser session.
++  await p.setContent('<canvas id="world"></canvas><main id="ui"></main>')
++  await p.waitForSelector('#world')
++  data.blank = await targets(cdp)
++  await p.goto(url.base)
++  await p.waitForSelector(sel('theme0'))
++  await p.evaluate(() => {
++    window.original = document.querySelector('#world')
++  })
++  data.before = await targets(cdp)
++  const initial = {}
++  for (let n = 0; n < 13; n++) {
++    const id = n % 2 ? 'airport-01' : 'office-01'
++    if (n) {
++      await click(p, 'pause')
++      await click(p, 'menu')
++      await click(p, 'places')
++    }
++    await click(p, 'theme' + (n % 2))
++    await click(p, id)
++    await p.waitForSelector('.run')
++    await p.waitForFunction(
++      (id) =>
++        window.last?.id === id &&
++        window.measures().sources >= 3 &&
++        (window.last.stats.models?.loading ?? 0) === 0,
++      id,
++    )
++    const start = await p.evaluate(() => window.last)
++    await p.waitForFunction(
++      (s) => window.last.stats.frame > s.stats.frame + 12 && window.last.now - s.now > 350,
++      start,
++    )
++    const mounted = await p.evaluate(() => window.last)
++    check(equal(mounted.pose, start.pose), n + ' position before first action')
++    if (mode !== 'vorher') {
++      check(mounted.app?.publications === start.app?.publications, n + ' unchanged HUD republished')
++      check(Number.isFinite(start.app?.publications), n + ' publication probe')
++    }
++    for (let i = 0; i < 2; i++) {
++      await click(p, 'map')
++      await p.waitForFunction(() => document.querySelector('#floorplan')?.width > 400)
++      await click(p, 'map')
++      await p.waitForSelector('.run')
++    }
++    await p.waitForTimeout(380)
++    await cdp.send('HeapProfiler.collectGarbage')
++    const listeners = await targets(cdp)
++    const metrics = (await cdp.send('Performance.getMetrics')).metrics
++    const globalCount = metrics.find((m) => m.name === 'JSEventListeners')?.value
++    const { app, stats, external, pose } = await p.evaluate(() => ({
++      ...window.last,
++      external: window.measures(),
++    }))
++    const { geometries, textures, models } = stats
++    const { pending, sources, sameCanvas } = external
++    const row = {
++      n,
++      id,
++      app,
++      geometries,
++      textures,
++      models,
++      pending,
++      sources,
++      sameCanvas,
++      globalCount,
++      listeners,
++    }
++    data.samples.push(row)
++    console.log(
++      n,
++      id,
++      JSON.stringify([app, geometries, textures, models, pending, sources, sameCanvas, globalCount]),
++    )
++    check(sameCanvas, n + ' canvas identity')
++    check(equal(mounted.pose, pose), n + ' pose changed by map')
++    check(sources === 3, n + ' audio sources')
++    check(pending === 1, n + ' pending RAF')
++    if (mode !== 'vorher') {
++      check(app?.subscriptions === 1 && app?.frames === 1, n + ' subscription or RAF ownership')
++      check(app?.publications > mounted.app?.publications, n + ' no UI updates after map')
++      check(models?.entries > 0 && models.references > 0 && models.loading === 0, n + ' shared models')
++    }
++    if (n === 1 || n === 2) initial[id] = row
++    if (n >= 3) {
++      const ref = initial[id]
++      for (const field of ['geometries', 'textures', 'models', 'pending', 'sources', 'listeners']) {
++        check(equal(row[field], ref[field]), n + ' changed ' + field)
++      }
++      check(globalCount <= ref.globalCount + 3, n + ' global listener count') // existing tools/browser.mjs bound
++    }
++  }
++  await click(p, 'pause')
++  await click(p, 'retry')
++  await p.waitForSelector('.run')
++  await p.waitForFunction(
++    () => document.querySelector('#timer')?.textContent === '00:00,00' && window.measures().sources >= 3,
++  )
++  await p.waitForTimeout(380)
++  data.retry = await p.evaluate(() => ({
++    ...window.measures(),
++    app: window.last.app,
++    models: window.last.stats.models,
++  }))
++  check(data.retry.sameCanvas && data.retry.pending === 1 && data.retry.sources === 3, 'restart')
++  await p.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })))
++  await p.waitForSelector(sel('resume'))
++  await click(p, 'resume')
++  await p.waitForSelector('.run')
++  for (let i = 1; i <= 2; i++) {
++    await p.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: false })))
++    await p.waitForTimeout(520)
++    await cdp.send('HeapProfiler.collectGarbage')
++    const state = await p.evaluate(() => window.measures())
++    state.listeners = await targets(cdp)
++    data['after' + i] = state
++    console.log('closed', i, JSON.stringify(state))
++    if (mode !== 'vorher') {
++      check(
++        state.closed.length === 1 && state.closed[0].subscriptions === 0 && state.closed[0].frames === 0,
++        'close ' + i,
++      )
++      check(state.sources === 0 && state.pending === 0, 'audio/RAF after close ' + i)
++      check(equal(state.listeners, data.blank), 'listeners after close ' + i)
++    }
++  }
++  check(equal(data.after1, data.after2), 'second teardown changed state')
++  data.errors = p.errors
++  check(!p.errors.length, 'browser errors')
++  await p.close()
++}
++await run(test)
++await writeFile(dir + '/data.json', JSON.stringify(data, null, 2) + '\n', { flag: 'wx' })
++assert.deepEqual(data.failures, [])
+diff --git a/tools/engine-qa/results.mjs b/tools/engine-qa/results.mjs
+new file mode 100644
+index 0000000..30432b7
+--- /dev/null
++++ b/tools/engine-qa/results.mjs
+@@ -0,0 +1,139 @@
++import { writeFile, mkdir } from 'node:fs/promises'
++import { build } from 'esbuild'
++import { resolve } from 'node:path'
++import assert from 'node:assert/strict'
++import { mode, reference, readJSON, dest, click, sel, url, run, page } from './env.mjs'
++const dir = dest + '/results'
++await mkdir(dest, { recursive: true })
++await mkdir(dir)
++const key = 'restlicht:best:office:2117:2'
++const data = { stepMs: 50, key, id: 'office', runs: [] }
++// The offline route finder provides input only, just like tools/browser.mjs.
++const script = await build({
++  stdin: {
++    contents: `
++    import {driver} from './src/route'
++    import levels from './src/classics.json'
++    window.startDrive=()=>{
++      const drive=driver(levels[0])
++      window.commands=0
++      window.plan=({pose,id})=>{
++        if(id!=='office')throw Error('wrong id')
++        window.commands++
++        return drive(pose)
++      }
++    }
++  `,
++    resolveDir: resolve('.'),
++  },
++  bundle: true,
++  format: 'iife',
++  write: false,
++})
++function observer(dt) {
++  const raf = window.requestAnimationFrame.bind(window)
++  let t = 0,
++    last
++  performance.now = () => t
++  window.requestAnimationFrame = (fn) =>
++    raf((stamp) => {
++      if (last !== stamp) {
++        t += dt
++        last = stamp
++      }
++      fn(t)
++    })
++  const original = Storage.prototype.setItem
++  window.writes = []
++  Storage.prototype.setItem = function (name, value) {
++    const out = original.call(this, name, value)
++    if (this === localStorage && name.startsWith('restlicht:best:')) window.writes.push([name, value])
++    return out
++  }
++  window.entries = 0
++  let showing = false
++  new MutationObserver(() => {
++    const next = !!document.querySelector('.resulttime')
++    if (!showing && next) window.entries++
++    showing = next
++  }).observe(document, { childList: true, subtree: true })
++}
++await run(async (browser, system) => {
++  data.system = system
++  const p = await page(browser, {}, { prefs: { quality: 'Sparsam' } })
++  await p.addInitScript(observer, data.stepMs)
++  await p.addInitScript({ content: script.outputFiles[0].text })
++  await p.goto(url.base)
++  await click(p, 'classics')
++  await click(p, 'level0')
++  for (let n = 0; n < 3; n++) {
++    if (n) await click(p, 'retry')
++    await p.waitForSelector('.run')
++    await p.waitForFunction(() => window.last?.id === 'office')
++    const before = await p.evaluate(() => last.stats.frame)
++    await p.waitForFunction((frame) => last.stats.frame >= frame + 10, before)
++    assert.equal(await p.textContent('#timer'), '00:00,00')
++    if (n === 1) {
++      await click(p, 'map')
++      await p.waitForFunction(() => document.querySelector('#timer').textContent.startsWith('00:02'))
++      await p.keyboard.press('m')
++      await p.waitForSelector('.run')
++    }
++    await p.evaluate(() => window.startDrive())
++    await p.waitForSelector('.resulttime', { timeout: 45000 })
++    await p.waitForTimeout(100)
++    const result = await p.evaluate((key) => {
++      window.plan = null
++      return {
++        display: document.querySelector('.resulttime').textContent,
++        record: !!document.querySelector('.record'),
++        info: Array.from(document.querySelectorAll('.sheet .option .mono'), (el) => el.textContent),
++        stored: localStorage.getItem(key),
++        commands: window.commands,
++        entries: window.entries,
++        writes: window.writes,
++        pose: last.pose,
++      }
++    }, key)
++    console.log(n, result)
++    data.runs.push(result)
++    const first = data.runs[0]
++    assert.equal(result.entries, n + 1)
++    assert.equal(result.record, n === 0)
++    assert(+result.stored > 0)
++    assert.deepEqual(result.writes, [[key, first.stored]])
++    assert.equal(result.stored, first.stored)
++    assert.deepEqual(result.info, [n === 0 ? '––:––,––' : first.display, first.display, n === 1 ? '1' : '0'])
++    if (n === 1) assert(result.display > first.display)
++    else assert.equal(result.display, first.display)
++    assert(result.pose.z < 1.46)
++    if (n === 0) await p.screenshot({ path: dir + '/first.png' })
++  }
++  await click(p, 'next')
++  await p.waitForFunction(() => window.last?.id === 'airport')
++  await click(p, 'pause')
++  await click(p, 'menu')
++  await p.waitForSelector(sel('level0'))
++  assert((await p.textContent(sel('level0'))).includes(data.runs[0].display))
++  await p.reload()
++  await click(p, 'classics')
++  await p.waitForSelector(sel('level0'))
++  assert((await p.textContent(sel('level0'))).includes(data.runs[0].display))
++  assert.equal(await p.evaluate((k) => localStorage.getItem(k), key), data.runs[0].stored)
++  assert.deepEqual(p.errors, [])
++  data.next = 'airport'
++  data.reload = true
++  await p.close()
++})
++await writeFile(dir + '/data.json', JSON.stringify(data, null, 2) + '\n', { flag: 'wx' })
++if (mode !== 'vorher') {
++  const prior = await readJSON(reference + '/results/data.json')
++  assert.equal(data.key, prior.key)
++  for (const [i, result] of data.runs.entries()) {
++    const old = prior.runs[i]
++    for (const field of ['entries', 'record']) assert.equal(result[field], old[field])
++    assert.equal(result.writes.length, old.writes.length)
++    assert.equal(result.info[2], old.info[2])
++    assert.equal(result.stored, old.stored)
++  }
++}
+diff --git a/tools/engine-qa/scenes.mjs b/tools/engine-qa/scenes.mjs
+new file mode 100644
+index 0000000..563a747
+--- /dev/null
++++ b/tools/engine-qa/scenes.mjs
+@@ -0,0 +1,144 @@
++import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises'
++import { gzipSync } from 'node:zlib'
++import { createHash } from 'node:crypto'
++import { PNG } from 'pngjs'
++import assert from 'node:assert/strict'
++import { readJSON, reference, mode, dest, dist, click, sel, pct, desktop, url, run, page } from './env.mjs'
++
++const dir = dest + '/scenes'
++await mkdir(dest, { recursive: true })
++await mkdir(dir) // Keep raw frames immutable. Reruns need a new output directory.
++const data = { desktop, warmup: 18, samples: 60, levels: [], chunks: [], views: [] }
++const manifest = await readJSON(dist + '/levels/index.json')
++for (const entry of manifest.levels) {
++  const bytes = await readFile(dist + entry.file)
++  assert.equal(createHash('sha256').update(bytes).digest('hex'), entry.sha256)
++  const { start, exit, campaign } = JSON.parse(bytes)
++  data.levels.push({ ...entry, start, exit, trigger: campaign.trigger })
++}
++const html = await readFile(dist + '/index.html', 'utf8')
++for (const file of (await readdir(dist + '/assets')).filter((f) => /\.(js|css)$/.test(f)).sort()) {
++  const b = await readFile(dist + '/assets/' + file)
++  data.chunks.push({
++    file,
++    initial: html.includes('/assets/' + file),
++    bytes: b.length,
++    gzip: gzipSync(b).length,
++  })
++}
++const file = (view, run) => view + '-' + run + '.png'
++const prior = ['nachher', 'probe'].includes(mode) ? await readJSON(reference + '/scenes/data.json') : null
++if (prior) assert.deepEqual(data.levels, prior.levels)
++const failures = []
++function compare(a, b) {
++  assert.deepEqual([a.width, a.height], [b.width, b.height])
++  let sum = 0,
++    large = 0,
++    maximum = 0
++  for (let i = 0; i < a.data.length; i += 4) {
++    let high = 0
++    for (let c = 0; c < 3; c++) {
++      const delta = Math.abs(a.data[i + c] - b.data[i + c])
++      sum += delta
++      high = Math.max(high, delta)
++    }
++    maximum = Math.max(maximum, high)
++    if (high > 8) large++
++  }
++  return { mae: sum / (a.width * a.height * 3), large, maximum }
++}
++async function scene(browser, level, quality, round) {
++  const p = await page(browser, {}, { prefs: { quality } })
++  await p.goto(url.base)
++  await p.waitForSelector(sel('theme0'))
++  await p.evaluate(() => document.fonts.ready)
++  const menuMs = await p.evaluate(() => performance.now())
++  await click(p, 'theme' + ['office', 'airport', 'tunnels'].indexOf(level.theme))
++  await p.waitForSelector(sel(level.id))
++  await p.evaluate(
++    ({ warmup, samples }) => {
++      window.durations = []
++      window.calls = []
++      let frames = 0,
++        before
++      const active = () => !!document.querySelector('.run')
++      window.plan = ({ now, stats }) => {
++        if (!active() || frames > warmup + samples) return
++        if (!frames) window.readyMs = performance.now() - window.chosen
++        if (frames >= warmup && frames < warmup + samples) {
++          window.durations.push(now - before)
++          window.calls.push(stats.calls)
++        }
++        before = now
++        frames++
++      }
++      document.addEventListener('click', () => (window.chosen = performance.now()), {
++        once: true,
++        capture: true,
++      })
++    },
++    { warmup: data.warmup, samples: data.samples },
++  )
++  await click(p, level.id)
++  await p.waitForFunction((count) => window.calls.length === count, data.samples)
++  const measurement = await p.evaluate(() => {
++    const gl = document.querySelector('#world').getContext('webgl2')
++    const debug = gl.getExtension('WEBGL_debug_renderer_info')
++    return {
++      gpu: gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER),
++      id: last.id,
++      pose: last.pose,
++      stats: last.stats,
++      readyMs,
++      calls,
++      durations,
++    }
++  })
++  const { gpu, id, pose, stats, readyMs, calls, durations } = measurement
++  assert.equal(id, level.id)
++  assert.equal(stats.quality, quality)
++  assert.deepEqual(pose, level.start)
++  assert.equal(await p.textContent('#timer'), '00:00,00')
++  data.gpu = gpu
++  const name = id + '-' + quality
++  const path = file(name, round)
++  const image = PNG.sync.read(await p.screenshot({ path: dir + '/' + path }))
++  const { frame, ...steady } = stats
++  const row = {
++    name,
++    round,
++    path,
++    pose,
++    menuMs,
++    readyMs,
++    ...steady,
++    p50: pct(durations, 0.5),
++    p95: pct(durations, 0.95),
++    calls50: pct(calls, 0.5),
++    calls95: pct(calls, 0.95),
++  }
++  data.views.push(row)
++  if (round === 2) row.repeat = compare(PNG.sync.read(await readFile(dir + '/' + file(name, 1))), image)
++  if (prior) {
++    const baseline = prior.views.find((v) => v.name === name && v.round === 2)
++    row.diff = compare(PNG.sync.read(await readFile(reference + '/scenes/' + file(name, 1))), image)
++    for (const k of ['width', 'height', 'quality', 'hdr', 'eyeHeight', 'calls50', 'calls95', 'triangles'])
++      if (row[k] !== baseline[k]) failures.push([name, k, baseline[k], row[k]])
++    if (row.diff.mae > baseline.repeat.mae || row.diff.large > baseline.repeat.large)
++      failures.push([name, row.diff, baseline.repeat])
++  }
++  assert.deepEqual(p.errors, [])
++  console.log(name, round, JSON.stringify([row.readyMs, row.p50, row.p95, row.calls50, row.repeat, row.diff]))
++  await p.close()
++}
++await run(async (browser, system) => {
++  data.system = system
++  for (let round = 1; round <= 2; round++) {
++    for (const level of data.levels.filter((l) => l.slot === 1)) {
++      for (const quality of ['Hoch', 'Sparsam']) await scene(browser, level, quality, round)
++    }
++  }
++})
++data.failures = failures
++await writeFile(dir + '/data.json', JSON.stringify(data, null, 2) + '\n', { flag: 'wx' })
++assert.deepEqual(failures, [])
+diff --git a/tools/engine/routes.mjs b/tools/engine/routes.mjs
+new file mode 100644
+index 0000000..392d5c3
+--- /dev/null
++++ b/tools/engine/routes.mjs
+@@ -0,0 +1,311 @@
++// Production-browser test. Only regular movement commands cross the application boundary.
++import assert from 'node:assert/strict'
++import { mkdir, readFile, writeFile } from 'node:fs/promises'
++import { dirname, join, resolve } from 'node:path'
++import { build } from 'esbuild'
++import { chromium } from 'playwright'
++import { preview } from 'vite'
++
++const [, , source, output, reference] = process.argv
++assert(source && output, 'node tools/engine/routes.mjs DIST NEW_OUTPUT_DIRECTORY [REFERENCE_JSON]')
++const read = async (file) => JSON.parse(await readFile(file, 'utf8'))
++const save = (name, data) => writeFile(join(output, name), JSON.stringify(data, null, 2) + '\n', { flag: 'wx' })
++const bundle = await build({
++  stdin: {
++    contents: "export {route} from './src/route';export {levels} from './src/levels'",
++    resolveDir: process.cwd(),
++  },
++  write: false,
++  bundle: true,
++  format: 'esm',
++})
++const { route, levels } = await import(
++  'data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64')
++)
++const catalog = (await read(join(source, 'levels/index.json'))).levels
++assert.deepEqual(
++  levels.map((l) => l.id),
++  ['office', 'airport', 'tunnels']
++)
++assert.deepEqual(
++  catalog.map((l) => l.id),
++  levels.flatMap((l) => [1, 2, 3].map((n) => l.id + '-0' + n))
++)
++const maps = [...levels, ...(await Promise.all(catalog.map((e) => read(join(source, e.file)))))]
++const viewport = { width: 640, height: 420 }
++const errors = []
++const results = []
++await mkdir(dirname(output), { recursive: true })
++await mkdir(output)
++
++// Only the test controls browser time. One start tick, then five steps per
++// callback. Round down at 8 decimal places to keep 120 Hz substep counts
++// stable even in the old ceil(120 * dt) integrator. A 1 ms remainder in the
++// idle frame absorbs that rounding in the fixed-rate accumulator.
++function install() {
++  const request = window.requestAnimationFrame.bind(window)
++  const pending = new Map()
++  let timestamp = 0,
++    token = 0,
++    active
++  performance.now = () => timestamp
++  window.requestAnimationFrame = (cb) => {
++    pending.set(++token, cb)
++    return token
++  }
++  window.cancelAnimationFrame = (id) => pending.delete(id)
++  function pump() {
++    request(pump)
++    for (let k = 0; k < (active ? 16 : 1); k++) {
++      const current = active
++      timestamp += !current ? 1000 / 60 : current.warm ? 1000 / 60 + 1 : !current.frames ? 1000 / 60 : 83.33333333
++      const previous = window.last
++      for (const [id, cb] of [...pending]) if (pending.delete(id)) cb(timestamp)
++      if (current && previous === window.last) active = undefined
++    }
++  }
++  request(pump)
++  const original = Storage.prototype.setItem
++  window.writes = []
++  Storage.prototype.setItem = function (key, value) {
++    original.call(this, key, value)
++    if (this === localStorage && key.startsWith('restlicht:best:')) window.writes.push({ key, value })
++  }
++  window.begin = (points) => {
++    window.progress = active = { points, warm: true, i: 1, frames: 0, distance: 0, longest: 0 }
++  }
++  window.restlichtFrame = (sample) => {
++    const last = window.last
++    window.last = sample
++    if (!active) return
++    if (active.warm) {
++      active.warm = false
++      return
++    }
++    const { x, z, yaw } = sample.pose
++    const travel = Math.hypot(x - last.pose.x, z - last.pose.z)
++    active.longest = Math.max(active.longest, travel)
++    active.distance += travel
++    if (++active.frames > 5000) {
++      active = undefined
++      return
++    }
++    const path = active.points
++    while (active.i + 1 < path.length && Math.hypot(path[active.i].x - x, path[active.i].z - z) < 0.024) active.i++
++    const dx = path[active.i].x - x,
++      dz = path[active.i].z - z
++    const angle = Math.atan2(dx, -dz) + yaw
++    const lookX = Math.max(-0.15, Math.min(0.15, Math.atan2(Math.sin(angle), Math.cos(angle))))
++    const speed = Math.min(1, 1.9 * Math.hypot(dx, dz))
++    return {
++      forward: speed * Math.cos(angle - lookX),
++      right: speed * Math.sin(angle - lookX),
++      turn: 0,
++      lookX,
++      lookY: 0,
++    }
++  }
++}
++
++const server = await preview({
++  configFile: false,
++  build: { outDir: resolve(source) },
++  preview: { host: '127.0.0.1', port: 0 },
++})
++let browser, p
++try {
++  browser = await chromium.launch({
++    channel: 'chromium',
++    args: ['--enable-gpu', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])],
++  })
++  p = await browser.newPage({ viewport, deviceScaleFactor: 1, serviceWorkers: 'block' })
++  p.setDefaultTimeout(20000)
++  p.on('pageerror', (e) => errors.push(e.message))
++  p.on('console', (e) => {
++    if (e.type() === 'error') errors.push(e.text().slice(0, 250))
++  })
++  await p.addInitScript(install)
++  await p.goto('http://127.0.0.1:' + server.httpServer.address().port + '/')
++  const click = (action) =>
++    p
++      .locator('[data-act="' + action + '"]')
++      .first()
++      .click()
++  const best = (action) => p.textContent('[data-act="' + action + '"] .best')
++  const screen = (name) => p.waitForSelector('#ui[data-screen="' + name + '"]')
++  const inspect = () =>
++    p.evaluate(() => {
++      const { frames, distance, longest, i, points } = window.progress ?? {}
++      return {
++        frames,
++        distance,
++        longest,
++        waypoint: i,
++        waypoints: points?.length,
++        last: window.last,
++        writes: window.writes,
++      }
++    })
++  async function ready(index, id, start) {
++    await p.waitForSelector('.run')
++    await p.waitForFunction(
++      ([index, id]) => window.last?.index === index && window.last.id === id && !window.last.tour,
++      [index, id]
++    )
++    const { last } = await inspect()
++    assert.deepEqual(last.pose, start)
++    assert.ok(last.stats.calls > 0 && last.stats.geometries > 0)
++    assert.equal(await p.textContent('#timer'), '00:00,00')
++    return last
++  }
++  await click('sound')
++  await click('settings')
++  await click('qualitySparsam')
++  await click('close')
++  await click('classics')
++  await click('level0')
++  for (const [index, level] of maps.entries()) {
++    const { campaign, start, exit, seed, version } = level
++    const id = campaign?.id ?? level.id
++    const key = campaign
++      ? 'restlicht:best:campaign:' + id + ':' + campaign.revision
++      : 'restlicht:best:' + id + ':' + seed + ':' + version
++    const path = campaign ? (await read('docs/kampagne/' + id + '.json')).report.route : route(level)
++    if (campaign) path.push({ x: path.at(-1).x, z: exit.z - 0.18 })
++    const last = await ready(index, id, start)
++    assert.equal(await p.evaluate((key) => localStorage.getItem(key), key), null)
++    console.log(id, 'start')
++    await p.evaluate((path) => window.begin(path), path)
++    await p.waitForSelector('.resulttime', { timeout: 180000 })
++    await p.waitForSelector('.record')
++    const run = await inspect()
++    assert.equal(run.last.id, id)
++    assert.ok(run.distance > 10 && run.longest <= (5 * 3.1) / 60 + 1e-6)
++    assert.ok(Math.abs(run.last.pose.x - exit.x) < 1.21 && Math.abs(run.last.pose.z - exit.z) < 0.26)
++    assert.equal(run.writes.length, index + 1)
++    const write = run.writes.at(-1)
++    assert.equal(write.key, key)
++    assert.equal(await p.evaluate((key) => localStorage.getItem(key), key), write.value)
++    const ms = Number(write.value)
++    assert.ok(ms > 0 && Number.isFinite(ms))
++    assert.ok(Math.abs(ms - ((run.frames - 1) * 1000) / 12) < 0.01)
++    const pad = (n) => String(Math.floor(n)).padStart(2, '0')
++    const score = pad(ms / 60000) + ':' + pad((ms / 1000) % 60) + ',' + pad((ms / 10) % 100)
++    assert.equal(await p.locator('.resulttime').count(), 1)
++    assert.equal(await p.textContent('.resulttime'), score)
++    assert.equal(await p.textContent('h2'), 'Ausgang erreicht')
++    const stats = () => p.locator('.sheet .option .mono').allTextContents()
++    assert.deepEqual(await stats(), ['––:––,––', score, '0'])
++    const row = {
++      id,
++      seed,
++      version,
++      start: last.pose,
++      exit,
++      beforeGoal: run.last.pose,
++      key,
++      ms,
++      score,
++      writes: 1,
++      frames: run.frames,
++      metresBeforeGoal: run.distance,
++      longestStep: run.longest,
++    }
++    await p.screenshot({ path: join(output, id + '.jpg'), quality: 87 })
++    if (index === 0 || index === 3) {
++      await click('retry')
++      await ready(index, id, start)
++      await click('map')
++      await screen('map')
++      await p.waitForFunction(() => document.getElementById('timer')?.textContent >= '00:01,00')
++      await p.keyboard.press('m')
++      await p.waitForSelector('.run')
++      await p.evaluate((path) => window.begin(path), path)
++      await p.waitForSelector('.resulttime', { timeout: 60000 })
++      assert.equal(await p.locator('.resulttime').count(), 1)
++      assert.deepEqual(await stats(), [score, score, '1'])
++      assert.equal(await p.locator('.record').count(), 0)
++      assert.deepEqual((await inspect()).writes, run.writes)
++      row.retry = { slower: await p.textContent('.resulttime'), maps: 1, writes: 0 }
++      assert.ok(row.retry.slower > score)
++    }
++    assert.deepEqual(errors, [])
++    console.log(row.id, row.score, row.frames, 'OK')
++    results.push(row)
++    if (index === 2 || index === 11) {
++      assert.equal(await p.locator('[data-act=next]').count(), 0)
++      await click('menu')
++      await screen('menu')
++      if (index === 2) {
++        for (let i = 0; i < 3; i++) assert.equal(await best('level' + i), results[i].score)
++        await click('campaign')
++        await click('theme0')
++        await click('office-01')
++      }
++    } else await click('next')
++  }
++  await p.reload()
++  for (let i = 0; i < 3; i++) {
++    assert.equal(await best('theme' + i), '3 von 3 geschafft')
++    await click('theme' + i)
++    for (const r of results.slice(3 + 3 * i, 6 + 3 * i)) assert.equal(await best(r.id), r.score)
++    await click('places')
++  }
++  await click('classics')
++  for (let i = 0; i < 3; i++) assert.equal(await best('level' + i), results[i].score)
++  assert.deepEqual(await p.evaluate(() => window.writes), [])
++  assert.deepEqual(errors, [])
++  await save('routes.json', {
++    browser: browser.version(),
++    viewport,
++    source,
++    stepMs: 83.33333333,
++    quality: 'Sparsam',
++    sound: false,
++    serviceWorkers: 'block',
++    reloaded: true,
++    results,
++  })
++  if (reference) {
++    const before = await read(reference)
++    assert.deepEqual(before.viewport, viewport)
++    assert.equal(before.stepMs, 83.33333333)
++    assert.equal(before.results.length, results.length)
++    const comparison = results.map((r, i) => {
++      const b = before.results[i]
++      for (const k of ['id', 'seed', 'version', 'start', 'exit', 'key', 'score', 'writes', 'frames'])
++        assert.deepEqual(r[k], b[k], r.id + ' ' + k)
++      assert.equal(r.retry?.maps, b.retry?.maps)
++      assert.equal(r.retry?.writes, b.retry?.writes)
++      const ms = Math.abs(r.ms - b.ms)
++      const metres = Math.abs(r.metresBeforeGoal - b.metresBeforeGoal)
++      const position = Math.hypot(r.beforeGoal.x - b.beforeGoal.x, r.beforeGoal.z - b.beforeGoal.z)
++      const yaw = Math.abs(r.beforeGoal.yaw - b.beforeGoal.yaw)
++      assert.ok(ms < 0.01 && metres <= 3.1 / 60 && position <= 3.1 / 60 && yaw <= 2.25 / 60)
++      return { id: r.id, ms, metres, position, yaw }
++    })
++    await save('comparison.json', { reference, comparison })
++  }
++} catch (error) {
++  console.error(error)
++  if (p)
++    await save('error.json', {
++      error: error.stack,
++      errors,
++      results,
++      debug: await p
++        .evaluate(() => ({
++          last: window.last,
++          screen: document.querySelector('#ui')?.dataset.screen,
++          writes: window.writes,
++          body: document.body.innerText,
++          frames: window.progress?.frames,
++          waypoint: window.progress?.i,
++        }))
++        .catch(() => null),
++    })
++  process.exitCode = 1
++} finally {
++  await browser?.close()
++  await server.close()
++}

@@ -1,0 +1,89 @@
+
+> restlicht@1.0.0 build
+> npm run build:engine && npm run levels:verify && npm run typecheck && vite build && node tools/precache.mjs
+
+
+> restlicht@1.0.0 build:engine
+> npm run sdk:verify && vite build --config vite.engine.config.ts && tsc -p tsconfig.engine.json && node tools/engine/verify.mjs library
+
+
+> restlicht@1.0.0 sdk:verify
+> node sdk/xtend.mjs verify
+
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 6 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-engine/browser/index.js   0.35 kB │ gzip: 0.20 kB
+dist-engine/geometry/index.js  1.52 kB │ gzip: 0.61 kB
+dist-engine/three/index.js     1.77 kB │ gzip: 0.76 kB
+dist-engine/assets/index.js    1.85 kB │ gzip: 0.77 kB
+dist-engine/xtend/index.js     2.62 kB │ gzip: 1.15 kB
+dist-engine/core/index.js      4.06 kB │ gzip: 1.42 kB
+✓ built in 41ms
+Standalone Core ESM + declarations OK (ES2022, types [], strict, skipLibCheck false)
+
+> restlicht@1.0.0 levels:verify
+> node tools/levels/run.mjs verify
+
+┌─────────┬──────────────┬────────────────────┬────────┬────────────────────┬────────────────────┬──────────┬────────┬──────────┬───────┬───────┬─────────────────────┬───────────┬────────┬───────┬───────────┐
+│ (index) │ id           │ revision           │ seed   │ length             │ rawLength          │ branches │ cycles │ deadEnds │ rooms │ turns │ replaceable         │ instances │ lights │ walls │ obstacles │
+├─────────┼──────────────┼────────────────────┼────────┼────────────────────┼────────────────────┼──────────┼────────┼──────────┼───────┼───────┼─────────────────────┼───────────┼────────┼───────┼───────────┤
+│ 0       │ 'office-01'  │ '6a6bdda249472b32' │ 387349 │ 120.23345124419437 │ 119.27235012886888 │ 6        │ 2      │ 8        │ 42    │ 5     │ 0.2222222222222222  │ 396       │ 131    │ 142   │ 112       │
+│ 1       │ 'office-02'  │ 'e24f8320f1d124cb' │ 387296 │ 138.31698919250994 │ 131.88768963215466 │ 7        │ 3      │ 7        │ 56    │ 4     │ 0.7142857142857143  │ 630       │ 165    │ 187   │ 188       │
+│ 2       │ 'office-03'  │ '237614f6d84bc9b0' │ 387341 │ 160.2722094341242  │ 157.611986487618   │ 9        │ 4      │ 9        │ 72    │ 12    │ 0.33333333333333337 │ 728       │ 223    │ 238   │ 211       │
+│ 3       │ 'airport-01' │ 'c6f8bd6f81727c84' │ 387332 │ 265.14620274040607 │ 259.45479153864034 │ 12       │ 5      │ 8        │ 72    │ 12    │ 0.2941176470588235  │ 519       │ 289    │ 227   │ 202       │
+│ 4       │ 'airport-02' │ '0185f8dd5afc8a01' │ 387297 │ 308.83132543208336 │ 302.97558935780785 │ 16       │ 7      │ 13       │ 99    │ 19    │ 0.625               │ 712       │ 397    │ 307   │ 265       │
+│ 5       │ 'airport-03' │ '9594ac2ae4703d08' │ 387340 │ 379.6198035465887  │ 376.3652600925429  │ 20       │ 9      │ 14       │ 120   │ 18    │ 0.2857142857142857  │ 863       │ 481    │ 372   │ 340       │
+│ 6       │ 'tunnels-01' │ '9a63fd7a80160316' │ 387354 │ 428.05690056463266 │ 421.26554525869506 │ 20       │ 10     │ 13       │ 168   │ 43    │ 0.15384615384615385 │ 761       │ 271    │ 541   │ 113       │
+│ 7       │ 'tunnels-02' │ '7eeed3f8e96a0dcf' │ 387339 │ 518.7018085556546  │ 510.74432191853066 │ 26       │ 13     │ 14       │ 224   │ 58    │ 0.23893805309734517 │ 1036      │ 357    │ 716   │ 166       │
+│ 8       │ 'tunnels-03' │ '38102a4db6acb23b' │ 387295 │ 624.6705283260814  │ 616.757243690176   │ 32       │ 16     │ 20       │ 285   │ 56    │ 0.29007633587786263 │ 1296      │ 452    │ 906   │ 223       │
+└─────────┴──────────────┴────────────────────┴────────┴────────────────────┴────────────────────┴──────────┴────────┴──────────┴───────┴───────┴─────────────────────┴───────────┴────────┴───────┴───────────┘
+
+> restlicht@1.0.0 typecheck
+> tsc --noEmit
+
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 132 modules transformed.
+rendering chunks...
+[XTend] 32 verifizierte Module in 6 Chunks · 825c71127b8ea8aa011c713f74813cdc188bd822
+computing gzip size...
+dist/index.html                                                 1.18 kB │ gzip:   0.61 kB
+dist/xtend.json                                                 2.20 kB │ gzip:   0.65 kB
+dist/assets/xtend-classic-dev-api-tKRA3ZAo.js                   6.16 kB
+dist/xtend-LICENSE.txt                                         11.36 kB │ gzip:   3.97 kB
+dist/assets/ibm-plex-mono-latin-500-normal-DRBRHyJt.woff       13.13 kB
+dist/assets/ibm-plex-mono-latin-500-normal-DCk7SIos.woff2      14.90 kB
+dist/third-party-LICENSE.txt                                   17.03 kB │ gzip:   2.61 kB
+dist/assets/barlow-condensed-latin-700-normal-Dmwat-ge.woff    18.82 kB
+dist/assets/barlow-condensed-latin-600-normal-BFJEwTuo.woff    18.89 kB
+dist/assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2   22.31 kB
+dist/assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2   22.44 kB
+dist/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2           24.53 kB
+dist/assets/api-Dt-hNxZs.js                                    27.70 kB
+dist/assets/index-Ds6U9mNq.css                                 17.41 kB │ gzip:   5.33 kB
+dist/assets/rmt-scheduler-compat-Db6G4yys.js                   16.98 kB │ gzip:   5.74 kB
+dist/assets/rmt-kernel-orchestration-controller-DRzVwp4_.js    25.26 kB │ gzip:   7.47 kB
+dist/assets/xtend-loader-DGKVbk-O.js                           39.46 kB │ gzip:  11.82 kB
+dist/assets/xtend-fabric-CHFuvbzz.js                           69.39 kB │ gzip:  18.02 kB
+dist/assets/index-BFrXtbSm.js                                 564.97 kB │ gzip: 177.33 kB
+dist/assets/three-DVdrX9ii.js                                 653.31 kB │ gzip: 162.95 kB
+dist/assets/rmt-runtime.esm-C_Sv1imO.js                       685.05 kB │ gzip: 176.73 kB
+✓ built in 1.11s
+[PWA] 118 Dateien + Service Worker · f3715b16dab137cd3a5d
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+
+ RUN  v4.1.12 <workspace>
+
+
+ Test Files  4 passed (4)
+      Tests  42 passed (42)
+   Start at  23:23:20
+   Duration  3.44s (transform 278ms, setup 0ms, import 391ms, tests 3.31s, environment 1ms)
+
+Start, M, 5, HUD, Escape, XTend resume, Bewegung, Pause, Neustart, Canvas OK
+Kurzer Tastendruck OK

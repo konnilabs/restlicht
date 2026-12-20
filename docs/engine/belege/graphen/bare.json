@@ -1,0 +1,54 @@
+{
+  "app": "bare",
+  "required": [
+    "core",
+    "browser",
+    "three"
+  ],
+  "ids": [
+    "\u0000vite/modulepreload-polyfill.js",
+    "arcade/bare.ts",
+    "arcade/board.ts",
+    "arcade/index.html",
+    "arcade/main.ts",
+    "arcade/round.ts",
+    "arcade/style.css",
+    "dist-engine-bare/browser/index.js",
+    "dist-engine-bare/core/index.js",
+    "dist-engine-bare/three/index.js",
+    "node_modules/three/build/three.core.js",
+    "node_modules/three/build/three.module.js",
+    "node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js"
+  ],
+  "chunks": [
+    {
+      "file": "assets/three-DZeGZXal.js",
+      "entry": false,
+      "imports": [],
+      "dynamic": [],
+      "modules": [
+        "node_modules/three/build/three.core.js",
+        "node_modules/three/build/three.module.js",
+        "node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js"
+      ]
+    },
+    {
+      "file": "assets/index-BBgIbeg4.js",
+      "entry": true,
+      "imports": [
+        "assets/three-DZeGZXal.js"
+      ],
+      "dynamic": [],
+      "modules": [
+        "\u0000vite/modulepreload-polyfill.js",
+        "dist-engine-bare/core/index.js",
+        "dist-engine-bare/browser/index.js",
+        "dist-engine-bare/three/index.js",
+        "arcade/round.ts",
+        "arcade/board.ts",
+        "arcade/bare.ts",
+        "arcade/main.ts"
+      ]
+    }
+  ]
+}

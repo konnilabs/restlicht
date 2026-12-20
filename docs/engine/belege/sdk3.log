@@ -1,0 +1,5 @@
+
+> restlicht@1.0.0 sdk:verify
+> node sdk/xtend.mjs verify
+
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}

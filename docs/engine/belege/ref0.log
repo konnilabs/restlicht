@@ -1,0 +1,10 @@
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+
+ RUN  v4.1.12 <workspace>
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  23:12:08
+   Duration  140ms (transform 28ms, setup 0ms, import 36ms, tests 3ms, environment 0ms)
+

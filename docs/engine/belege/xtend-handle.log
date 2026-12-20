@@ -1,0 +1,14 @@
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: cancel is not a function
+    at Object.dispose (http://127.0.0.1:5173/engine/xtend/index.ts:87:15)
+    at eval (eval at evaluate (:377:30), <anonymous>:27:10)
+    at async <anonymous>:388:23
+    at <workspace>/tools/engine/xtend.mjs:14:24 {
+  log: []
+}
+
+Node.js v26.0.0

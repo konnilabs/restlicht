@@ -1,0 +1,16 @@
+Start, M, 5, HUD, Escape, XTend resume, Bewegung, Pause, Neustart, Canvas OK
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Kurzer Tastendruck zwischen Frames verloren
+    at file://<workspace>/tools/engine/smoke.mjs:48:11 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: { x: 9, z: 22.7, yaw: 0, pitch: -0.045, crouch: 0 },
+  expected: { x: 9, z: 22.7, yaw: 0, pitch: -0.045, crouch: 0 },
+  operator: 'notDeepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.0.0

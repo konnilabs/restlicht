@@ -1,0 +1,40 @@
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ tests/engine-reference.test.ts (6 tests | 1 failed) 15ms
+   × does not simulate time before the very first movement on a stalled browser frame 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/engine-reference.test.ts > does not simulate time before the very first movement on a stalled browser frame
+AssertionError: expected { x: +0, z: 39.92000222388521, …(3) } to deeply equal { x: +0, z: 40, yaw: +0, …(2) }
+
+- Expected
++ Received
+
+  {
+    "crouch": 0,
+    "pitch": 0,
+    "x": 0,
+    "yaw": 0,
+-   "z": 40,
++   "z": 39.92000222388521,
+  }
+
+ ❯ tests/engine-reference.test.ts:168:18
+    166|   rt.frame(ms=500)
+    167|   expect(g.elapsed).toBe(0)
+    168|   expect(g.pose).toEqual(course.start)
+       |                  ^
+    169|   rt.frame(ms+=50)
+    170|   expect(g.elapsed).toBe(50)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  23:19:09
+   Duration  277ms (transform 49ms, setup 0ms, import 60ms, tests 15ms, environment 0ms)
+

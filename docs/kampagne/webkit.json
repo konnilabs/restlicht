@@ -1,0 +1,89 @@
+{
+  "browser": "WebKit 27.2",
+  "offline": true,
+  "maps": [
+    {
+      "id": "office-01",
+      "geometries": 94,
+      "textures": 18,
+      "restart": {
+        "geometries": 94,
+        "textures": 18
+      }
+    },
+    {
+      "id": "office-02",
+      "geometries": 92,
+      "textures": 22
+    },
+    {
+      "id": "office-03",
+      "geometries": 94,
+      "textures": 21
+    },
+    {
+      "id": "airport-01",
+      "geometries": 70,
+      "textures": 29,
+      "restart": {
+        "geometries": 70,
+        "textures": 29
+      }
+    },
+    {
+      "id": "airport-02",
+      "geometries": 88,
+      "textures": 31
+    },
+    {
+      "id": "airport-03",
+      "geometries": 34,
+      "textures": 10
+    },
+    {
+      "id": "tunnels-01",
+      "geometries": 53,
+      "textures": 9,
+      "restart": {
+        "geometries": 53,
+        "textures": 9
+      }
+    },
+    {
+      "id": "tunnels-02",
+      "geometries": 54,
+      "textures": 10
+    },
+    {
+      "id": "tunnels-03",
+      "geometries": 60,
+      "textures": 9
+    },
+    {
+      "id": "office",
+      "geometries": 135,
+      "textures": 37
+    },
+    {
+      "id": "airport",
+      "geometries": 109,
+      "textures": 31
+    },
+    {
+      "id": "tunnels",
+      "geometries": 97,
+      "textures": 13
+    }
+  ],
+  "checks": [
+    "Katalogfehler und Klassiker",
+    "Dateiintegrität",
+    "Nur gewählte Karte geladen",
+    "Abbruch während GLB-Download und verspätete Antwort nach Themenwechsel",
+    "Neustart ohne Netzwerk und alle Karten offline",
+    "Alle Themen und Karten",
+    "Gehen, Karte, Zoom, Pause und Neustart je Thema",
+    "Startpose, Uhr und GPU-Ressourcen nach Neustart",
+    "Alle drei Klassiker geladen und zur Levelwahl zurückgekehrt"
+  ]
+}

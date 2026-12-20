@@ -1,0 +1,725 @@
+diff --git a/engine/browser/index.ts b/engine/browser/index.ts
+index ef5babe..3ad0390 100644
+--- a/engine/browser/index.ts
++++ b/engine/browser/index.ts
+@@ -7,6 +7,9 @@ export function frames(target: { frame(now: number): void }) {
+   }
+   return {
+     id: 'frames',
++    get active() {
++      return Number(request !== undefined)
++    },
+     start() {
+       request = requestAnimationFrame(loop)
+     },
+diff --git a/engine/xtend/index.ts b/engine/xtend/index.ts
+new file mode 100644
+index 0000000..6b90461
+--- /dev/null
++++ b/engine/xtend/index.ts
+@@ -0,0 +1,125 @@
++import { createStore, render, schedule, type XTendDescriptor } from '@ccslabs/xtend'
++export { readyXTend } from '@ccslabs/xtend'
++export type Descriptor = XTendDescriptor
++
++type Options<S> = {
++  name: string
++  afterPaint?: (state: S) => void
++  /** Optional fast text binding, e.g. a score or timer. */
++  textTarget?: string
++}
++
++// Only plain, immutable display projections belong here, never a scene or game instance.
++function equal(a: unknown, b: unknown): boolean {
++  if (Object.is(a, b)) return true
++  if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b))
++    return false
++  const keys = Object.keys(a)
++  return (
++    keys.length === Object.keys(b).length &&
++    keys.every((k) => Object.hasOwn(b, k) && equal(Reflect.get(a, k), Reflect.get(b, k)))
++  )
++}
++
++// The pinned build declares a cancellation function. In kernel mode the public
++// scheduler instead returns a task handle. Both represent an owned subscription.
++function cancelTask(task: unknown) {
++  if (typeof task === 'function') task()
++  else if (task && typeof task === 'object' && 'cancel' in task && typeof task.cancel === 'function') task.cancel()
++}
++
++/** One store and one subscription per mount. Scheduling and DOM commits stay with XTend. */
++export function mount<S extends object>(
++  root: HTMLElement,
++  initial: S,
++  descriptor: (state: S) => Descriptor,
++  options: Options<S>
++) {
++  const store = createStore<{ model: S; label: string }>({
++    states: [
++      { id: 'model', type: 'object', initial },
++      { id: 'label', type: 'string', initial: '' },
++    ],
++  })
++  const get = () => store.getState('model')
++  const lifetime = new AbortController()
++  let dirty = true,
++    pending = false,
++    publications = 0
++  let cancel: unknown
++  let after: unknown
++  const disposed = () => lifetime.signal.aborted
++  function notify() {
++    if (pending || disposed()) return
++    pending = true
++    cancel = schedule(
++      () => {
++        cancel = undefined
++        pending = false
++        if (disposed()) return
++        if (dirty) {
++          dirty = false
++          const state = get()
++          const focus = root.contains(document.activeElement) && document.activeElement?.getAttribute('data-act')
++          render(root, descriptor(state))
++          cancelTask(after)
++          after = schedule(
++            () => {
++              after = undefined
++              if (disposed()) return
++              options.afterPaint?.(state)
++              if (focus)
++                root
++                  .querySelector<HTMLElement>('[data-act="' + CSS.escape(focus) + '"]')
++                  ?.focus({ preventScroll: true })
++            },
++            { endpointName: options.name + '.mount', scope: 'game', kind: 'after_paint' }
++          )
++        } else if (options.textTarget) {
++          const node = root.querySelector(options.textTarget)
++          if (node) render(node, { type: 'text', text: store.getState('label') })
++        }
++      },
++      { endpointName: options.name + '.shell', scope: 'game' }
++    )
++  }
++  const unsubscribe = store.subscribe(notify)
++  notify()
++  return {
++    get,
++    set(patch: Partial<S>, draw = true) {
++      if (disposed()) return
++      const state = get()
++      const changed: Partial<S> = {}
++      for (const key of Object.keys(patch) as (keyof S)[]) {
++        if (!equal(state[key], patch[key])) changed[key] = patch[key]
++      }
++      if (!Object.keys(changed).length) return
++      dirty ||= draw
++      publications++
++      store.setState('model', { ...state, ...changed })
++    },
++    text(label: string) {
++      if (disposed() || !options.textTarget || store.getState('label') === label) return
++      publications++
++      store.setState('label', label)
++    },
++    listen(dispatch: (action: string) => void) {
++      const onClick = (event: Event) => {
++        const id = (event.target as Element).closest<HTMLElement>('[data-act]')?.dataset.act
++        if (id) dispatch(id)
++      }
++      root.addEventListener('click', onClick, { signal: lifetime.signal })
++      return () => root.removeEventListener('click', onClick)
++    },
++    stats: () => ({ subscriptions: Number(!disposed()), publications }),
++    dispose() {
++      if (disposed()) return
++      lifetime.abort()
++      unsubscribe()
++      cancelTask(cancel)
++      cancelTask(after)
++      root.replaceChildren()
++    },
++  }
++}
+diff --git a/src/main.ts b/src/main.ts
+index 1809027..0a71fe7 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,6 +1,6 @@
+ import { Runtime, type Tick, type Frame } from '@engine/core'
+ import { frames } from '@engine/browser'
+-import { readyXTend } from '@ccslabs/xtend'
++import { readyXTend } from '@engine/xtend'
+ import '@fontsource/barlow-condensed/latin-600.css'
+ import '@fontsource/barlow-condensed/latin-700.css'
+ import '@fontsource/ibm-plex-mono/latin-500.css'
+@@ -22,6 +22,8 @@ import { defaults, preferences, display, settingsKey, type Slider } from './opti
+ import type { Options, Pose } from './types'
+ 
+ const runtime: GameRuntime = new Runtime()
++const host = frames(runtime)
++const metrics = () => ({ ...ui.stats(), frames: host.active })
+ const lifetime = new AbortController()
+ const listeners = { signal: lifetime.signal }
+ const root = document.querySelector<HTMLElement>('#ui')!
+@@ -39,7 +41,7 @@ let touchCrouch = false
+ let lastClock = 0,
+   lastPreview = -1
+ await readyXTend()
+-const ui = createUI(root, options, () => touchCrouch)
++let ui: ReturnType<typeof createUI>
+ const screen = () => ui.get().screen
+ async function catalog() {
+   const controller = new AbortController()
+@@ -206,7 +208,7 @@ function change(settings: Partial<Options>, slider?: Slider) {
+   }
+   view?.configure(options)
+   if (!options.sound) sound.silence()
+-  ui.set({ options, stats: options.developer && ui.get().stats }, !slider)
++  ui.set({ options: { ...options }, stats: options.developer && ui.get().stats }, !slider)
+   if (slider) {
+     if (slider === 'bob') lastPreview = performance.now() + 1650
+     const output = document.getElementById('out-' + slider)
+@@ -247,76 +249,71 @@ function connectUI() {
+     },
+     listeners
+   )
+-  root.addEventListener(
+-    'click',
+-    (event) => {
+-      const a = (event.target as Element).closest<HTMLElement>('[data-act]')?.dataset.act
+-      if (!a || ((loading || screen() === 'loading') && a !== 'menu')) return
+-      if (screen() === 'menu') {
+-        if (/^level[012]$/.test(a)) return void start(Number(a.at(-1)))
+-        if (/^theme[012]$/.test(a)) return ui.set({ theme: Number(a.at(-1)) })
+-        const selected = ui.get().entries.findIndex((e) => e.id === a)
+-        if (selected !== -1) return void start(levels.length + selected)
+-      }
+-      switch (a) {
+-        case 'reload':
+-          if (ui.get().catalogError) {
+-            ui.set({ catalogError: '' })
+-            void catalog()
+-          }
+-          break
+-        case 'classics':
+-        case 'campaign':
+-        case 'places':
+-          ui.set({ classics: a === 'classics', theme: null })
+-          break
+-        case 'menu':
+-          reset()
+-          ui.menu()
+-          break
+-        case 'tour':
+-        case 'stats':
+-        case 'map':
+-        case 'pause':
+-        case 'resume':
+-          runtime.control(a)
+-          break
+-        case 'zoom':
+-          ui.set({ detail: !ui.get().detail })
+-          break
+-        case 'crouch':
+-          runtime.action('crouch')
+-          break
+-        case 'retry':
+-          void start(ui.get().index)
+-          break
+-        case 'next':
+-          void start(ui.get().index + 1)
+-          break
+-        case 'settings':
+-        case 'help':
+-          ui.set({ screen: a })
+-          break
+-        case 'defaults':
+-          change(defaults())
+-          break
+-        case 'sound':
+-        case 'footsteps':
+-        case 'developer':
+-        case 'calm':
+-          change({ [a]: !options[a] })
+-          break
+-        case 'qualityHoch':
+-        case 'qualitySparsam':
+-          change({ quality: a === 'qualityHoch' ? 'Hoch' : 'Sparsam' })
+-          break
+-        case 'close':
+-          closeSheet()
+-          break
+-      }
+-    },
+-    listeners
+-  )
++  ui.listen((a) => {
++    if (!a || ((loading || screen() === 'loading') && a !== 'menu')) return
++    if (screen() === 'menu') {
++      if (/^level[012]$/.test(a)) return void start(Number(a.at(-1)))
++      if (/^theme[012]$/.test(a)) return ui.set({ theme: Number(a.at(-1)) })
++      const selected = ui.get().entries.findIndex((e) => e.id === a)
++      if (selected !== -1) return void start(levels.length + selected)
++    }
++    switch (a) {
++      case 'reload':
++        if (ui.get().catalogError) {
++          ui.set({ catalogError: '' })
++          void catalog()
++        }
++        break
++      case 'classics':
++      case 'campaign':
++      case 'places':
++        ui.set({ classics: a === 'classics', theme: null })
++        break
++      case 'menu':
++        reset()
++        ui.menu()
++        break
++      case 'tour':
++      case 'stats':
++      case 'map':
++      case 'pause':
++      case 'resume':
++        runtime.control(a)
++        break
++      case 'zoom':
++        ui.set({ detail: !ui.get().detail })
++        break
++      case 'crouch':
++        runtime.action('crouch')
++        break
++      case 'retry':
++        void start(ui.get().index)
++        break
++      case 'next':
++        void start(ui.get().index + 1)
++        break
++      case 'settings':
++      case 'help':
++        ui.set({ screen: a })
++        break
++      case 'defaults':
++        change(defaults())
++        break
++      case 'sound':
++      case 'footsteps':
++      case 'developer':
++      case 'calm':
++        change({ [a]: !options[a] })
++        break
++      case 'qualityHoch':
++      case 'qualitySparsam':
++        change({ quality: a === 'qualityHoch' ? 'Hoch' : 'Sparsam' })
++        break
++      case 'close':
++        closeSheet()
++        break
++    }
++  })
+   window.addEventListener(
+     'keydown',
+     (e) => {
+@@ -347,7 +344,12 @@ function connectUI() {
+     'pagehide',
+     (event) => {
+       runtime.control('pause')
+-      if (!event.persisted) runtime.dispose()
++      if (!event.persisted) {
++        runtime.dispose()
++        const report = (window as Window & { restlichtDisposed?: (sample: ReturnType<typeof metrics>) => void })
++          .restlichtDisposed
++        report?.(metrics())
++      }
+     },
+     listeners
+   )
+@@ -361,6 +363,7 @@ type Sample = {
+   index: number
+   pose: Pose
+   now: number
++  app: ReturnType<typeof metrics>
+   stats: ReturnType<View['stats']>
+ }
+ const probe = (window as Window & { restlichtFrame?: (s: Sample) => Command | undefined }).restlichtFrame
+@@ -372,6 +375,7 @@ function collect(t: number) {
+     tour: !!tour,
+     pose: { ...(tour?.pose ?? game.pose) },
+     now: t,
++    app: metrics(),
+     stats: view.stats(),
+   })
+   if (!tour) sample(runtime, command ?? input.read())
+@@ -431,10 +435,13 @@ function draw({ now: t }: Frame) {
+ }
+ runtime.add({
+   id: 'shell',
+-  start: connectUI,
++  start() {
++    ui = createUI(root, options, () => touchCrouch)
++    connectUI()
++  },
+   dispose() {
+     lifetime.abort()
+-    ui.dispose()
++    ui?.dispose()
+   },
+ })
+ runtime.add({
+@@ -452,5 +459,5 @@ runtime.add({
+   },
+ })
+ runtime.add({ id: 'presentation', dependsOn: ['game'], render: draw })
+-runtime.add(frames(runtime))
++runtime.add(host)
+ runtime.start()
+diff --git a/src/ui.ts b/src/ui.ts
+index 4e53663..b104b4e 100644
+--- a/src/ui.ts
++++ b/src/ui.ts
+@@ -1,4 +1,4 @@
+-import { createStore, render, schedule, type XTendDescriptor as Node } from '@ccslabs/xtend'
++import { mount, type Descriptor as Node } from '@engine/xtend'
+ import { levels } from './levels'
+ import { bestTime, formatTime, type Game } from './sim'
+ import type { Level, Options, Pose } from './types'
+@@ -49,7 +49,16 @@ const action = (id: string, label: string, primary = false) =>
+ const close = () => button('close', 'Schließen', 'square', icon('close'))
+ const brand = () => row('brand', h('img', { src: '/icons/mark.svg', alt: '' }), el('h1', '', 'RESTLICHT'))
+ export type Screen =
+-  'menu' | 'loading' | 'error' | 'play' | 'tour' | 'map' | 'pause' | 'result' | 'settings' | 'help'
++  | 'menu'
++  | 'loading'
++  | 'error'
++  | 'play'
++  | 'tour'
++  | 'map'
++  | 'pause'
++  | 'result'
++  | 'settings'
++  | 'help'
+ type State = {
+   screen: Screen
+   stats: boolean
+@@ -201,7 +210,11 @@ function settings({ options: o, inGame }: State) {
+       toggle('calm', 'Ruhiges Licht'),
+       toggle('sound', 'Ton'),
+       toggle('footsteps', 'Eigene Schritte'),
+-      toggle('developer', 'Entwicklermodus', span('dev-shortcuts', key('K'), 'Kamerafahrt', key('I'), 'Statistik')),
++      toggle(
++        'developer',
++        'Entwicklermodus',
++        span('dev-shortcuts', key('K'), 'Kamerafahrt', key('I'), 'Statistik')
++      ),
+ 
+       row(
+         'actions',
+@@ -415,7 +428,7 @@ export function createUI(root: HTMLElement, options: Options, touchCrouch: () =>
+     stats: false,
+     tourHint: false,
+     index: 0,
+-    options,
++    options: { ...options },
+     best: best([]),
+     entries: [],
+     classics: false,
+@@ -427,71 +440,41 @@ export function createUI(root: HTMLElement, options: Options, touchCrouch: () =>
+     error: '',
+     inGame: false,
+   }
+-  const store = createStore<{ state: State; clock: number }>({
+-    states: [
+-      { id: 'state', type: 'object', initial },
+-      { id: 'clock', type: 'number', initial: 0 },
+-    ],
+-  })
+-  const get = () => store.getState('state')
+   let map: { level: Level; pose: Pose } | undefined
+-  let pending = false,
+-    repaint = true
+-  function notify() {
+-    if (pending) return
+-    pending = true
+-    schedule(
+-      () => {
+-        pending = false
+-        if (repaint) {
+-          repaint = false
+-          const s = get()
+-          root.dataset.screen = s.screen
+-          const active = document.activeElement?.getAttribute('data-act')
+-          render(root, screen(s))
+-          // The kernel commits descriptors asynchronously. Bind the map after mount.
+-          schedule(
+-            () => {
+-              const dest = root.querySelector<HTMLCanvasElement>('#floorplan')
+-              if (dest && map) floorPlan(map.level, map.pose, dest, s.detail)
+-              if (active)
+-                root.querySelector<HTMLElement>('[data-act="' + active + '"]')?.focus({ preventScroll: true })
+-            },
+-            { endpointName: 'restlicht.mount', scope: 'game', kind: 'after_paint' }
+-          )
+-        } else {
+-          const timer = root.querySelector('#timer')
+-          if (timer) render(timer, { type: 'text', text: formatTime(store.getState('clock')) })
+-        }
++  const shell = mount(
++    root,
++    initial,
++    (state) => {
++      root.dataset.screen = state.screen
++      return screen(state)
++    },
++    {
++      name: 'restlicht',
++      textTarget: '#timer',
++      afterPaint(state) {
++        const dest = root.querySelector<HTMLCanvasElement>('#floorplan')
++        if (dest && map) floorPlan(map.level, map.pose, dest, state.detail)
+       },
+-      { endpointName: 'restlicht.shell', scope: 'game' }
+-    )
+-  }
+-  const dispose = store.subscribe(notify)
+-  notify()
+-  function set(patch: Partial<State>, draw = true) {
+-    if (draw) repaint = true
+-    store.patchState('state', patch)
+-  }
++    }
++  )
++  const { get, set } = shell
+   return {
+-    get,
+-    set,
+-    dispose,
++    ...shell,
+     catalog: (entries: CatalogEntry[]) => set({ entries, best: best(entries), catalogError: '' }),
+     menu: () => {
+       map = undefined
+       set({ screen: 'menu', stats: false, inGame: false, best: best(get().entries) })
+     },
+-    clock: (ms: number) => store.setState('clock', ms),
+-    game: (game: Game) => {
++    clock: (ms: number) => shell.text(formatTime(ms)),
++    game: (game: Readonly<Game>) => {
+       const { mode, pose, level, started, elapsed, previousBest, best, maps, record } = game
+-      map = mode === 'map' ? { level, pose } : undefined
++      map = mode === 'map' ? { level, pose: { ...pose } } : undefined
+       set({
+         screen: mode,
+         inGame: true,
+         detail: false,
+         hud: { started, time: elapsed, crouched: touchCrouch() },
+-        result: { ms: elapsed, old: previousBest, best, maps, record },
++        ...(mode === 'result' && { result: { ms: elapsed, old: previousBest, best, maps, record } }),
+       })
+     },
+   }
+diff --git a/tests/engine-asset-browser.mjs b/tests/engine-asset-browser.mjs
+new file mode 100644
+index 0000000..866f865
+--- /dev/null
++++ b/tests/engine-asset-browser.mjs
+@@ -0,0 +1,107 @@
++// Dev harness. No writes to campaign exports or to the application bundle.
++import assert from 'node:assert/strict'
++import { readFileSync } from 'node:fs'
++import { chromium } from 'playwright'
++import { createServer } from 'vite'
++
++const { models } = JSON.parse(readFileSync('public/assets/models/manifest.json', 'utf8'))
++const server = await createServer({ server: { host: '127.0.0.1', port: 5368, hmr: false }, logLevel: 'error' })
++let browser
++try {
++  await server.listen()
++  browser = await chromium.launch({
++    channel: 'chromium',
++    args: ['--enable-gpu', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])],
++  })
++  const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block' })
++  const errors = []
++  page.on('pageerror', e => errors.push(e.message))
++  await page.route('**/mesh-test', route => route.fulfill({ contentType: 'text/html', body: '<canvas></canvas>' }))
++  await page.goto(server.resolvedUrls.local[0] + 'mesh-test')
++  const runs = await page.evaluate(async () => {
++    const { View } = await import('/src/view.ts')
++    const { Kit } = await import('/src/kit.ts')
++    const { levels, pose } = await import('/src/levels.ts')
++    const canvas = document.querySelector('canvas')
++    const read = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
++    const mounts = []
++    const resize = new Set()
++    const add = window.addEventListener, remove = window.removeEventListener
++    window.addEventListener = function (type, listener, options) {
++      if (type === 'resize') resize.add(listener)
++      add.call(this, type, listener, options)
++    }
++    window.removeEventListener = function (type, listener, options) {
++      if (type === 'resize') resize.delete(listener)
++      remove.call(this, type, listener, options)
++    }
++
++    for (let n = 0; n < 2; n++) {
++      const view = new View(canvas)
++      const active = resize.size
++      const samples = [], caches = []
++      for (const [i, id] of ['chair', 'bench', 'pump'].entries()) {
++        const level = levels[i]
++        const kit = new Kit(level, [])
++        const { x, z } = level.start
++        kit.model(id, x, 0, z)
++        await kit.finish(view.models)
++        const submitted = new Set()
++        const meshes = kit.scene.children.filter(node => node.userData.model === id)
++        for (const mesh of meshes) {
++          if (!mesh.isInstancedMesh || mesh.userData.source !== 'blender') throw Error('Unexpected mesh: ' + id)
++          mesh.onBeforeRender = () => { if (mesh.count) submitted.add(mesh.material.name) }
++        }
++        const options = { quality: 'Hoch', calm: true, fov: 70, bob: 0 }
++        view.use(kit, options)
++        for (const quality of ['Hoch', 'Sparsam']) {
++          view.configure({ ...options, quality })
++          read.canvas.width = canvas.width
++          read.canvas.height = canvas.height
++          for (const distance of [2, 12, 36]) {
++            const render = (visible) => {
++              for (const mesh of meshes) mesh.visible = visible
++              view.render(pose(x, z + distance, 0, -Math.atan(0.95 / distance)), performance.now())
++              read.drawImage(canvas, 0, 0)
++              return read.getImageData(0, 0, canvas.width, canvas.height).data
++            }
++            submitted.clear()
++            const image = render(true), blank = render(false)
++            let pixels = 0
++            for (let j = 0; j < image.length; j += 4) {
++              if (Math.max(
++                Math.abs(image[j] - blank[j]),
++                Math.abs(image[j + 1] - blank[j + 1]),
++                Math.abs(image[j + 2] - blank[j + 2])
++              ) > 5) pixels++
++            }
++            samples.push({ id, quality, distance, materials: [...submitted].sort(), pixels })
++          }
++        }
++        view.clear()
++        caches.push(view.stats().models)
++      }
++      view.dispose()
++      view.dispose()
++      mounts.push({ active, detached: resize.size, sameCanvas: document.querySelector('canvas') === canvas, caches, samples })
++    }
++    return mounts
++  })
++  assert.deepEqual(errors, [])
++  for (const run of runs) {
++    assert.equal(run.active, 1)
++    assert.equal(run.detached, 0)
++    assert.equal(run.sameCanvas, true)
++    assert.equal(run.samples.length, 18)
++    for (const cache of run.caches) assert.deepEqual(cache, { entries: 0, references: 0, loading: 0 })
++    for (const sample of run.samples) {
++      assert.deepEqual(sample.materials, models[sample.id].materials)
++      assert.ok(sample.pixels > 0, JSON.stringify(sample))
++    }
++  }
++  assert.deepEqual(runs[0], runs[1])
++  console.log(JSON.stringify({ browser: browser.version(), mounts: runs.length, ...runs[0] }, null, 2))
++} finally {
++  await browser?.close()
++  await server.close()
++}
+diff --git a/tools/engine/xtend.mjs b/tools/engine/xtend.mjs
+new file mode 100644
+index 0000000..584b251
+--- /dev/null
++++ b/tools/engine/xtend.mjs
+@@ -0,0 +1,84 @@
++import { chromium } from 'playwright'
++import { createServer } from 'vite'
++import assert from 'node:assert/strict'
++const server = await createServer({ server: { host: '127.0.0.1', port: 0, hmr: false }, logLevel: 'error' })
++const browser = await chromium.launch({ channel: 'chromium' })
++try {
++  await server.listen()
++  const p = await browser.newPage()
++  const loaded = [],
++    errors = []
++  p.on('response', (r) => {
++    if (r.url().includes('/.sdk/')) loaded.push(new URL(r.url()).pathname)
++  })
++  p.on('pageerror', (e) => errors.push(e.message))
++  await p.route('**/adapter.html', (r) => r.fulfill({ contentType: 'text/html', body: '<main></main>' }))
++  await p.goto(server.resolvedUrls.local[0] + 'adapter.html')
++  const result = await p.evaluate(async () => {
++    const { mount, readyXTend } = await import('/engine/xtend/index.ts')
++    await readyXTend()
++    let actions = 0,
++      renders = 0
++    const root = document.querySelector('main')
++    const wait = async () => {
++      for (let i = 0; i < 5; i++) await new Promise((r) => requestAnimationFrame(r))
++    }
++    const log = []
++    for (let i = 0; i < 3; i++) {
++      const state = { score: 81, other: { same: true } }
++      const ui = mount(
++        root,
++        state,
++        (s) => {
++          renders++
++          return {
++            type: 'element',
++            tag: 'button',
++            attributes: { 'data-act': 'hit' },
++            children: [{ type: 'text', text: String(s.score) }],
++          }
++        },
++        { name: 'score' }
++      )
++      ui.listen((a) => {
++        if (a === 'hit') actions++
++      })
++      await wait()
++      const initial = root.textContent
++      ui.set({ score: Math.round(81.4) })
++      ui.set({ score: Math.round(81.3), other: { same: true } })
++      await wait()
++      const unchanged = ui.stats()
++      root.firstChild.click()
++      ui.set({ score: 82 })
++      await wait()
++      const changed = root.textContent
++      ui.dispose()
++      ui.dispose()
++      ui.set({ score: 0 })
++      await wait()
++      log.push([initial, unchanged, changed, ui.stats(), root.textContent])
++    }
++    return { log, renders, actions }
++  })
++  assert.deepEqual(errors, [])
++  assert.equal(result.renders, 6)
++  assert.equal(result.actions, 3)
++  for (const entry of result.log)
++    assert.deepEqual(entry, [
++      '81',
++      { subscriptions: 1, publications: 0 },
++      '82',
++      { subscriptions: 0, publications: 1 },
++      '',
++    ])
++  for (const suffix of ['xtend.js', 'xtend-registry.mjs', 'rmt-kernel/dist/scheduler.js'])
++    assert.ok(
++      loaded.some((v) => v.endsWith('/.sdk/xtend/' + suffix)),
++      suffix
++    )
++  console.log(JSON.stringify({ result, loaded }, null, 2))
++} finally {
++  await browser.close()
++  await server.close()
++}

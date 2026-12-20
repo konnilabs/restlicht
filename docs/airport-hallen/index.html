@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RESTLICHT · Offene Abflughallen</title>
+<style>
+@font-face{font-family:Barlow;src:local("Barlow Condensed SemiBold"),url(../../dist/assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2)}
+@font-face{font-family:Manrope;src:local("Manrope"),url(../../dist/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2)}
+:root{color-scheme:dark;--gold:#ffcc6f;--sub:#adc0cd;--line:#35414c;--cyan:#66d8ca;--red:#ff917a}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(94%,1312px);background:#10161c;color:#f2f6fa;font:15px/1.55 Manrope,system-ui,sans-serif;padding:21px 0 52px}
+header,.flex,.row,nav,.legend{display:flex;align-items:center;gap:12px}
+header,.flex{justify-content:space-between}
+header,.kicker,small,.badge,dt{font:500 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em}
+header{color:var(--sub);padding-bottom:14px;border-bottom:1px solid var(--line)}
+header b{font:bold 17px/1.1 system-ui;letter-spacing:.23em;color:white}
+header i{display:inline-block;background:var(--gold);width:5px;height:13px;margin-right:10px}
+h1,h2,h3{font:normal 48px/1 Barlow,'Arial Narrow',sans-serif;margin:0}
+h2{font-size:35px}h3{font-size:27px}
+nav,.row{gap:5px}
+button{color:#dce7ef;background:#1d2730;padding:10px 15px;border:1px solid var(--line);border-radius:4px;font:650 14px/1.35 Manrope,system-ui;cursor:pointer}
+button:hover{background:#32404e}
+button[aria-pressed=true]{color:#111b20;background:var(--gold);border-color:var(--gold)}
+button:focus-visible,summary:focus-visible,.stage:focus-within,svg:focus-visible{outline:2px solid white;outline-offset:3px}
+.top{margin:21px 0 22px}.top .kicker{margin-bottom:5px}
+.kicker,small{color:var(--gold)}
+main,section{display:grid;grid-template-columns:minmax(0,2.52fr) minmax(288px,1fr);gap:clamp(22px,3vw,48px)}
+.stage{position:relative;overflow:hidden;aspect-ratio:16/9;background:#212a33;--cut:50%;isolation:isolate;border-radius:4px}
+.stage img,.stage input{width:100%;height:100%;position:absolute;inset:0;margin:0}
+#after{clip-path:inset(0 0 0 var(--cut))}
+.stage input{opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y}
+.badge{position:absolute;top:15px;left:15px;color:white;background:#09121ce0;padding:5px 9px;border-radius:3px}
+#stageLabel{left:auto;right:15px;color:var(--gold)}
+#bar{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;transform:translateX(-50%);background:var(--gold);box-shadow:0 0 6px #0006}
+#bar:after{content:'‹  ›';white-space:pre;display:grid;place-items:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:43px;height:43px;background:var(--gold);color:#142029;font:bold 20px/1 system-ui;border-radius:50%;box-shadow:0 2px 6px #1017203b}
+#angle{font-size:13px;padding:8px 12px}
+.caption{margin-top:11px;color:var(--sub);font-size:13px}
+aside .row{margin:9px 0 22px}aside button{flex:1;padding:12px 4px;white-space:nowrap}
+p{margin:10px 0;color:#ccdae5}aside{align-self:start}
+dl{margin:18px 0 0;border-top:1px solid var(--line)}
+dl div{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--sub);font-size:11px}
+dd{font:14px/1.4 ui-monospace,monospace;margin:0}
+#note{font-size:13px;color:var(--sub)}
+section{border-top:1px solid var(--line);margin:28px 0;padding-top:26px;grid-template-columns:minmax(0,1.08fr) minmax(300px,1fr)}
+section h2{margin-bottom:15px}
+.plan{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#182129;border:1px solid #2e3b46;border-radius:5px;padding:14px 0}
+svg{display:block;width:94%;max-height:430px;overflow:visible}
+.legend{color:var(--sub);font-size:13px;flex-wrap:wrap;gap:5px 16px;margin:12px 0}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--swatch)}
+#spot{margin-top:17px;border-left:3px solid var(--gold);padding:4px 16px;background:#1b252e}
+#spot p{margin:8px 0}strong{color:white}
+details{border-block:1px solid var(--line);padding:18px 0}
+details p{max-width:90ch}
+summary{cursor:pointer;color:var(--gold);font-weight:700}
+@media(max-width:980px){
+  body{width:93%}main,section{grid-template-columns:1fr}
+  .top{align-items:flex-start;flex-direction:column}nav{width:100%}nav button{flex:1}aside .row{margin-bottom:14px}
+  .plan{order:2}dl div{padding:9px 0}h1{font-size:41px}
+}
+@media(max-width:560px){
+  body{font-size:14px;padding-top:15px}.top{margin:16px 0;gap:15px}
+  header{font-size:10px;letter-spacing:.02em}header b{font-size:14px}
+  nav button{padding:10px 1px;font-size:13px}
+  .caption,#angle{font-size:11px}#angle{padding:8px 7px}.badge{top:8px;left:8px;font-size:10px;padding:3px 6px}#stageLabel{right:8px}
+  #bar:after{width:34px;height:34px;font-size:16px}h2{font-size:30px}
+}
+a{color:var(--cyan);text-underline-offset:3px}
+[hidden]{display:none!important}
+#note2{font-size:14px}
+@media (max-width:560px){aside button{font-size:12px;padding:12px 3px}}
+</style>
+<header><b><i></i>RESTLICHT</b><span>Airport &nbsp;/&nbsp; Kampagne</span></header>
+<div class="flex top">
+  <div><div class="kicker" id="location"></div><h1>Offene Abflughallen</h1></div>
+  <nav aria-label="Karte"><button>Airport 01</button><button>Airport 02</button><button>Airport 03</button></nav>
+</div>
+<main>
+ <div>
+  <div class="stage">
+   <img id="before" alt="Grundriss vor dem Umbau">
+   <img id="after" alt="Vergleich am gleichen Kamerastandort">
+   <span class="badge" id="liveLabel">Vorher</span><span class="badge" id="stageLabel">Entwurf</span>
+   <div id="bar"></div>
+   <input type="range" min="0" max="100" step="1" value="50" aria-label="Anteil des früheren Spielbildes">
+  </div>
+  <div class="flex caption"><span>Trennlinie ziehen oder mit ← → verschieben</span><button id="angle">Blick wechseln ↻</button></div>
+ </div>
+ <aside>
+  <div class="kicker">Spielversion und frühere Entwürfe</div>
+  <div class="row" role="group" aria-label="Variante"><button data-mode="spiel">Im Spiel</button><button data-mode="breit">8,60 m</button><button data-mode="offen">10 m</button><button data-mode="halle">20 × 20 m</button></div>
+  <div aria-live="polite">
+   <h2 id="heading"></h2>
+   <p id="text"></p>
+   <dl>
+    <div><dt>Lösungsweg</dt><dd id="metric"></dd></div>
+    <div><dt>Rundwege</dt><dd id="cycles"></dd></div>
+    <div><dt>Abzweige</dt><dd id="branches"></dd></div>
+    <div><dt>Draw Calls</dt><dd id="calls"></dd></div>
+   </dl>
+   <p id="note">Die Zeichenaufrufe gelten für diesen Blick in hoher Qualität. Der Simulator erreichte in allen Varianten das Ziel.</p>
+  </div>
+ </aside>
+</main>
+<section>
+ <div class="plan">
+   <svg id="map" role="group" tabindex="0" aria-label="Grundriss mit einzeln geprüften Wänden und Durchgängen. Mit Pfeiltasten durch die Verbindungen gehen."></svg>
+ </div>
+ <div>
+  <div class="kicker" id="mapLabel"></div>
+  <h2 id="planTitle"></h2>
+  <p id="assessment"></p>
+  <div id="builtLegend" class="legend"><span style="--swatch:var(--gold)">Halle</span><span style="--swatch:var(--cyan)">Erweiterter Durchgang</span><span style="--swatch:var(--red)">Geschlossener Nebenweg</span></div>
+  <div id="studyLegend">
+  <div class="legend"><span style="--swatch:var(--gold)">Im Entwurf geändert</span><span style="--swatch:var(--cyan)">Durchgang verbreiterbar</span></div>
+  <div class="legend"><span style="--swatch:var(--red)">Abkürzung</span><span style="--swatch:#bdccdf">Gleiche Strecke</span><span style="--swatch:#c193fa">Blockiert</span></div>
+  </div>
+  <p>Wähle einen Punkt oder eine Modulgrenze im Plan für Details. Die Zahlen in den Feldern sind die Modulnummern.</p>
+  <div id="spot" aria-live="polite"></div>
+  <p id="note2"></p><a id="sheet">Alle Durchgänge, Gates und das Ziel im Bild ↗</a>
+ </div>
+</section>
+<details>
+ <summary>Vom Entwurf zur Spielkarte</summary>
+ <p><strong>Im Spiel.</strong> Der Generator bestimmt freie Übergänge aus der ersten Möblierung und schützt die angrenzenden Räume. Pro Karte verbindet er vier weitere Module zu einer Halle. Für neue Verbindungen schließt er geeignete Nebenwege. Dadurch bleibt die Zahl der Rundwege konstant. Die 37 grünen Durchgänge werden erst nach dem Einrichten erweitert. Die neuen Grundrisse haben jeweils eine eigene Bestzeitenliste.</p>
+ <p><strong>Frühere Entwürfe.</strong> Die übrigen drei Schaltflächen zeigen die ursprüngliche Studie und ihre Einzelprüfungen. Die dort getrennt untersuchten Varianten beziehen sich auf den Stand vor dem Umbau.</p>
+ <p><strong>Bestehende Durchgänge.</strong> Von 309 Übergängen lassen sich 37 einzeln auf 8,60 × 6,55 m oder auf die volle Modulbreite und Raumhöhe von 10 × 7,25 m öffnen, ohne die damalige Einrichtung zu verändern. Die Lücken ohne Punkt erfordern weitere Anpassungen. Für die Bilder wurden fünf 6 × 5,30 m große Durchgänge in drei Gruppen gewählt. Der Renderer lässt bei voller Öffnung die Rahmen und Stürze weg und schließt freie Mauerecken. Die logischen Verbindungen bleiben für die Sichtbarkeitsberechnung erhalten.</p>
+ <p><strong>Geschlossene Wände.</strong> Jede der 214 Wände wurde einzeln durch einen 10 m breiten Durchgang ersetzt. Bei gleicher Einrichtung verkürzte sich die Strecke in 139 Fällen, in 74 blieb sie gleich und einmal war die Achse durch Objekte blockiert. 37 Wände tragen Ausstattung. Die Einzelprüfung misst die Wege und ersetzt keine Abnahme der Möblierung. Mehrere Durchbrüche können sich gegenseitig beeinflussen.</p>
+ <p><strong>Große Hallen.</strong> Hier wurde pro Karte eine andere Stelle gewählt und die Einrichtung neu verteilt. Die vier verbundenen Module ergeben 400 m². Die drei Versuche bestehen die Architektur-, Möblierungs- und Laufprüfung. Ihre zusätzlichen Rundwege liegen außerhalb der bisherigen Generatorvorgaben. Die umgesetzten Hallen in 02 und 03 liegen deshalb und zum Schutz der Einrichtung an anderen Stellen.</p>
+ <p><strong>Messung.</strong> Die Weglängen stammen aus dem Analyzer und sind auf Zentimeter gerundet. Rundwege bezeichnen die unabhängigen Zyklen im Raumgraphen. Je Karte wurden 48 feste Kamerapositionen pro Qualitätsstufe und weitere Detailansichten geprüft. Draw Calls sind Zeichenaufträge, keine gemessenen Bildraten. Die Vergleichsbilder stammen aus dem Spielrenderer mit identischen Kamerawerten pro Bildpaar.</p>
+</details>
+<script src="karten.js"></script>
+<script src="terminals.js"></script>
+<script>
+const $=s=>document.querySelector(s), id=k=>document.getElementById(k)
+const fmt=n=>n.toFixed(2).replace('.',',')
+const set=(key,val)=>{id(key).textContent=val}
+const compare=(a,b)=>a+' → '+b
+const locations=['Fensterfront am Tower','Ecke am Vorfeld','Knick im Transitsteg']
+const ideas=[
+ ['Die schmalen Wandstreifen fassen den Übergang noch ein. Neben dem Glas bleibt eine dunkle Kante im Blickfeld.',
+  'Meine Empfehlung für den ersten Umbau. Die Fensterfront läuft über zwei Module durch. Die Bänke und der Tower geben dem Raum Tiefe, der Lösungsweg bleibt gleich.',
+  'Viel freie Fläche vor dem Fenster. Eine Sitzinsel oder ein Wegweiser könnte den Raum gliedern. Zwei neue Verbindungen ändern die Wege durch die Halle.'],
+ ['Die schmalen Pfeiler betonen die Richtungsänderung. Der Weg um die Ecke wird um 1,59 m kürzer. Die Abflugtafel kann bleiben.',
+  'Die beiden Öffnungen verbinden drei Module über Eck. Der Blick reicht weiter am Glas entlang. Wer die Kurve eng läuft, spart 1,88 m.',
+  'Die Rundstütze und die Abflugtafel geben der Halle einen Bezugspunkt. Eine neue Verbindung schafft einen weiteren Rundweg.'],
+ ['Der Rahmen markiert die Abzweigung. Hier würde ich den Durchgang verbreitern und die schmalen Wandstücke als Orientierung behalten.',
+  'Die zwei Rahmen entfallen. Der Blick fällt direkt auf den gegenüberliegenden Gang. Die Abzweigung nach rechts ist dadurch weniger deutlich.',
+  'Der Raum öffnet sich weit, wirkt aber noch leer. Eine versetzte Sitzreihe würde den Weg zeigen. Zwei neue Verbindungen schaffen zusätzliche Rundwege.']
+]
+let idx=Math.max(0,maps.findIndex(m=>m.id===location.hash.slice(1))),mode='spiel',angle=0,points=[],chosen=0
+const nav=[...document.querySelectorAll('nav button')],buttons=[...document.querySelectorAll('[data-mode]')]
+nav.forEach((b,i)=>b.onclick=()=>{idx=i;angle=0;render()})
+buttons.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;angle=0;render()})
+id('angle').onclick=()=>{angle=(angle+1)%(mode==='spiel'?4:2);render()}
+const range=$('input')
+function cut(){
+ const pct=Number(range.value)
+ $('.stage').style.setProperty('--cut',pct+'%')
+ range.setAttribute('aria-valuetext',pct+' % vorher, '+(100-pct)+(mode==='spiel'?' % im Spiel':' % Entwurf'))
+ id('liveLabel').hidden=pct<20
+ id('stageLabel').hidden=pct>80
+ id('bar').hidden=pct===0||pct===100
+}
+range.oninput=cut
+function render(){
+ const m=maps[idx], group=mode==='halle'?'halle':'gang'
+ const live=mode==='spiel', built=terminals[idx]
+ const shot=live?built.shots[angle]:m.shots[group][angle]
+ const base=m.variants.jetzt, next=live?built:m.variants[mode]
+ const option=buttons.findIndex(b=>b.dataset.mode===mode)
+ nav.forEach((b,i)=>b.setAttribute('aria-pressed',idx===i))
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===option))
+ id('before').src=shot.shot+(live?'-vorher.jpg':'-jetzt.jpg')
+ set('stageLabel',live?'Im Spiel':'Entwurf')
+ id('after').src=shot.shot+'-'+(live?'heute':mode)+'.jpg'
+ set('location','0'+(idx+1)+' / '+m.title+'  ·  Blick '+(angle+1)+' von '+(live?4:2))
+ set('heading',live?shot.title:group==='halle'?'Vier Module, eine Halle':locations[idx])
+ set('text',live?shot.text:ideas[idx][option-1])
+ set('metric',compare(fmt(base.m),fmt(next.m))+' m')
+ set('cycles',compare(base.loops,next.loops))
+ set('branches',compare(base.branches,next.branches))
+ set('calls',live?compare(...shot.calls):compare(shot.calls.jetzt,shot.calls[mode]))
+ set('mapLabel','Airport 0'+(idx+1)+' / '+m.title)
+ const good=m.links.filter(a=>a[3]), short=m.walls.filter(a=>a[2]!==null&&a[2]<base.m)
+ set('planTitle',live?'Was hat sich verändert?':'Welche Wände können weg?')
+ id('builtLegend').hidden=!live
+ id('studyLegend').hidden=live
+ id('sheet').hidden=!live
+ id('sheet').href=m.id+'.jpg'
+ if(live){
+  set('assessment',good.length+' von '+good.length+' grünen Durchgängen sind breiter. Alle '+built.objects+' Objekte in den '+built.rooms+' angrenzenden Modulen stehen unverändert. Die goldenen Linien markieren die 20 × 20 m große Halle.')
+  set('note2','Raumfolge bis zum Ziel unverändert · '+fmt(base.m-next.m)+' m kürzer')
+ }else{
+ set('assessment',good.length+' von '+m.links.length+' bestehenden Durchgängen lassen sich mit der damaligen Einrichtung ganz öffnen. Bei '+short.length+' von '+m.walls.length+' geschlossenen Wänden würde ein Durchbruch den Lösungsweg verkürzen.')
+ set('note2','Im Bildversuch geändert · '+m[group].map(key=>[...m.links,...m.walls].find(v=>v[0]===key)[1].join('–')).join(' / '))
+ }
+ drawMap(m,group,good)
+ cut()
+}
+function drawMap(m,group,good){
+ const live=mode==='spiel', built=terminals[idx]
+ const plan=id('map'), active=live?built.hall:m[group]
+ plan.setAttribute('viewBox',[-1,-1,m.w+2,m.d+2].join(' '))
+ let svg='<rect width="'+m.w+'" height="'+m.d+'" fill="#111a21" stroke="#88a0b4" stroke-width=".5"/>'
+ function coords(key){
+  const [x,z]=key.slice(1).split('-').map(Number)
+  return [x,z,key[0]==='v']
+ }
+ function line(key,from,to,color,width){
+  const [x,z,v]=coords(key)
+  return '<path d="M'+(x+(v?0:from))+' '+(z+(v?from:0))+(v?'v':'h')+(to-from)+'" stroke="'+color+'" stroke-width="'+width+'"/>'
+ }
+ for(let z=5,i=0;z<m.d;z+=10)for(let x=5;x<m.w;x+=10,i++)
+  svg+='<text x="'+x+'" y="'+(z+.8)+'" text-anchor="middle" fill="#9ab0c2" font-family="monospace" font-size="2.35">'+i+'</text>'
+ for(const [key,,original] of m.links){
+  const span=live?(built.closed.includes(key)?0:built.widths[key]??original):original
+  svg+=line(key,-5,-span/2,'#8095a6',.48)+line(key,span/2,5,'#8095a6',.48)
+ }
+ for(const [key] of m.walls)
+  if(!live||!built.widths[key])svg+=line(key,-5,5,'#8095a6',.48)
+ for(const key of active)svg+=line(key,-4.85,4.85,'var(--gold)',1.15)
+ points=[...good,...m.walls,...m.links.filter(a=>!a[3])]
+ points.forEach(([key,pair,val],i)=>{
+  const [x,z]=coords(key)
+  let color='none'
+  if(active.includes(key))color='var(--gold)'
+  else if(i<good.length)color='var(--cyan)'
+  else if(live&&built.closed.includes(key))color='var(--red)'
+  else if(!live&&i<good.length+m.walls.length)color=val===null?'#c193fa':val<m.variants.jetzt.m?'var(--red)':'#bdccdf'
+  svg+='<g data-i="'+i+'" style="cursor:pointer"><title>Module '+pair.join(' und ')+'</title><circle cx="'+x+'" cy="'+z+'" r="1.25" fill="'+color+'" stroke="'+(color==='none'?'none':'#111a21')+'" stroke-width=".32"/><circle cx="'+x+'" cy="'+z+'" r="3.3" fill="transparent"/></g>'
+ })
+ plan.innerHTML=svg+'<circle id="focus" r="2.35" fill="none" stroke="white" stroke-width=".45" pointer-events="none"/>'
+ inspect(points.findIndex(p=>p[0]===active[0]))
+}
+function inspect(i){
+ chosen=(i+points.length)%points.length
+ const m=maps[idx],[key,rooms,n,mount]=points[chosen],link=m.links.some(a=>a[0]===key)
+ const [x,z]=key.slice(1).split('-')
+ id('focus').setAttribute('cx',x)
+ id('focus').setAttribute('cy',z)
+ if(mode==='spiel'){
+  const {widths,hall,closed}=terminals[idx]
+  const span=widths[key]
+  const prev=link?fmt(n)+' m':'geschlossene Wand'
+  const title='Module '+rooms.join(' und ')
+  const message=hall.includes(key)?'Teil der großen Halle. Früher '+prev+', jetzt über die vollen 10 m bis zur Decke offen.':
+    closed.includes(key)?'Hier wurde ein Nebenweg geschlossen, um die Zahl der Rundwege zu erhalten.':
+    span?compare(prev,fmt(span)+' m')+' Breite bei '+(span===10?'7,25':'6,55')+' m Höhe. Die Einrichtung beider Module ist unverändert.':
+    link?'Der Durchgang bleibt '+prev+' breit.':'Die Wand bleibt geschlossen.'
+  id('spot').innerHTML='<p><strong>'+title+'</strong></p><p>'+message+'</p>'
+  return
+ }
+ const header='Module '+rooms.join(' und ')+' · '+(link?'Durchgang':'Wand')
+ const outcome=link&&!mount?'Bei einer vollständigen Öffnung von '+fmt(n)+' m auf 10 m müsste die Einrichtung angepasst werden.':link?'Die Öffnung kann von '+fmt(n)+' m auf 10 m wachsen. Die Möblierung passt für diese Einzeländerung.':n===null?'Die vorhandene Einrichtung blockiert den Durchgang.':n===m.variants.jetzt.m?'Die Strecke bleibt bei '+fmt(n)+' m. Es entsteht ein zusätzlicher Rundweg.':'Die Strecke verkürzt sich von '+fmt(m.variants.jetzt.m)+' m auf '+fmt(n)+' m. Das spart '+fmt(m.variants.jetzt.m-n)+' m.'
+ const warning=!link&&mount?' Hier ist Ausstattung an der Wand befestigt.':''
+ id('spot').innerHTML='<p><strong>'+header+'</strong></p><p>'+outcome+warning+'</p>'
+}
+id('map').onclick=e=>{const dot=e.target.closest('[data-i]');if(dot)inspect(+dot.dataset.i)}
+id('map').onkeydown=e=>{if(['ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();inspect(chosen+(['ArrowUp','ArrowLeft'].includes(e.key)?-1:1))}}
+render()
+</script>
+</html>

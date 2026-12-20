@@ -1,0 +1,164 @@
+diff --git a/src/kit.ts b/src/kit.ts
+index cc7b522..df9aa32 100644
+--- a/src/kit.ts
++++ b/src/kit.ts
+@@ -61,6 +61,8 @@ export class Kit {
+   private cache = new Map<string, T.Texture>()
+   private images: Promise<void>[] = []
+   private loose = new Set<T.Material>()
++  private decoded = new Set<T.BufferGeometry>()
++  private disposed = false
+   constructor(
+     public level: Level,
+     lamps: Lamp[]
+@@ -296,6 +298,7 @@ export class Kit {
+     this.models.get(key)!.items.push({ matrix, tint })
+   }
+   async finish() {
++    if (this.disposed) throw Error('Szene bereits freigegeben.')
+     const loader = new GLTFLoader()
+     const sources = new Map<Model, Promise<T.Group>>()
+     for (const { name } of this.models.values())
+@@ -304,7 +307,10 @@ export class Kit {
+           name,
+           loader
+             .loadAsync('/assets/models/' + name + '.glb')
+-            .then((g) => g.scene)
++            .then(({ scene }) => {
++              if (!scene.getObjectByProperty('isMesh', true)) throw Error('Leeres Modell')
++              return scene
++            })
+             .catch(() => {
+               throw Error('Modell fehlt oder ist beschädigt (' + name + '.glb).')
+             })
+@@ -324,9 +330,16 @@ export class Kit {
+     for (const result of loaded)
+       if (result.status === 'fulfilled' && result.value) {
+         result.value.traverse((o) => {
+-          if (o instanceof T.Mesh) this.loose.add(o.material)
++          if (o instanceof T.Mesh) {
++            this.loose.add(o.material)
++            this.decoded.add(o.geometry)
++          }
+         })
+       }
++    if (this.disposed) {
++      this.release()
++      throw Error('Szene bereits freigegeben.')
++    }
+     const fail = loaded.find((r) => r.status === 'rejected')
+     if (fail?.status === 'rejected') throw fail.reason
+     const visibility = this.visibility
+@@ -334,6 +347,7 @@ export class Kit {
+     let inserts: T.MeshBasicMaterial | undefined
+     for (const [key, { name, items }] of this.models) {
+       const source = await sources.get(name)!
++      if (this.disposed) throw Error('Szene bereits freigegeben.')
+       const variant = key.split(':')[1]
+       source.updateMatrixWorld()
+       const rooms = visibility ? items.map(({ matrix }) =>
+@@ -508,8 +522,13 @@ export class Kit {
+     }
+   }
+   dispose() {
++    if (this.disposed) return
++    this.disposed = true
+     this.puddles?.dispose()
+-    const geometries = new Set<T.BufferGeometry>()
++    this.release()
++  }
++  private release() {
++    const geometries = this.decoded
+     const textures = new Set<T.Texture>(this.cache.values())
+     for (const m of this.mats.values()) this.loose.add(m)
+     this.scene.traverse((o) => {
+@@ -526,5 +545,9 @@ export class Kit {
+     for (const g of geometries) g.dispose()
+     for (const t of textures) t.dispose()
+     this.scene.clear()
++    this.decoded.clear()
++    this.loose.clear()
++    this.cache.clear()
++    this.mats.clear()
+   }
+ }
+diff --git a/tests/kit-dispose.test.ts b/tests/kit-dispose.test.ts
+new file mode 100644
+index 0000000..3285b56
+--- /dev/null
++++ b/tests/kit-dispose.test.ts
+@@ -0,0 +1,74 @@
++import { readFileSync } from 'node:fs'
++import { Mesh, Texture, MeshStandardMaterial, Group } from 'three'
++import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
++import { afterEach, expect, it, vi } from 'vitest'
++import { Kit } from '../src/kit'
++import { levels } from '../src/levels'
++
++// Stop a real Blender decode immediately before it reaches the scene.
++const fixture = () => Uint8Array.from(readFileSync('public/assets/models/chair.glb')).buffer
++const chair = () => new GLTFLoader().parseAsync(fixture(), '')
++const make = () => {
++  const kit = new Kit(levels[0], [])
++  kit.model('chair', 1, 0, 1)
++  return kit
++}
++
++afterEach(() => {
++  vi.restoreAllMocks()
++  vi.unstubAllGlobals()
++})
++
++it('does not repopulate a disposed scene when an uncancellable decoder finishes', async () => {
++  const model = await chair()
++  const mesh = model.scene.getObjectByProperty('isMesh', true) as Mesh
++  const freed = vi.spyOn(mesh.geometry, 'dispose')
++  const deferred = Promise.withResolvers<typeof model>()
++  const started = Promise.withResolvers<void>()
++  vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockImplementation(() => {
++    started.resolve()
++    return deferred.promise
++  })
++  const kit = make()
++  const done = kit.finish().catch(() => undefined)
++  await started.promise
++  kit.dispose()
++  deferred.resolve(model)
++  await done
++  await new Promise(resolve => setTimeout(resolve, 0))
++  expect(kit.scene.children).toHaveLength(0)
++  expect(freed).toHaveBeenCalledTimes(1)
++})
++
++it('frees decoded source geometry when a second mandatory asset fails', async () => {
++  const model = await chair()
++  const mesh = model.scene.getObjectByProperty('isMesh', true) as Mesh
++  const freed = vi.spyOn(mesh.geometry, 'dispose')
++  vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockResolvedValueOnce(model).mockRejectedValueOnce(Error('broken'))
++  const kit = make()
++  kit.model('desk', 2, 0, 2)
++  await expect(kit.finish()).rejects.toThrow(/desk\.glb/)
++  kit.dispose()
++  expect(freed).toHaveBeenCalledTimes(1)
++})
++
++it('rejects a syntactically valid but empty mandatory model by name', async () => {
++  const model = await chair()
++  vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockResolvedValue({ ...model, scene: new Group() })
++  const kit = make()
++  try {
++    await expect(kit.finish()).rejects.toThrow(/chair\.glb/)
++  } finally { kit.dispose() }
++})
++
++it('disposes repeated materials and textures once even across duplicate calls', () => {
++  const kit = new Kit(levels[0], [])
++  const map = new Texture()
++  const mat = new MeshStandardMaterial({ map })
++  const mesh = new Mesh(undefined, mat)
++  const spies = [mesh.geometry, mat, map].map(resource => vi.spyOn(resource, 'dispose'))
++  kit.scene.add(mesh, mesh.clone())
++  kit.dispose()
++  kit.dispose()
++  for (const spy of spies) expect(spy).toHaveBeenCalledTimes(1)
++})

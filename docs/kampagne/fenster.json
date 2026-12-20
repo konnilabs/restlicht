@@ -1,0 +1,4326 @@
+{
+  "browser": "161.0.8219.4",
+  "runs": [
+    {
+      "id": "office",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 4,
+        "pane": "city-rail",
+        "z": 2.34
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        2.34
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 4,
+        "pane": "city-rail",
+        "z": 2.34
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        2.34
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.757640591985483,
+        -1.5499999999999987,
+        2.339999999999998
+      ],
+      "changed": 9379
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 4,
+        "pane": "city-rail",
+        "z": 2.34
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        2.34
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 4,
+        "pane": "city-rail",
+        "z": 2.34
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        2.34
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.951778019369933,
+        -1.5499999999999983,
+        2.34
+      ],
+      "changed": 7529
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 1,
+        "start": 4,
+        "end": 13,
+        "pane": "city-canal",
+        "z": 8.58
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        8.58
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 1,
+        "start": 4,
+        "end": 13,
+        "pane": "city-canal",
+        "z": 8.58
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        8.58
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.757640591985484,
+        -1.5499999999999994,
+        8.579999999999998
+      ],
+      "changed": 9078
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 1,
+        "start": 4,
+        "end": 13,
+        "pane": "city-canal",
+        "z": 8.58
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        8.58
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 1,
+        "start": 4,
+        "end": 13,
+        "pane": "city-canal",
+        "z": 8.58
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        8.58
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.951778019369935,
+        -1.5499999999999998,
+        8.579999999999998
+      ],
+      "changed": 7114
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 2,
+        "start": 13,
+        "end": 25,
+        "pane": "city-towers",
+        "z": 19.5
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        19.5
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 2,
+        "start": 13,
+        "end": 25,
+        "pane": "city-towers",
+        "z": 19.5
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        19.5
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.7576405919854867,
+        -1.5500000000000016,
+        19.5
+      ],
+      "changed": 9094
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 2,
+        "start": 13,
+        "end": 25,
+        "pane": "city-towers",
+        "z": 19.5
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        19.5
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 2,
+        "start": 13,
+        "end": 25,
+        "pane": "city-towers",
+        "z": 19.5
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        19.5
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.9517780193699377,
+        -1.5500000000000012,
+        19.5
+      ],
+      "changed": 6863
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 4,
+        "pane": "city-rail",
+        "z": 2.34
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        2.34
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 4,
+        "pane": "city-rail",
+        "z": 2.34
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        2.34
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.757640591985483,
+        -1.5499999999999987,
+        2.339999999999998
+      ],
+      "changed": 9472
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 4,
+        "pane": "city-rail",
+        "z": 2.34
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        2.34
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 4,
+        "pane": "city-rail",
+        "z": 2.34
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        2.34
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.951778019369933,
+        -1.5499999999999983,
+        2.34
+      ],
+      "changed": 7428
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 1,
+        "start": 4,
+        "end": 13,
+        "pane": "city-canal",
+        "z": 8.58
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        8.58
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 1,
+        "start": 4,
+        "end": 13,
+        "pane": "city-canal",
+        "z": 8.58
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        8.58
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.757640591985484,
+        -1.5499999999999994,
+        8.579999999999998
+      ],
+      "changed": 9190
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 1,
+        "start": 4,
+        "end": 13,
+        "pane": "city-canal",
+        "z": 8.58
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        8.58
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 1,
+        "start": 4,
+        "end": 13,
+        "pane": "city-canal",
+        "z": 8.58
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        8.58
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.951778019369935,
+        -1.5499999999999998,
+        8.579999999999998
+      ],
+      "changed": 7016
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 2,
+        "start": 13,
+        "end": 25,
+        "pane": "city-towers",
+        "z": 19.5
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        19.5
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 2,
+        "start": 13,
+        "end": 25,
+        "pane": "city-towers",
+        "z": 19.5
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        19.5
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.7576405919854867,
+        -1.5500000000000016,
+        19.5
+      ],
+      "changed": 9154
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 2,
+        "start": 13,
+        "end": 25,
+        "pane": "city-towers",
+        "z": 19.5
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        19.5
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office",
+      "section": {
+        "i": 2,
+        "start": 13,
+        "end": 25,
+        "pane": "city-towers",
+        "z": 19.5
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        19.5
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.9517780193699377,
+        -1.5500000000000012,
+        19.5
+      ],
+      "changed": 6770
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-rail",
+        "z": 3.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        3.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-rail",
+        "z": 3.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        3.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446964,
+        -1.3499999999999968,
+        3.75
+      ],
+      "changed": 13043
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-rail",
+        "z": 3.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        3.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-rail",
+        "z": 3.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        3.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314136,
+        -1.3499999999999959,
+        3.75
+      ],
+      "changed": 10030
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-rail",
+        "z": 11.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        11.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-rail",
+        "z": 11.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        11.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446967,
+        -1.349999999999999,
+        11.249999999999998
+      ],
+      "changed": 13130
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-rail",
+        "z": 11.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        11.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-rail",
+        "z": 11.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        11.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831415,
+        -1.3499999999999972,
+        11.25
+      ],
+      "changed": 10116
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-rail",
+        "z": 18.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        18.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-rail",
+        "z": 18.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        18.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469684,
+        -1.3499999999999996,
+        18.75
+      ],
+      "changed": 12942
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-rail",
+        "z": 18.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        18.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-rail",
+        "z": 18.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        18.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314185,
+        -1.3499999999999996,
+        18.75
+      ],
+      "changed": 9892
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-rail",
+        "z": 26.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        26.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-rail",
+        "z": 26.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        26.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.48901973444697,
+        -1.350000000000001,
+        26.25
+      ],
+      "changed": 13664
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-rail",
+        "z": 26.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        26.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-rail",
+        "z": 26.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        26.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314203,
+        -1.350000000000001,
+        26.25
+      ],
+      "changed": 10639
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-rail",
+        "z": 33.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        33.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-rail",
+        "z": 33.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        33.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446972,
+        -1.3500000000000025,
+        33.75
+      ],
+      "changed": 13020
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-rail",
+        "z": 33.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        33.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-rail",
+        "z": 33.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        33.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314225,
+        -1.3500000000000025,
+        33.75
+      ],
+      "changed": 9858
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-rail",
+        "z": 41.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        41.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-rail",
+        "z": 41.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        41.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469733,
+        -1.3500000000000039,
+        41.25
+      ],
+      "changed": 13006
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-rail",
+        "z": 41.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        41.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-rail",
+        "z": 41.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        41.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314247,
+        -1.3500000000000039,
+        41.25
+      ],
+      "changed": 10058
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-rail",
+        "z": 3.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        3.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-rail",
+        "z": 3.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        3.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446964,
+        -1.3499999999999968,
+        3.75
+      ],
+      "changed": 13031
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-rail",
+        "z": 3.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        3.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-rail",
+        "z": 3.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        3.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314136,
+        -1.3499999999999959,
+        3.75
+      ],
+      "changed": 9917
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-rail",
+        "z": 11.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        11.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-rail",
+        "z": 11.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        11.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446967,
+        -1.349999999999999,
+        11.249999999999998
+      ],
+      "changed": 13120
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-rail",
+        "z": 11.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        11.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-rail",
+        "z": 11.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        11.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831415,
+        -1.3499999999999972,
+        11.25
+      ],
+      "changed": 10012
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-rail",
+        "z": 18.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        18.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-rail",
+        "z": 18.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        18.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469684,
+        -1.3499999999999996,
+        18.75
+      ],
+      "changed": 12928
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-rail",
+        "z": 18.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        18.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-rail",
+        "z": 18.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        18.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314185,
+        -1.3499999999999996,
+        18.75
+      ],
+      "changed": 9788
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-rail",
+        "z": 26.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        26.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-rail",
+        "z": 26.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        26.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.48901973444697,
+        -1.350000000000001,
+        26.25
+      ],
+      "changed": 13663
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-rail",
+        "z": 26.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        26.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-rail",
+        "z": 26.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        26.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314203,
+        -1.350000000000001,
+        26.25
+      ],
+      "changed": 10513
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-rail",
+        "z": 33.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        33.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-rail",
+        "z": 33.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        33.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446972,
+        -1.3500000000000025,
+        33.75
+      ],
+      "changed": 13025
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-rail",
+        "z": 33.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        33.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-rail",
+        "z": 33.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        33.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314225,
+        -1.3500000000000025,
+        33.75
+      ],
+      "changed": 9728
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-rail",
+        "z": 41.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        41.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-rail",
+        "z": 41.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        41.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469733,
+        -1.3500000000000039,
+        41.25
+      ],
+      "changed": 12978
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-rail",
+        "z": 41.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        41.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-01",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-rail",
+        "z": 41.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        41.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314247,
+        -1.3500000000000039,
+        41.25
+      ],
+      "changed": 9925
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-canal",
+        "z": 3.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        3.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-canal",
+        "z": 3.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        3.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446962,
+        -1.3499999999999952,
+        3.75
+      ],
+      "changed": 13213
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-canal",
+        "z": 3.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        3.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-canal",
+        "z": 3.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        3.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831413,
+        -1.3499999999999956,
+        3.75
+      ],
+      "changed": 10245
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-canal",
+        "z": 11.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        11.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-canal",
+        "z": 11.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        11.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446965,
+        -1.3499999999999972,
+        11.249999999999998
+      ],
+      "changed": 13236
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-canal",
+        "z": 11.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        11.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-canal",
+        "z": 11.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        11.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831414,
+        -1.3499999999999963,
+        11.25
+      ],
+      "changed": 9969
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-canal",
+        "z": 18.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        18.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-canal",
+        "z": 18.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        18.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446967,
+        -1.3499999999999988,
+        18.75
+      ],
+      "changed": 13378
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-canal",
+        "z": 18.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        18.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-canal",
+        "z": 18.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        18.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314167,
+        -1.3499999999999983,
+        18.75
+      ],
+      "changed": 10125
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-canal",
+        "z": 26.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        26.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-canal",
+        "z": 26.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        26.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469684,
+        -1.35,
+        26.25
+      ],
+      "changed": 13327
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-canal",
+        "z": 26.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        26.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-canal",
+        "z": 26.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        26.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.68315716183142,
+        -1.3500000000000005,
+        26.25
+      ],
+      "changed": 10165
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-canal",
+        "z": 33.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        33.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-canal",
+        "z": 33.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        33.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446971,
+        -1.3500000000000023,
+        33.75
+      ],
+      "changed": 12951
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-canal",
+        "z": 33.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        33.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-canal",
+        "z": 33.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        33.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831422,
+        -1.3500000000000023,
+        33.75
+      ],
+      "changed": 9715
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-canal",
+        "z": 41.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        41.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-canal",
+        "z": 41.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        41.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469724,
+        -1.3500000000000034,
+        41.25
+      ],
+      "changed": 13282
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-canal",
+        "z": 41.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        41.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-canal",
+        "z": 41.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        41.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314247,
+        -1.3500000000000039,
+        41.25
+      ],
+      "changed": 10142
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-canal",
+        "z": 48.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        48.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-canal",
+        "z": 48.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        48.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446976,
+        -1.3500000000000059,
+        48.75
+      ],
+      "changed": 13456
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-canal",
+        "z": 48.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        48.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-canal",
+        "z": 48.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        48.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831427,
+        -1.3500000000000054,
+        48.75
+      ],
+      "changed": 10532
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-canal",
+        "z": 3.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        3.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-canal",
+        "z": 3.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        3.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446962,
+        -1.3499999999999952,
+        3.75
+      ],
+      "changed": 13179
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-canal",
+        "z": 3.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        3.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-canal",
+        "z": 3.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        3.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831413,
+        -1.3499999999999956,
+        3.75
+      ],
+      "changed": 10122
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-canal",
+        "z": 11.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        11.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-canal",
+        "z": 11.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        11.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446965,
+        -1.3499999999999972,
+        11.249999999999998
+      ],
+      "changed": 13232
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-canal",
+        "z": 11.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        11.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-canal",
+        "z": 11.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        11.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831414,
+        -1.3499999999999963,
+        11.25
+      ],
+      "changed": 9858
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-canal",
+        "z": 18.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        18.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-canal",
+        "z": 18.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        18.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446967,
+        -1.3499999999999988,
+        18.75
+      ],
+      "changed": 13373
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-canal",
+        "z": 18.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        18.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-canal",
+        "z": 18.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        18.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314167,
+        -1.3499999999999983,
+        18.75
+      ],
+      "changed": 10026
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-canal",
+        "z": 26.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        26.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-canal",
+        "z": 26.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        26.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469684,
+        -1.35,
+        26.25
+      ],
+      "changed": 13314
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-canal",
+        "z": 26.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        26.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-canal",
+        "z": 26.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        26.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.68315716183142,
+        -1.3500000000000005,
+        26.25
+      ],
+      "changed": 10042
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-canal",
+        "z": 33.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        33.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-canal",
+        "z": 33.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        33.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446971,
+        -1.3500000000000023,
+        33.75
+      ],
+      "changed": 12976
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-canal",
+        "z": 33.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        33.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-canal",
+        "z": 33.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        33.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831422,
+        -1.3500000000000023,
+        33.75
+      ],
+      "changed": 9616
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-canal",
+        "z": 41.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        41.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-canal",
+        "z": 41.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        41.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469724,
+        -1.3500000000000034,
+        41.25
+      ],
+      "changed": 13280
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-canal",
+        "z": 41.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        41.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-canal",
+        "z": 41.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        41.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314247,
+        -1.3500000000000039,
+        41.25
+      ],
+      "changed": 10037
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-canal",
+        "z": 48.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        48.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-canal",
+        "z": 48.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        48.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446976,
+        -1.3500000000000059,
+        48.75
+      ],
+      "changed": 13452
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-canal",
+        "z": 48.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        48.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-02",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-canal",
+        "z": 48.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        48.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831427,
+        -1.3500000000000054,
+        48.75
+      ],
+      "changed": 10402
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-towers",
+        "z": 3.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        3.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-towers",
+        "z": 3.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        3.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469613,
+        -1.3499999999999948,
+        3.75
+      ],
+      "changed": 13012
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-towers",
+        "z": 3.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        3.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-towers",
+        "z": 3.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        3.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314114,
+        -1.3499999999999943,
+        3.75
+      ],
+      "changed": 9965
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-towers",
+        "z": 11.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        11.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-towers",
+        "z": 11.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        11.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469627,
+        -1.3499999999999954,
+        11.25
+      ],
+      "changed": 13106
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-towers",
+        "z": 11.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        11.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-towers",
+        "z": 11.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        11.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314136,
+        -1.3499999999999963,
+        11.25
+      ],
+      "changed": 9906
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-towers",
+        "z": 18.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        18.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-towers",
+        "z": 18.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        18.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469653,
+        -1.3499999999999976,
+        18.75
+      ],
+      "changed": 12935
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-towers",
+        "z": 18.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        18.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-towers",
+        "z": 18.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        18.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314154,
+        -1.3499999999999976,
+        18.75
+      ],
+      "changed": 9755
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-towers",
+        "z": 26.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        26.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-towers",
+        "z": 26.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        26.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446967,
+        -1.3499999999999992,
+        26.25
+      ],
+      "changed": 12281
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-towers",
+        "z": 26.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        26.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-towers",
+        "z": 26.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        26.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831418,
+        -1.3499999999999992,
+        26.25
+      ],
+      "changed": 8998
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-towers",
+        "z": 33.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        33.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-towers",
+        "z": 33.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        33.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446969,
+        -1.3500000000000005,
+        33.75
+      ],
+      "changed": 12691
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-towers",
+        "z": 33.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        33.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-towers",
+        "z": 33.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        33.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314203,
+        -1.350000000000001,
+        33.75
+      ],
+      "changed": 9445
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-towers",
+        "z": 41.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        41.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-towers",
+        "z": 41.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        41.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469707,
+        -1.350000000000002,
+        41.25
+      ],
+      "changed": 12884
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-towers",
+        "z": 41.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        41.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-towers",
+        "z": 41.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        41.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831422,
+        -1.350000000000002,
+        41.25
+      ],
+      "changed": 9675
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-towers",
+        "z": 48.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        48.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-towers",
+        "z": 48.75
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        48.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446974,
+        -1.3500000000000043,
+        48.75
+      ],
+      "changed": 12121
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-towers",
+        "z": 48.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        48.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-towers",
+        "z": 48.75
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        48.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831425,
+        -1.3500000000000043,
+        48.75
+      ],
+      "changed": 8775
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 7,
+        "start": 52.5,
+        "end": 60,
+        "pane": "city-towers",
+        "z": 56.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        56.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 7,
+        "start": 52.5,
+        "end": 60,
+        "pane": "city-towers",
+        "z": 56.25
+      },
+      "quality": "Hoch",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        56.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446977,
+        -1.3500000000000063,
+        56.25
+      ],
+      "changed": 13131
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 7,
+        "start": 52.5,
+        "end": 60,
+        "pane": "city-towers",
+        "z": 56.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        56.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 7,
+        "start": 52.5,
+        "end": 60,
+        "pane": "city-towers",
+        "z": 56.25
+      },
+      "quality": "Hoch",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        56.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314283,
+        -1.3500000000000068,
+        56.25
+      ],
+      "changed": 10161
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-towers",
+        "z": 3.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        3.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-towers",
+        "z": 3.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        3.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469613,
+        -1.3499999999999948,
+        3.75
+      ],
+      "changed": 12979
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-towers",
+        "z": 3.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        3.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 0,
+        "start": 0,
+        "end": 7.5,
+        "pane": "city-towers",
+        "z": 3.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        3.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314114,
+        -1.3499999999999943,
+        3.75
+      ],
+      "changed": 9852
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-towers",
+        "z": 11.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        11.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-towers",
+        "z": 11.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        11.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469627,
+        -1.3499999999999954,
+        11.25
+      ],
+      "changed": 13079
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-towers",
+        "z": 11.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        11.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 1,
+        "start": 7.5,
+        "end": 15,
+        "pane": "city-towers",
+        "z": 11.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        11.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314136,
+        -1.3499999999999963,
+        11.25
+      ],
+      "changed": 9765
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-towers",
+        "z": 18.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        18.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-towers",
+        "z": 18.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        18.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469653,
+        -1.3499999999999976,
+        18.75
+      ],
+      "changed": 12948
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-towers",
+        "z": 18.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        18.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 2,
+        "start": 15,
+        "end": 22.5,
+        "pane": "city-towers",
+        "z": 18.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        18.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314154,
+        -1.3499999999999976,
+        18.75
+      ],
+      "changed": 9629
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-towers",
+        "z": 26.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        26.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-towers",
+        "z": 26.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        26.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446967,
+        -1.3499999999999992,
+        26.25
+      ],
+      "changed": 12281
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-towers",
+        "z": 26.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        26.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 3,
+        "start": 22.5,
+        "end": 30,
+        "pane": "city-towers",
+        "z": 26.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        26.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831418,
+        -1.3499999999999992,
+        26.25
+      ],
+      "changed": 8850
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-towers",
+        "z": 33.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        33.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-towers",
+        "z": 33.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        33.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446969,
+        -1.3500000000000005,
+        33.75
+      ],
+      "changed": 12686
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-towers",
+        "z": 33.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        33.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 4,
+        "start": 30,
+        "end": 37.5,
+        "pane": "city-towers",
+        "z": 33.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        33.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314203,
+        -1.350000000000001,
+        33.75
+      ],
+      "changed": 9318
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-towers",
+        "z": 41.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        41.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-towers",
+        "z": 41.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        41.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.4890197344469707,
+        -1.350000000000002,
+        41.25
+      ],
+      "changed": 12883
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-towers",
+        "z": 41.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        41.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 5,
+        "start": 37.5,
+        "end": 45,
+        "pane": "city-towers",
+        "z": 41.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        41.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831422,
+        -1.350000000000002,
+        41.25
+      ],
+      "changed": 9548
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-towers",
+        "z": 48.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        48.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-towers",
+        "z": 48.75
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        48.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446974,
+        -1.3500000000000043,
+        48.75
+      ],
+      "changed": 12114
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-towers",
+        "z": 48.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        48.75
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 6,
+        "start": 45,
+        "end": 52.5,
+        "pane": "city-towers",
+        "z": 48.75
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        48.75
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.683157161831425,
+        -1.3500000000000043,
+        48.75
+      ],
+      "changed": 8693
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 7,
+        "start": 52.5,
+        "end": 60,
+        "pane": "city-towers",
+        "z": 56.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": false,
+      "eye": [
+        0.5,
+        1.62,
+        56.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 7,
+        "start": 52.5,
+        "end": 60,
+        "pane": "city-towers",
+        "z": 56.25
+      },
+      "quality": "Sparsam",
+      "crouch": 0,
+      "down": true,
+      "eye": [
+        0.5,
+        1.62,
+        56.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -3.489019734446977,
+        -1.3500000000000063,
+        56.25
+      ],
+      "changed": 13159
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 7,
+        "start": 52.5,
+        "end": 60,
+        "pane": "city-towers",
+        "z": 56.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": false,
+      "eye": [
+        0.5,
+        1.02,
+        56.25
+      ],
+      "overlap": 5,
+      "changed": 0
+    },
+    {
+      "id": "office-03",
+      "section": {
+        "i": 7,
+        "start": 52.5,
+        "end": 60,
+        "pane": "city-towers",
+        "z": 56.25
+      },
+      "quality": "Sparsam",
+      "crouch": 1,
+      "down": true,
+      "eye": [
+        0.5,
+        1.02,
+        56.25
+      ],
+      "overlap": 5,
+      "roofAt": [
+        -2.6831571618314283,
+        -1.3500000000000068,
+        56.25
+      ],
+      "changed": 10042
+    }
+  ],
+  "errors": []
+}

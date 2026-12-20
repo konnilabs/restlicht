@@ -1,0 +1,58 @@
+{
+  "airfield": {
+    "tower": {
+      "mast": {
+        "x": 762,
+        "y": 67
+      },
+      "inset": {
+        "x": 1282,
+        "y": 804
+      },
+      "floodlight": {
+        "x": 1185,
+        "y": 534
+      }
+    },
+    "tower-step": {
+      "mast": {
+        "x": 744,
+        "y": 71
+      },
+      "inset": {
+        "x": 1197,
+        "y": 798
+      },
+      "floodlight": {
+        "x": 1182,
+        "y": 534
+      }
+    },
+    "tower-crouch": {
+      "mast": {
+        "x": 744,
+        "y": 60
+      },
+      "inset": {
+        "x": 1193,
+        "y": 748
+      },
+      "floodlight": {
+        "x": 1177,
+        "y": 531
+      }
+    }
+  },
+  "mast": {
+    "side": 18,
+    "down": 11
+  },
+  "inset": {
+    "side": 85,
+    "down": 50
+  },
+  "floodlight": {
+    "side": 3,
+    "down": 3
+  }
+}

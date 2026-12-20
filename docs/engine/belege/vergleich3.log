@@ -1,0 +1,136 @@
+
+> restlicht@1.0.0 test:vergleich
+> node tools/engine-qa/check.mjs
+
+Vergleich dist → .tmp/extract/qa/check-m52Syv
+scenes
+office-01-Hoch 1 [429.8999999985099,16.7,16.8,108,null,{"mae":0,"large":0,"maximum":0}]
+office-01-Sparsam 1 [380.8999999985099,16.7,16.7,94,null,{"mae":0,"large":0,"maximum":0}]
+airport-01-Hoch 1 [763.7999999970198,16.7,16.8,84,null,{"mae":0,"large":0,"maximum":0}]
+airport-01-Sparsam 1 [762.8999999985099,16.7,16.8,70,null,{"mae":0,"large":0,"maximum":0}]
+tunnels-01-Hoch 1 [513.5,16.7,16.8,67,null,{"mae":0,"large":0,"maximum":0}]
+tunnels-01-Sparsam 1 [497,16.7,16.8,53,null,{"mae":0,"large":0,"maximum":0}]
+office-01-Hoch 2 [398.6000000014901,16.7,16.7,108,{"mae":0,"large":0,"maximum":0},{"mae":0,"large":0,"maximum":0}]
+office-01-Sparsam 2 [397.1000000014901,16.7,16.8,94,{"mae":0,"large":0,"maximum":0},{"mae":0,"large":0,"maximum":0}]
+airport-01-Hoch 2 [729.3999999985099,16.7,16.7,84,{"mae":0,"large":0,"maximum":0},{"mae":0,"large":0,"maximum":0}]
+airport-01-Sparsam 2 [746.6000000014901,16.7,16.7,70,{"mae":0,"large":0,"maximum":0},{"mae":0,"large":0,"maximum":0}]
+tunnels-01-Hoch 2 [513.8999999985099,16.7,16.7,67,{"mae":0,"large":0,"maximum":0},{"mae":0,"large":0,"maximum":0}]
+tunnels-01-Sparsam 2 [497.3999999985099,16.7,16.7,53,{"mae":0,"large":0,"maximum":0},{"mae":0,"large":0,"maximum":0}]
+actions
+controls
+touch
+corrupt
+drag
+{
+  grouped: true,
+  start: { crouch: 0, pitch: -0.04, x: 11.25, yaw: 0, z: 41.25 },
+  end: {
+    crouch: 0,
+    pitch: -0.1084,
+    x: 11.25,
+    yaw: -0.22799999999999998,
+    z: 41.25
+  }
+}
+{
+  grouped: false,
+  start: { crouch: 0, pitch: -0.04, x: 11.25, yaw: 0, z: 41.25 },
+  end: {
+    crouch: 0,
+    pitch: -0.10840000000000001,
+    x: 11.25,
+    yaw: -0.22799999999999998,
+    z: 41.25
+  }
+}
+motion
+{
+  repeat: { distance: 0, turn: 0, stance: 0, eye: 0 },
+  stall: [ 0.24959480213461263, 0.24959480213461263 ],
+  delta: [
+    {
+      distance: 0.01085981117067547,
+      turn: 3.141931159689193e-14,
+      stance: 3.197442310920451e-14,
+      eye: 1.9317880628477724e-14
+    },
+    {
+      distance: 0.01085981117067547,
+      turn: 3.141931159689193e-14,
+      stance: 3.197442310920451e-14,
+      eye: 1.9317880628477724e-14
+    }
+  ],
+  budget: {
+    distance: 0.051666666666666666,
+    turn: 0.0375000001,
+    stance: 0.10869565217391304,
+    eye: 0.06521739130434781
+  }
+}
+results
+0 {
+  display: '00:13,95',
+  record: true,
+  info: [ '––:––,––', '00:13,95', '0' ],
+  stored: '13950',
+  commands: 280,
+  entries: 1,
+  writes: [ [ 'restlicht:best:office:2117:2', '13950' ] ],
+  pose: {
+    x: 17.483466933283275,
+    z: 1.1897120938161403,
+    yaw: -0.5168141517329345,
+    pitch: -0.045,
+    crouch: 0
+  }
+}
+1 {
+  display: '00:16,10',
+  record: false,
+  info: [ '00:13,95', '00:13,95', '1' ],
+  stored: '13950',
+  commands: 279,
+  entries: 2,
+  writes: [ [ 'restlicht:best:office:2117:2', '13950' ] ],
+  pose: {
+    x: 17.483466933283275,
+    z: 1.1897120938161403,
+    yaw: -0.5168141517329345,
+    pitch: -0.045,
+    crouch: 0
+  }
+}
+2 {
+  display: '00:13,95',
+  record: false,
+  info: [ '00:13,95', '00:13,95', '0' ],
+  stored: '13950',
+  commands: 280,
+  entries: 3,
+  writes: [ [ 'restlicht:best:office:2117:2', '13950' ] ],
+  pose: {
+    x: 17.483466933283275,
+    z: 1.1897120938161403,
+    yaw: -0.5168141517329345,
+    pitch: -0.045,
+    crouch: 0
+  }
+}
+resources
+0 office-01 [{"subscriptions":1,"publications":16,"frames":1},94,18,{"entries":20,"references":20,"loading":0},1,3,true,51]
+1 airport-01 [{"subscriptions":1,"publications":35,"frames":1},70,29,{"entries":16,"references":16,"loading":0},1,3,true,51]
+2 office-01 [{"subscriptions":1,"publications":54,"frames":1},94,18,{"entries":20,"references":20,"loading":0},1,3,true,51]
+3 airport-01 [{"subscriptions":1,"publications":73,"frames":1},70,29,{"entries":16,"references":16,"loading":0},1,3,true,51]
+4 office-01 [{"subscriptions":1,"publications":92,"frames":1},94,18,{"entries":20,"references":20,"loading":0},1,3,true,51]
+5 airport-01 [{"subscriptions":1,"publications":111,"frames":1},70,29,{"entries":16,"references":16,"loading":0},1,3,true,51]
+6 office-01 [{"subscriptions":1,"publications":130,"frames":1},94,18,{"entries":20,"references":20,"loading":0},1,3,true,51]
+7 airport-01 [{"subscriptions":1,"publications":149,"frames":1},70,29,{"entries":16,"references":16,"loading":0},1,3,true,51]
+8 office-01 [{"subscriptions":1,"publications":169,"frames":1},94,18,{"entries":20,"references":20,"loading":0},1,3,true,51]
+9 airport-01 [{"subscriptions":1,"publications":188,"frames":1},70,29,{"entries":16,"references":16,"loading":0},1,3,true,51]
+10 office-01 [{"subscriptions":1,"publications":207,"frames":1},94,18,{"entries":20,"references":20,"loading":0},1,3,true,51]
+11 airport-01 [{"subscriptions":1,"publications":226,"frames":1},70,29,{"entries":16,"references":16,"loading":0},1,3,true,51]
+12 office-01 [{"subscriptions":1,"publications":245,"frames":1},94,18,{"entries":20,"references":20,"loading":0},1,3,true,51]
+closed 1 {"pending":0,"sources":0,"closed":[{"subscriptions":0,"publications":252,"frames":0}],"sameCanvas":true,"listeners":{"window":["__playwright_global_listeners_check__","capture/auxclick","capture/click","capture/contextmenu","capture/dblclick","capture/mousedown","capture/mousemove","capture/mouseup","capture/pointerdown","capture/pointerup","capture/touchcancel","capture/touchend","capture/touchstart"],"document":[],"canvas":[],"ui":[]}}
+closed 2 {"pending":0,"sources":0,"closed":[{"subscriptions":0,"publications":252,"frames":0}],"sameCanvas":true,"listeners":{"window":["__playwright_global_listeners_check__","capture/auxclick","capture/click","capture/contextmenu","capture/dblclick","capture/mousedown","capture/mousemove","capture/mouseup","capture/pointerdown","capture/pointerup","capture/touchcancel","capture/touchend","capture/touchstart"],"document":[],"canvas":[],"ui":[]}}
+Auswertung vollständig in .tmp/extract/qa/check-m52Syv

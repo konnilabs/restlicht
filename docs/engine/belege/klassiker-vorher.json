@@ -1,0 +1,170 @@
+{
+  "browser": "Chromium 161.0.8219.4",
+  "url": "http://127.0.0.1:5411/",
+  "routes": [
+    {
+      "name": "office",
+      "round": 1,
+      "msMedian": 16.7,
+      "msP95": 16.8,
+      "callsMedian": 100,
+      "callsMax": 158,
+      "frames": 826,
+      "width": 1920,
+      "height": 1080,
+      "quality": "Hoch",
+      "hdr": true,
+      "time": "00:14,01"
+    },
+    {
+      "name": "airport",
+      "round": 1,
+      "msMedian": 16.7,
+      "msP95": 16.7,
+      "callsMedian": 72,
+      "callsMax": 150,
+      "frames": 1079,
+      "width": 1920,
+      "height": 1080,
+      "quality": "Hoch",
+      "hdr": true,
+      "time": "00:18,22"
+    },
+    {
+      "name": "tunnels",
+      "round": 1,
+      "msMedian": 16.7,
+      "msP95": 16.7,
+      "callsMedian": 77,
+      "callsMax": 185,
+      "frames": 1223,
+      "width": 1920,
+      "height": 1080,
+      "quality": "Hoch",
+      "hdr": true,
+      "time": "00:20,63"
+    },
+    {
+      "name": "office",
+      "round": 2,
+      "msMedian": 16.7,
+      "msP95": 16.7,
+      "callsMedian": 100,
+      "callsMax": 158,
+      "frames": 826,
+      "width": 1920,
+      "height": 1080,
+      "quality": "Hoch",
+      "hdr": true,
+      "time": "00:14,01"
+    },
+    {
+      "name": "airport",
+      "round": 2,
+      "msMedian": 16.7,
+      "msP95": 16.8,
+      "callsMedian": 73,
+      "callsMax": 150,
+      "frames": 1069,
+      "width": 1920,
+      "height": 1080,
+      "quality": "Hoch",
+      "hdr": true,
+      "time": "00:18,22"
+    },
+    {
+      "name": "tunnels",
+      "round": 2,
+      "msMedian": 16.7,
+      "msP95": 16.8,
+      "callsMedian": 77,
+      "callsMax": 185,
+      "frames": 1222,
+      "width": 1920,
+      "height": 1080,
+      "quality": "Hoch",
+      "hdr": true,
+      "time": "00:20,61"
+    }
+  ],
+  "memory": [
+    {
+      "name": "office",
+      "round": 1,
+      "listeners": 48,
+      "textures": 50,
+      "geometries": 136
+    },
+    {
+      "name": "airport",
+      "round": 1,
+      "listeners": 48,
+      "textures": 44,
+      "geometries": 110
+    },
+    {
+      "name": "tunnels",
+      "round": 1,
+      "listeners": 49,
+      "textures": 26,
+      "geometries": 99
+    },
+    {
+      "name": "office",
+      "round": 2,
+      "listeners": 48,
+      "textures": 50,
+      "geometries": 136
+    },
+    {
+      "name": "airport",
+      "round": 2,
+      "listeners": 48,
+      "textures": 44,
+      "geometries": 110
+    },
+    {
+      "name": "tunnels",
+      "round": 2,
+      "listeners": 49,
+      "textures": 26,
+      "geometries": 99
+    }
+  ],
+  "checks": [
+    "Ducken per Shift links/rechts, gleichzeitig halten, Uhrstart durch Ducken, Loslassen und Fokusverlust",
+    "Settings, FOV, Bobbing, Grafik, Storage, Karte, M/5, Uhr, Maus, Pfeiltasten, Pause, Blur, Neustart, stabile Canvas",
+    "6 Zielläufe, Ergebnisse, Bestzeiten, Speicher, Listener, Levelwechsel",
+    "Alle fünf lokalen FLAC-Dateien dekodiert und auf Pegel geprüft",
+    "Offline-Reload und alle Levels offline gestartet",
+    "Touch-Ducken und Aufstehen, aria-pressed, Taste auf Karte und in Pause ausgeblendet",
+    "Touch 390 × 844, zwei Kontakte, Karte, Pause, Wechsel zu 844 × 390",
+    "Fehlendes GLB korrekt gemeldet, erneuter Start nach Behebung"
+  ],
+  "batterySaver": "browser default",
+  "pointerLock": true,
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "precache": 119,
+  "audio": {
+    "office": {
+      "duration": 9.5,
+      "rms": 0.06419716464596367
+    },
+    "airport": {
+      "duration": 11,
+      "rms": 0.07639886823499295
+    },
+    "tunnels": {
+      "duration": 16,
+      "rms": 0.09434434565112261
+    },
+    "steps": {
+      "duration": 5.95,
+      "rms": 0.03513779763101112
+    },
+    "drops": {
+      "duration": 13.35,
+      "rms": 0.01287826662281846
+    }
+  }
+}

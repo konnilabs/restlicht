@@ -1,0 +1,725 @@
+{
+  "desktop": {
+    "width": 960,
+    "height": 540
+  },
+  "warmup": 18,
+  "samples": 60,
+  "levels": [
+    {
+      "difficulty": "Einstieg",
+      "file": "/levels/office-01.json",
+      "id": "office-01",
+      "revision": "6a6bdda249472b32",
+      "seed": 387349,
+      "sha256": "15131bfc91a784816e063ec08beeef7bd895c223e9808b0835566ef648e272c8",
+      "slot": 1,
+      "theme": "office",
+      "title": "Spätschicht",
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 11.25,
+        "yaw": 0,
+        "z": 41.25
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 48.75,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "trigger": {
+        "d": 0.4,
+        "w": 2.42,
+        "x": 48.75,
+        "z": 0.9
+      }
+    },
+    {
+      "difficulty": "Fortgeschritten",
+      "file": "/levels/office-02.json",
+      "id": "office-02",
+      "revision": "e24f8320f1d124cb",
+      "seed": 387296,
+      "sha256": "e18aba447486f21c80e77b3f104d0ecf98654107e5bf19fdc5681d0346934e04",
+      "slot": 2,
+      "theme": "office",
+      "title": "Querflügel",
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 11.25,
+        "yaw": 0,
+        "z": 48.75
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 48.75,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "trigger": {
+        "d": 0.4,
+        "w": 2.42,
+        "x": 48.75,
+        "z": 0.9
+      }
+    },
+    {
+      "difficulty": "Anspruchsvoll",
+      "file": "/levels/office-03.json",
+      "id": "office-03",
+      "revision": "237614f6d84bc9b0",
+      "seed": 387341,
+      "sha256": "2450ff081711a836f37dc792092317f3e52443f3fda280eb1d0bb30bd308369b",
+      "slot": 3,
+      "theme": "office",
+      "title": "Glasarchiv",
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 11.25,
+        "yaw": 0,
+        "z": 56.25
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 56.25,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "trigger": {
+        "d": 0.4,
+        "w": 2.42,
+        "x": 56.25,
+        "z": 0.9
+      }
+    },
+    {
+      "difficulty": "Einstieg",
+      "file": "/levels/airport-01.json",
+      "id": "airport-01",
+      "revision": "c6f8bd6f81727c84",
+      "seed": 387332,
+      "sha256": "d705692783af4fe5b92b1bc5e4bbefdbca9e7c13660895c988020f3ddd1d1360",
+      "slot": 1,
+      "theme": "airport",
+      "title": "Letzter Aufruf",
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 5,
+        "yaw": 0,
+        "z": 75
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 75,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "trigger": {
+        "d": 0.4,
+        "w": 2.42,
+        "x": 75,
+        "z": 0.9
+      }
+    },
+    {
+      "difficulty": "Fortgeschritten",
+      "file": "/levels/airport-02.json",
+      "id": "airport-02",
+      "revision": "0185f8dd5afc8a01",
+      "seed": 387297,
+      "sha256": "69e7f0faa789a5d7a2be4b73edb5ab583ac9510a8e8ab0c045d1e35d8fc336a6",
+      "slot": 2,
+      "theme": "airport",
+      "title": "Doppelterminal",
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 15,
+        "yaw": -1.570796,
+        "z": 85
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 95,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "trigger": {
+        "d": 0.4,
+        "w": 2.42,
+        "x": 95,
+        "z": 0.9
+      }
+    },
+    {
+      "difficulty": "Anspruchsvoll",
+      "file": "/levels/airport-03.json",
+      "id": "airport-03",
+      "revision": "9594ac2ae4703d08",
+      "seed": 387340,
+      "sha256": "c9a01acf82bee5bb7d1d044b4ed55808ecdbc95aa81ada530256d1918845361d",
+      "slot": 3,
+      "theme": "airport",
+      "title": "Transitsteg",
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 15,
+        "yaw": 1.570796,
+        "z": 95
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 115,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "trigger": {
+        "d": 0.4,
+        "w": 2.42,
+        "x": 115,
+        "z": 0.9
+      }
+    },
+    {
+      "difficulty": "Einstieg",
+      "file": "/levels/tunnels-01.json",
+      "id": "tunnels-01",
+      "revision": "9a63fd7a80160316",
+      "seed": 387354,
+      "sha256": "6e788a000114ff63d76abd55416b852c2ca2057415ac275fad84f5329745f68a",
+      "slot": 1,
+      "theme": "tunnels",
+      "title": "Rücklauf",
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 3,
+        "yaw": -1.570796,
+        "z": 69
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 75,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "trigger": {
+        "d": 0.4,
+        "w": 2.42,
+        "x": 75,
+        "z": 0.9
+      }
+    },
+    {
+      "difficulty": "Fortgeschritten",
+      "file": "/levels/tunnels-02.json",
+      "id": "tunnels-02",
+      "revision": "7eeed3f8e96a0dcf",
+      "seed": 387339,
+      "sha256": "2dd86e86e0f46726a8ab5450a19c6135a2a788b041a4bb66a14765ea39123cbd",
+      "slot": 2,
+      "theme": "tunnels",
+      "title": "Druckkammer",
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 3,
+        "yaw": 0,
+        "z": 81
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 87,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "trigger": {
+        "d": 0.4,
+        "w": 2.42,
+        "x": 87,
+        "z": 0.9
+      }
+    },
+    {
+      "difficulty": "Anspruchsvoll",
+      "file": "/levels/tunnels-03.json",
+      "id": "tunnels-03",
+      "revision": "38102a4db6acb23b",
+      "seed": 387295,
+      "sha256": "29602c84b552e6f2dd7348f2e44520721cfa82ab69b4fb4371760bedefaee01f",
+      "slot": 3,
+      "theme": "tunnels",
+      "title": "Unterstrom",
+      "version": 1,
+      "start": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 9,
+        "yaw": 0,
+        "z": 87
+      },
+      "exit": {
+        "crouch": 0,
+        "pitch": 0,
+        "x": 111,
+        "yaw": 0,
+        "z": 1.1
+      },
+      "trigger": {
+        "d": 0.4,
+        "w": 2.42,
+        "x": 111,
+        "z": 0.9
+      }
+    }
+  ],
+  "chunks": [
+    {
+      "file": "api-Dt-hNxZs.js",
+      "initial": false,
+      "bytes": 27697,
+      "gzip": 6716
+    },
+    {
+      "file": "index-DME8HofF.js",
+      "initial": true,
+      "bytes": 534641,
+      "gzip": 168646
+    },
+    {
+      "file": "index-Ds6U9mNq.css",
+      "initial": true,
+      "bytes": 17408,
+      "gzip": 5327
+    },
+    {
+      "file": "rmt-kernel-orchestration-controller-DRzVwp4_.js",
+      "initial": false,
+      "bytes": 25261,
+      "gzip": 7465
+    },
+    {
+      "file": "rmt-runtime.esm-C_Sv1imO.js",
+      "initial": false,
+      "bytes": 685045,
+      "gzip": 176734
+    },
+    {
+      "file": "rmt-scheduler-compat-Db6G4yys.js",
+      "initial": true,
+      "bytes": 16976,
+      "gzip": 5743
+    },
+    {
+      "file": "three-CGnd6-b5.js",
+      "initial": true,
+      "bytes": 653312,
+      "gzip": 162929
+    },
+    {
+      "file": "xtend-classic-dev-api-tKRA3ZAo.js",
+      "initial": false,
+      "bytes": 6160,
+      "gzip": 1872
+    },
+    {
+      "file": "xtend-fabric-CHFuvbzz.js",
+      "initial": false,
+      "bytes": 69391,
+      "gzip": 18022
+    },
+    {
+      "file": "xtend-loader-DGKVbk-O.js",
+      "initial": false,
+      "bytes": 39462,
+      "gzip": 11822
+    }
+  ],
+  "views": [
+    {
+      "name": "office-01-Hoch",
+      "round": 1,
+      "path": "office-01-Hoch-1.png",
+      "pose": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 11.25,
+        "yaw": 0,
+        "z": 41.25
+      },
+      "menuMs": 122.30000000447035,
+      "readyMs": 447.19999999552965,
+      "width": 960,
+      "height": 540,
+      "quality": "Hoch",
+      "hdr": true,
+      "eyeHeight": 1.62,
+      "calls": 108,
+      "triangles": 295298,
+      "geometries": 95,
+      "textures": 31,
+      "p50": 16.7,
+      "p95": 16.7,
+      "calls50": 108,
+      "calls95": 108
+    },
+    {
+      "name": "office-01-Sparsam",
+      "round": 1,
+      "path": "office-01-Sparsam-1.png",
+      "pose": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 11.25,
+        "yaw": 0,
+        "z": 41.25
+      },
+      "menuMs": 71.5,
+      "readyMs": 382,
+      "width": 701,
+      "height": 394,
+      "quality": "Sparsam",
+      "hdr": false,
+      "eyeHeight": 1.62,
+      "calls": 94,
+      "triangles": 295284,
+      "geometries": 94,
+      "textures": 18,
+      "p50": 16.7,
+      "p95": 16.7,
+      "calls50": 94,
+      "calls95": 94
+    },
+    {
+      "name": "airport-01-Hoch",
+      "round": 1,
+      "path": "airport-01-Hoch-1.png",
+      "pose": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 5,
+        "yaw": 0,
+        "z": 75
+      },
+      "menuMs": 73,
+      "readyMs": 747.6000000014901,
+      "width": 960,
+      "height": 540,
+      "quality": "Hoch",
+      "hdr": true,
+      "eyeHeight": 1.62,
+      "calls": 84,
+      "triangles": 226962,
+      "geometries": 71,
+      "textures": 42,
+      "p50": 16.7,
+      "p95": 16.8,
+      "calls50": 84,
+      "calls95": 84
+    },
+    {
+      "name": "airport-01-Sparsam",
+      "round": 1,
+      "path": "airport-01-Sparsam-1.png",
+      "pose": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 5,
+        "yaw": 0,
+        "z": 75
+      },
+      "menuMs": 77.09999999403954,
+      "readyMs": 714.5,
+      "width": 701,
+      "height": 394,
+      "quality": "Sparsam",
+      "hdr": false,
+      "eyeHeight": 1.62,
+      "calls": 70,
+      "triangles": 226948,
+      "geometries": 70,
+      "textures": 29,
+      "p50": 16.7,
+      "p95": 16.8,
+      "calls50": 70,
+      "calls95": 70
+    },
+    {
+      "name": "tunnels-01-Hoch",
+      "round": 1,
+      "path": "tunnels-01-Hoch-1.png",
+      "pose": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 3,
+        "yaw": -1.570796,
+        "z": 69
+      },
+      "menuMs": 71.89999999850988,
+      "readyMs": 497.8999999985099,
+      "width": 960,
+      "height": 540,
+      "quality": "Hoch",
+      "hdr": true,
+      "eyeHeight": 1.62,
+      "calls": 67,
+      "triangles": 151328,
+      "geometries": 54,
+      "textures": 22,
+      "p50": 16.7,
+      "p95": 16.8,
+      "calls50": 67,
+      "calls95": 67
+    },
+    {
+      "name": "tunnels-01-Sparsam",
+      "round": 1,
+      "path": "tunnels-01-Sparsam-1.png",
+      "pose": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 3,
+        "yaw": -1.570796,
+        "z": 69
+      },
+      "menuMs": 88.39999999850988,
+      "readyMs": 498.79999999701977,
+      "width": 701,
+      "height": 394,
+      "quality": "Sparsam",
+      "hdr": false,
+      "eyeHeight": 1.62,
+      "calls": 53,
+      "triangles": 151314,
+      "geometries": 53,
+      "textures": 9,
+      "p50": 16.7,
+      "p95": 16.7,
+      "calls50": 53,
+      "calls95": 53
+    },
+    {
+      "name": "office-01-Hoch",
+      "round": 2,
+      "path": "office-01-Hoch-2.png",
+      "pose": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 11.25,
+        "yaw": 0,
+        "z": 41.25
+      },
+      "menuMs": 84.89999999850988,
+      "readyMs": 380.80000000447035,
+      "width": 960,
+      "height": 540,
+      "quality": "Hoch",
+      "hdr": true,
+      "eyeHeight": 1.62,
+      "calls": 108,
+      "triangles": 295298,
+      "geometries": 95,
+      "textures": 31,
+      "p50": 16.7,
+      "p95": 16.8,
+      "calls50": 108,
+      "calls95": 108,
+      "repeat": {
+        "mae": 0,
+        "large": 0,
+        "maximum": 0
+      }
+    },
+    {
+      "name": "office-01-Sparsam",
+      "round": 2,
+      "path": "office-01-Sparsam-2.png",
+      "pose": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 11.25,
+        "yaw": 0,
+        "z": 41.25
+      },
+      "menuMs": 75.60000000149012,
+      "readyMs": 397.5,
+      "width": 701,
+      "height": 394,
+      "quality": "Sparsam",
+      "hdr": false,
+      "eyeHeight": 1.62,
+      "calls": 94,
+      "triangles": 295284,
+      "geometries": 94,
+      "textures": 18,
+      "p50": 16.7,
+      "p95": 16.7,
+      "calls50": 94,
+      "calls95": 94,
+      "repeat": {
+        "mae": 0,
+        "large": 0,
+        "maximum": 0
+      }
+    },
+    {
+      "name": "airport-01-Hoch",
+      "round": 2,
+      "path": "airport-01-Hoch-2.png",
+      "pose": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 5,
+        "yaw": 0,
+        "z": 75
+      },
+      "menuMs": 87.69999999552965,
+      "readyMs": 764.6000000014901,
+      "width": 960,
+      "height": 540,
+      "quality": "Hoch",
+      "hdr": true,
+      "eyeHeight": 1.62,
+      "calls": 84,
+      "triangles": 226962,
+      "geometries": 71,
+      "textures": 42,
+      "p50": 16.7,
+      "p95": 16.8,
+      "calls50": 84,
+      "calls95": 84,
+      "repeat": {
+        "mae": 0,
+        "large": 0,
+        "maximum": 0
+      }
+    },
+    {
+      "name": "airport-01-Sparsam",
+      "round": 2,
+      "path": "airport-01-Sparsam-2.png",
+      "pose": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 5,
+        "yaw": 0,
+        "z": 75
+      },
+      "menuMs": 77,
+      "readyMs": 731,
+      "width": 701,
+      "height": 394,
+      "quality": "Sparsam",
+      "hdr": false,
+      "eyeHeight": 1.62,
+      "calls": 70,
+      "triangles": 226948,
+      "geometries": 70,
+      "textures": 29,
+      "p50": 16.7,
+      "p95": 16.8,
+      "calls50": 70,
+      "calls95": 70,
+      "repeat": {
+        "mae": 0,
+        "large": 0,
+        "maximum": 0
+      }
+    },
+    {
+      "name": "tunnels-01-Hoch",
+      "round": 2,
+      "path": "tunnels-01-Hoch-2.png",
+      "pose": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 3,
+        "yaw": -1.570796,
+        "z": 69
+      },
+      "menuMs": 81.60000000149012,
+      "readyMs": 499.1000000014901,
+      "width": 960,
+      "height": 540,
+      "quality": "Hoch",
+      "hdr": true,
+      "eyeHeight": 1.62,
+      "calls": 67,
+      "triangles": 151328,
+      "geometries": 54,
+      "textures": 22,
+      "p50": 16.7,
+      "p95": 16.7,
+      "calls50": 67,
+      "calls95": 67,
+      "repeat": {
+        "mae": 0,
+        "large": 0,
+        "maximum": 0
+      }
+    },
+    {
+      "name": "tunnels-01-Sparsam",
+      "round": 2,
+      "path": "tunnels-01-Sparsam-2.png",
+      "pose": {
+        "crouch": 0,
+        "pitch": -0.04,
+        "x": 3,
+        "yaw": -1.570796,
+        "z": 69
+      },
+      "menuMs": 78.69999999552965,
+      "readyMs": 497.70000000298023,
+      "width": 701,
+      "height": 394,
+      "quality": "Sparsam",
+      "hdr": false,
+      "eyeHeight": 1.62,
+      "calls": 53,
+      "triangles": 151314,
+      "geometries": 53,
+      "textures": 9,
+      "p50": 16.7,
+      "p95": 16.8,
+      "calls50": 53,
+      "calls95": 53,
+      "repeat": {
+        "mae": 0,
+        "large": 0,
+        "maximum": 0
+      }
+    }
+  ],
+  "system": {
+    "browser": "Chromium 161.0.8219.4",
+    "cpu": "Apple M4",
+    "os": "darwin 27.3.0 arm64",
+    "node": "v26.0.0",
+    "dpr": 1
+  },
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "failures": []
+}

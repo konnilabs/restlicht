@@ -1,0 +1,1690 @@
+{
+  "airport-01": [
+    {
+      "name": "hall",
+      "pose": [
+        5,
+        75,
+        0,
+        0.36,
+        84,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-01-hall-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ],
+        [
+          "StripDiffuser",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ],
+        [
+          "StripFrame",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "hall",
+      "pose": [
+        5,
+        75,
+        0,
+        0.36,
+        84,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-01-hall-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ],
+        [
+          "StripDiffuser",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ],
+        [
+          "StripFrame",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "high",
+      "pose": [
+        5,
+        75,
+        0,
+        0.95,
+        70,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-01-high-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ],
+        [
+          "StripDiffuser",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ],
+        [
+          "StripFrame",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "high",
+      "pose": [
+        5,
+        75,
+        0,
+        0.95,
+        70,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-01-high-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ],
+        [
+          "StripDiffuser",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ],
+        [
+          "StripFrame",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "under",
+      "pose": [
+        5,
+        75,
+        0,
+        1.48,
+        80,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-01-under-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ],
+        [
+          "StripDiffuser",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ],
+        [
+          "StripFrame",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "under",
+      "pose": [
+        5,
+        75,
+        0,
+        1.48,
+        80,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-01-under-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ],
+        [
+          "StripDiffuser",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ],
+        [
+          "StripFrame",
+          16,
+          true,
+          "2.5/7.1585001945495605/62.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "close",
+      "pose": [
+        2.5,
+        75,
+        0,
+        1.15,
+        55,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-01-close-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          28,
+          true,
+          "12.5/7.1585001945495605/52.5"
+        ],
+        [
+          "StripDiffuser",
+          28,
+          true,
+          "12.5/7.1585001945495605/52.5"
+        ],
+        [
+          "StripFrame",
+          28,
+          true,
+          "12.5/7.1585001945495605/52.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "close",
+      "pose": [
+        2.5,
+        75,
+        0,
+        1.15,
+        55,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-01-close-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          28,
+          true,
+          "12.5/7.1585001945495605/52.5"
+        ],
+        [
+          "StripDiffuser",
+          28,
+          true,
+          "12.5/7.1585001945495605/52.5"
+        ],
+        [
+          "StripFrame",
+          28,
+          true,
+          "12.5/7.1585001945495605/52.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "feature",
+      "pose": [
+        35,
+        15,
+        0,
+        1.04,
+        74,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-01-feature-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          24,
+          true,
+          "42.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripDiffuser",
+          24,
+          true,
+          "42.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripFrame",
+          24,
+          true,
+          "42.5/7.1585001945495605/2.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "feature",
+      "pose": [
+        35,
+        15,
+        0,
+        1.04,
+        74,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-01-feature-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          24,
+          true,
+          "42.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripDiffuser",
+          24,
+          true,
+          "42.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripFrame",
+          24,
+          true,
+          "42.5/7.1585001945495605/2.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "window",
+      "pose": [
+        85,
+        15,
+        0,
+        0.69,
+        87,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-01-window-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          40,
+          true,
+          "52.5/7.1585001945495605/12.5"
+        ],
+        [
+          "StripDiffuser",
+          40,
+          true,
+          "52.5/7.1585001945495605/12.5"
+        ],
+        [
+          "StripFrame",
+          40,
+          true,
+          "52.5/7.1585001945495605/12.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "window",
+      "pose": [
+        85,
+        15,
+        0,
+        0.69,
+        87,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-01-window-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          40,
+          true,
+          "52.5/7.1585001945495605/12.5"
+        ],
+        [
+          "StripDiffuser",
+          40,
+          true,
+          "52.5/7.1585001945495605/12.5"
+        ],
+        [
+          "StripFrame",
+          40,
+          true,
+          "52.5/7.1585001945495605/12.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    }
+  ],
+  "airport": [
+    {
+      "name": "hall",
+      "pose": [
+        21,
+        35.9,
+        -0.14,
+        0.48,
+        78,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-hall-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripDiffuser",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripFrame",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "hall",
+      "pose": [
+        21,
+        35.9,
+        -0.14,
+        0.48,
+        78,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-hall-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripDiffuser",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripFrame",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "high",
+      "pose": [
+        20,
+        35,
+        0,
+        1.04,
+        70,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-high-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripDiffuser",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripFrame",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "high",
+      "pose": [
+        20,
+        35,
+        0,
+        1.04,
+        70,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-high-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripDiffuser",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripFrame",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "under",
+      "pose": [
+        21,
+        35.9,
+        0,
+        1.46,
+        65,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-under-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripDiffuser",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripFrame",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "under",
+      "pose": [
+        21,
+        35.9,
+        0,
+        1.46,
+        65,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-under-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripDiffuser",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripFrame",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "low",
+      "pose": [
+        7.4,
+        18,
+        0,
+        0.72,
+        68,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-low-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripDiffuser",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripFrame",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "low",
+      "pose": [
+        7.4,
+        18,
+        0,
+        0.72,
+        68,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-low-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripDiffuser",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripFrame",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "lowUnder",
+      "pose": [
+        7.4,
+        17,
+        0,
+        1.35,
+        72,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-lowUnder-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripDiffuser",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripFrame",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "lowUnder",
+      "pose": [
+        7.4,
+        17,
+        0,
+        1.35,
+        72,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-lowUnder-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripDiffuser",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripFrame",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "door",
+      "pose": [
+        13.7,
+        30,
+        0,
+        0.38,
+        80,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-door-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripDiffuser",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripFrame",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "door",
+      "pose": [
+        13.7,
+        30,
+        0,
+        0.38,
+        80,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-door-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripDiffuser",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ],
+        [
+          "StripFrame",
+          73,
+          true,
+          "16.799999237060547/6.451499938964844/1.600000023841858"
+        ]
+      ],
+      "mode": "Sparsam"
+    }
+  ],
+  "airport-02": [
+    {
+      "name": "hall",
+      "pose": [
+        15,
+        85,
+        -1.570796,
+        0.36,
+        84,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-02-hall-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripDiffuser",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripFrame",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "hall",
+      "pose": [
+        15,
+        85,
+        -1.570796,
+        0.36,
+        84,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-02-hall-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripDiffuser",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripFrame",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "high",
+      "pose": [
+        15,
+        85,
+        0,
+        0.95,
+        70,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-02-high-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripDiffuser",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripFrame",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "high",
+      "pose": [
+        15,
+        85,
+        0,
+        0.95,
+        70,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-02-high-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripDiffuser",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripFrame",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "under",
+      "pose": [
+        15,
+        85,
+        0,
+        1.48,
+        80,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-02-under-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripDiffuser",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripFrame",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "under",
+      "pose": [
+        15,
+        85,
+        0,
+        1.48,
+        80,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-02-under-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripDiffuser",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripFrame",
+          20,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "close",
+      "pose": [
+        12.5,
+        85,
+        0,
+        1.15,
+        55,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-02-close-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          16,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripDiffuser",
+          16,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripFrame",
+          16,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "close",
+      "pose": [
+        12.5,
+        85,
+        0,
+        1.15,
+        55,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-02-close-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          16,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripDiffuser",
+          16,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ],
+        [
+          "StripFrame",
+          16,
+          true,
+          "22.5/7.1585001945495605/72.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "feature",
+      "pose": [
+        15,
+        35,
+        0,
+        1.04,
+        74,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-02-feature-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          16,
+          true,
+          "12.5/7.1585001945495605/12.5"
+        ],
+        [
+          "StripDiffuser",
+          16,
+          true,
+          "12.5/7.1585001945495605/12.5"
+        ],
+        [
+          "StripFrame",
+          16,
+          true,
+          "12.5/7.1585001945495605/12.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "feature",
+      "pose": [
+        15,
+        35,
+        0,
+        1.04,
+        74,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-02-feature-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          16,
+          true,
+          "12.5/7.1585001945495605/12.5"
+        ],
+        [
+          "StripDiffuser",
+          16,
+          true,
+          "12.5/7.1585001945495605/12.5"
+        ],
+        [
+          "StripFrame",
+          16,
+          true,
+          "12.5/7.1585001945495605/12.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "window",
+      "pose": [
+        105,
+        15,
+        0,
+        0.69,
+        87,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-02-window-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          32,
+          true,
+          "72.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripDiffuser",
+          32,
+          true,
+          "72.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripFrame",
+          32,
+          true,
+          "72.5/7.1585001945495605/2.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "window",
+      "pose": [
+        105,
+        15,
+        0,
+        0.69,
+        87,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-02-window-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          32,
+          true,
+          "72.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripDiffuser",
+          32,
+          true,
+          "72.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripFrame",
+          32,
+          true,
+          "72.5/7.1585001945495605/2.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    }
+  ],
+  "airport-03": [
+    {
+      "name": "hall",
+      "pose": [
+        15,
+        95,
+        1.570796,
+        0.36,
+        84,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-03-hall-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ],
+        [
+          "StripDiffuser",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ],
+        [
+          "StripFrame",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "hall",
+      "pose": [
+        15,
+        95,
+        1.570796,
+        0.36,
+        84,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-03-hall-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ],
+        [
+          "StripDiffuser",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ],
+        [
+          "StripFrame",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "high",
+      "pose": [
+        15,
+        95,
+        0,
+        0.95,
+        70,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-03-high-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ],
+        [
+          "StripDiffuser",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ],
+        [
+          "StripFrame",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "high",
+      "pose": [
+        15,
+        95,
+        0,
+        0.95,
+        70,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-03-high-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ],
+        [
+          "StripDiffuser",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ],
+        [
+          "StripFrame",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "under",
+      "pose": [
+        15,
+        95,
+        0,
+        1.48,
+        80,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-03-under-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ],
+        [
+          "StripDiffuser",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ],
+        [
+          "StripFrame",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "under",
+      "pose": [
+        15,
+        95,
+        0,
+        1.48,
+        80,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-03-under-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ],
+        [
+          "StripDiffuser",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ],
+        [
+          "StripFrame",
+          12,
+          true,
+          "2.5/7.1585001945495605/92.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "close",
+      "pose": [
+        12.5,
+        95,
+        0,
+        1.15,
+        55,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-03-close-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          16,
+          true,
+          "2.5/7.1585001945495605/82.5"
+        ],
+        [
+          "StripDiffuser",
+          16,
+          true,
+          "2.5/7.1585001945495605/82.5"
+        ],
+        [
+          "StripFrame",
+          16,
+          true,
+          "2.5/7.1585001945495605/82.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "close",
+      "pose": [
+        12.5,
+        95,
+        0,
+        1.15,
+        55,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-03-close-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          16,
+          true,
+          "2.5/7.1585001945495605/82.5"
+        ],
+        [
+          "StripDiffuser",
+          16,
+          true,
+          "2.5/7.1585001945495605/82.5"
+        ],
+        [
+          "StripFrame",
+          16,
+          true,
+          "2.5/7.1585001945495605/82.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "feature",
+      "pose": [
+        5,
+        15,
+        0,
+        1.04,
+        74,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-03-feature-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          20,
+          true,
+          "2.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripDiffuser",
+          20,
+          true,
+          "2.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripFrame",
+          20,
+          true,
+          "2.5/7.1585001945495605/2.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "feature",
+      "pose": [
+        5,
+        15,
+        0,
+        1.04,
+        74,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-03-feature-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          20,
+          true,
+          "2.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripDiffuser",
+          20,
+          true,
+          "2.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripFrame",
+          20,
+          true,
+          "2.5/7.1585001945495605/2.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    },
+    {
+      "name": "window",
+      "pose": [
+        115,
+        15,
+        0,
+        0.69,
+        87,
+        "Hoch",
+        0,
+        0
+      ],
+      "file": "airport-03-window-Hoch.jpg",
+      "data": [
+        [
+          "StripClip",
+          12,
+          true,
+          "112.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripDiffuser",
+          12,
+          true,
+          "112.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripFrame",
+          12,
+          true,
+          "112.5/7.1585001945495605/2.5"
+        ]
+      ],
+      "mode": "Hoch"
+    },
+    {
+      "name": "window",
+      "pose": [
+        115,
+        15,
+        0,
+        0.69,
+        87,
+        "Sparsam",
+        0,
+        0
+      ],
+      "file": "airport-03-window-Sparsam.jpg",
+      "data": [
+        [
+          "StripClip",
+          12,
+          true,
+          "112.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripDiffuser",
+          12,
+          true,
+          "112.5/7.1585001945495605/2.5"
+        ],
+        [
+          "StripFrame",
+          12,
+          true,
+          "112.5/7.1585001945495605/2.5"
+        ]
+      ],
+      "mode": "Sparsam"
+    }
+  ]
+}

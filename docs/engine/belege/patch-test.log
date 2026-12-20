@@ -1,0 +1,17 @@
+reverse OK 14-camera.patch
+reverse OK 13-harness.patch
+reverse OK 12-dev.patch
+reverse OK 11-host.patch
+reverse OK 10-geometry.patch
+reverse OK 09-library.patch
+reverse OK 08-start-and-projection.patch
+reverse OK 07-hud.patch
+reverse OK 06-assets.patch
+reverse OK 05-clock.patch
+reverse OK 04-kitfix.patch
+reverse OK 03-commands.patch
+reverse OK 02-lifecycle.patch
+reverse OK 01-tap.patch
+reverse OK 00-tests.patch
+61 paths identical to pre-migration state
+61 paths identical after reapplying patches

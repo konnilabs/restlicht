@@ -1,0 +1,1271 @@
+diff --git a/.dockerignore b/.dockerignore
+index a294eaa..c10ea7a 100644
+--- a/.dockerignore
++++ b/.dockerignore
+@@ -1,14 +1,15 @@
+ *
+ !package.json
+ !package-lock.json
+-!tsconfig.json
+-!vite.config.ts
++!tsconfig*.json
++!vite*.config.ts
+ !index.html
+ !nginx.conf
+ !sdk/
+ !.sdk/
+ !src/
+ !engine/
++!arcade/
+ !public/
+ !tests/
+ !tools/
+diff --git a/.gitignore b/.gitignore
+index 50940f2..dfb911e 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,5 +1,7 @@
+ node_modules/
+ dist/
++dist-engine*/
++dist-arcade*/
+ .sdk/
+ .DS_Store
+ *.blend1
+diff --git a/arcade/README.md b/arcade/README.md
+new file mode 100644
+index 0000000..b644679
+--- /dev/null
++++ b/arcade/README.md
+@@ -0,0 +1,24 @@
++# Farbflug
++
++Bewege die weiße Kugel mit WASD oder den Pfeiltasten. Ein Klick oder Tipp aufs Feld setzt ein Ziel. Jeder Kristall zählt einen Punkt. Hast du alle acht eingesammelt, verlasse die letzte Fundstelle für die nächste Runde.
++
++**Esc** pausiert und setzt fort. **R** startet neu. Die HUD-Fassung bietet zusätzlich Schaltflächen und eine Punkteanzeige. Beim Wechsel ins Hochformat dreht sich das Feld. Die Pfeiltasten folgen weiter der Bildschirmrichtung.
++
++## Lokaler Start
++
++Im Projektstamm nach der Einrichtung mit `npm ci` und `npm run sdk:sync` ausführen.
++
++| Fassung | Bauen | Starten |
++| --- | --- | --- |
++| Mit XTend-HUD | `npm run build:arcade` | `npm run preview:arcade` auf [Port 4174](http://127.0.0.1:4174/) |
++| Ohne HUD | `npm run build:bare` | `npm run preview:bare` auf [Port 4175](http://127.0.0.1:4175/) |
++
++Nach beiden Builds prüft `node tools/arcade-browser.mjs` die Produktionsdateien mit Playwright und Chromium. Der Test startet eigene lokale Server, erkennt die Kugel und den rosa Kristall im gerenderten Bild und prüft Pause, Fortsetzen, Punktgewinn, Neustart, Hochformat mit emulierter Touch-Eingabe und den Stopp der Frame-Schleife. Optional speichert `ARCADE_SHOTS=.tmp/arcade node tools/arcade-browser.mjs` die Prüfbilder.
++
++## Integration
++
++[main.ts](main.ts) ist das ausführbare Startbeispiel. Es erzeugt eine `Runtime` aus `@engine/core` und registriert Runde, Ausgaben, Eingabe und zuletzt `frames(rt)` aus `@engine/browser`. Nach `rt.start()` treibt der Browserhost die Schleife. Beim Verlassen der Seite baut `rt.dispose()` die Systeme in umgekehrter Reihenfolge ab.
++
++1. Tastaturereignisse setzen gehaltene Werte mit `rt.hold`. Ein Tipp übergibt mit `rt.action` die Zielkoordinaten. Pause, Fortsetzen und Neustart nehmen über `rt.control` auch im Stillstand Befehle entgegen.
++2. [Round.step](round.ts) bewegt die Kugel im festen Zeitschritt und zählt eingesammelte Kristalle. [board.ts](board.ts) zeichnet die Runde mit `ThreeSurface` aus `@engine/three`. Alle Formen entstehen lokal in THREE.js.
++3. [hud.ts](hud.ts) bindet über `@engine/xtend` nur Punktzahl und Pausenstatus. Klicks senden dieselben Steuerbefehle wie die Tastatur. Für die zweite Fassung löst Vite den Import `./hud` vor dem Bündeln auf [bare.ts](bare.ts) auf. Dieser Einstieg benötigt weder XTend noch die HUD-Styles.
+diff --git a/arcade/bare.ts b/arcade/bare.ts
+new file mode 100644
+index 0000000..35bc672
+--- /dev/null
++++ b/arcade/bare.ts
+@@ -0,0 +1,6 @@
++import type { Control, Hud } from './round'
++
++// Alternate build entry selected before the module graph is resolved.
++export async function mountHud(_root: HTMLElement, _dispatch: (control: Control) => void): Promise<Hud | undefined> {
++  return undefined
++}
+diff --git a/arcade/board.ts b/arcade/board.ts
+new file mode 100644
+index 0000000..df93413
+--- /dev/null
++++ b/arcade/board.ts
+@@ -0,0 +1,94 @@
++import * as T from 'three'
++import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
++import { ThreeSurface, disposeTree } from '@engine/three'
++import { crystals, type Round } from './round'
++
++export function board(canvas: HTMLCanvasElement) {
++  const surface = new ThreeSurface(canvas, { antialias: true, alpha: true })
++  const scene = new T.Scene()
++  const arena = new T.Group()
++  scene.add(arena)
++  const camera = new T.OrthographicCamera()
++  const sin = Math.sin(Math.PI / 5), cos = Math.cos(Math.PI / 5)
++  camera.position.set(0, 20 * cos, 20 * sin)
++  camera.lookAt(0, 0, 0)
++  let vertical = false
++  let frozen = false
++  const direction = (x: number, z: number) => vertical ? { x: -z, z: x } : { x, z }
++  surface.resize((width, height, dpr) => {
++    frozen = false
++    vertical = width / height < 0.83
++    arena.rotation.y = vertical ? Math.PI / 2 : 0
++    const unit = vertical ? Math.min(width / 9.6, height / 15.8) : Math.min(width / 13.6, height / 10.8)
++    camera.left = -(camera.right = 0.5 * width / unit)
++    camera.bottom = -(camera.top = 0.5 * height / unit)
++    camera.updateProjectionMatrix()
++    return Math.min(dpr, 2)
++  })
++  const key = new T.DirectionalLight(0xfffaff, 2.2)
++  key.position.set(-5, 6, -2)
++  scene.add(key, new T.HemisphereLight(0xcfe8ff, 0x6965fa, 1.65))
++  const slab = (w: number, h: number, y: number, color: number) => {
++    const tile = new T.Mesh(new RoundedBoxGeometry(w, h, w - 4, 5, 0.3), new T.MeshStandardMaterial({ color }))
++    tile.position.y = y
++    arena.add(tile)
++  }
++  slab(12.55, 0.64, -0.5, 0x293668)
++  slab(12.52, 0.45, -0.34, 0x57cde4)
++  slab(12.38, 0.45, -0.225, 0x1e2851)
++  const grid = []
++  for (let x = -5.5; x <= 5.5; x += 0.5)
++    for (let z = -3.5; z <= 3.5; z += 0.5) grid.push(new T.Vector3(x, 0.01, z))
++  arena.add(new T.Points(new T.BufferGeometry().setFromPoints(grid),
++    new T.PointsMaterial({ size: 2, color: 0x4d609f, sizeAttenuation: false })))
++
++  function token(shape: T.BufferGeometry, color: number) {
++    const group = new T.Group()
++    const body = new T.Mesh(shape, new T.MeshStandardMaterial({ color, roughness: 0.36, emissive: color, emissiveIntensity: 0.2 }))
++    const shadow = new T.Mesh(new T.CircleGeometry(0.39, 36),
++      new T.MeshBasicMaterial({ color: 0x080824, transparent: true, opacity: 0.52 }))
++    shadow.rotation.x = -Math.PI / 2
++    shadow.position.y = 0.02
++    group.add(body, shadow)
++    arena.add(group)
++    return { group, body }
++  }
++  const gem = new T.OctahedronGeometry(0.33)
++  const gems = crystals.map(([x, z, color]) => {
++    const item = token(gem, color)
++    item.group.position.set(x, 0, z)
++    item.body.scale.y = 1.4
++    return item
++  })
++  const player = token(new T.SphereGeometry(0.36, 32, 24), 0xffffff)
++  player.body.position.y = 0.39
++  const halo = new T.Mesh(new T.TorusGeometry(0.55, 0.025, 8, 48), new T.MeshBasicMaterial())
++  halo.position.y = 0.21
++  halo.rotation.x = Math.PI / 2
++  player.group.add(halo)
++  return {
++    direction,
++    point(e: PointerEvent) {
++      // The canvas spans the viewport. Invert the projection at crystal height.
++      const x = (2 * e.clientX / canvas.clientWidth - 1) * camera.right
++      const z = ((2 * e.clientY / canvas.clientHeight - 1) * camera.top + 0.5 * sin) / cos
++      return direction(x, z)
++    },
++    draw(round: Readonly<Round>, paused: boolean) {
++      if (frozen && paused) return
++      frozen = paused
++      player.group.position.set(round.x, 0, round.z)
++      halo.material.color.setHex(paused ? 0xffb540 : 0x62edee)
++      gems.forEach(({ group, body }, i) => {
++        group.visible = !round.collected[i]
++        body.rotation.y = round.time * 1.8 + i
++        body.position.y = 0.55 + 0.07 * Math.sin(round.time * 3 + i)
++      })
++      surface.render(scene, camera)
++    },
++    dispose() {
++      disposeTree(scene)
++      surface.dispose()
++    },
++  }
++}
+diff --git a/arcade/hud.css b/arcade/hud.css
+new file mode 100644
+index 0000000..239180e
+--- /dev/null
++++ b/arcade/hud.css
+@@ -0,0 +1,69 @@
++#hud {
++  font: 600 clamp(14px, 2.1vmin, 18px) system-ui, sans-serif;
++  color: #f9fcff;
++  user-select: none;
++}
++header, footer {
++  position: fixed;
++  inset-inline: 5vw;
++  margin: auto;
++  max-width: 1024px;
++  pointer-events: none;
++}
++header {
++  top: clamp(8px, 5vh, 60px);
++  display: flex;
++  align-items: center;
++  gap: clamp(6px, 1.4vw, 18px);
++}
++h1 {
++  margin: 0 auto 0 0;
++  text-transform: uppercase;
++  font: italic 950 clamp(16px, 4vmin, 42px)/1 system-ui, sans-serif;
++  letter-spacing: -.045em;
++}
++h1::before {
++  content: "";
++  display: inline-block;
++  background: #ff5599;
++  width: .18em;
++  height: .7em;
++  transform: skew(-18deg);
++  box-shadow: .24em 0 #ffbc54, .48em 0 #54ece8;
++  margin-right: .77em;
++}
++button {
++  pointer-events: auto;
++  padding: .8em 1.2em;
++  border-radius: 2em;
++  border: 1px solid #ffffff42;
++  color: inherit;
++  background: #dae9ff12;
++  font: inherit;
++  font-size: .88em;
++  cursor: pointer;
++}
++button:hover, button:focus-visible { background: #dae9ff30 }
++button[data-act="resume"] { background: #62edee; color: #070e21 }
++output {
++  margin-inline-end: 1em;
++  font: 750 1.75em ui-monospace, monospace;
++  letter-spacing: .06em;
++  color: #62edee;
++}
++output::before { content: "◆ "; font-size: .75em; vertical-align: .1em }
++footer { bottom: 5vh; text-align: center; letter-spacing: .02em }
++small { display: block; margin-top: .5em; color: #b7c3df; font-weight: 450 }
++@media (max-width: 520px) {
++  header { inset-inline: 3vw }
++  button { padding: .8em .65em }
++  output { margin-right: .2em; font-size: 1.3em }
++}
++@media (max-width: 360px) {
++  h1::before, output::before { display: none }
++}
++@media (max-height: 470px) {
++  header { top: 5px }
++  footer { bottom: 5px }
++  small { display: none }
++}
+diff --git a/arcade/hud.ts b/arcade/hud.ts
+new file mode 100644
+index 0000000..c9cf0f8
+--- /dev/null
++++ b/arcade/hud.ts
+@@ -0,0 +1,40 @@
++import { mount, readyXTend, type Descriptor } from '@engine/xtend'
++import type { Control, Hud, Score } from './round'
++import './hud.css'
++
++const text = (value: string): Descriptor => ({ type: 'text', text: value })
++const button = (action: Control, label: string, shortcut: string): Descriptor => ({
++  type: 'element', tag: 'button', attributes: { type: 'button', 'data-act': action, 'aria-keyshortcuts': shortcut },
++  children: [text(label)],
++})
++
++function panel({ points, paused }: Score): Descriptor {
++  return {
++    type: 'element', tag: 'div', children: [
++      { type: 'element', tag: 'header', children: [
++        { type: 'element', tag: 'h1', children: [text('Farbflug')] },
++        { type: 'element', tag: 'output', attributes: { 'aria-label': 'Punkte' }, children: [
++          text(String(points).padStart(3, '0')),
++        ] },
++        paused ? button('resume', 'Weiter', 'Escape') : button('pause', 'Pause', 'Escape'),
++        button('restart', 'Neustart', 'R'),
++      ] },
++      { type: 'element', tag: 'footer', children: [
++        text(paused ? 'Pausiert' : 'Sammle die Kristalle'),
++        { type: 'element', tag: 'small', children: [
++          text(paused ? 'Esc für Weiter · R für Neustart' : 'Pfeiltasten · WASD · Aufs Feld tippen'),
++        ] },
++      ] },
++    ],
++  }
++}
++
++export async function mountHud(root: HTMLElement, dispatch: (control: Control) => void): Promise<Hud> {
++  await readyXTend()
++  const initial: Score = { points: 0, paused: false }
++  const hud = mount(root, initial, panel, { name: 'arcade' })
++  hud.listen(action => {
++    if (action === 'pause' || action === 'resume' || action === 'restart') dispatch(action)
++  })
++  return hud
++}
+diff --git a/arcade/index.html b/arcade/index.html
+new file mode 100644
+index 0000000..67e0b99
+--- /dev/null
++++ b/arcade/index.html
+@@ -0,0 +1,14 @@
++<!doctype html>
++<html lang="de">
++  <head>
++    <meta charset="utf-8">
++    <meta name="viewport" content="width=device-width, initial-scale=1">
++    <meta name="theme-color" content="#070e21">
++    <title>Farbflug</title>
++  </head>
++  <body>
++    <canvas aria-label="Farbflug. Sammle Kristalle mit den Pfeiltasten oder tippe aufs Feld. Escape für Pause, R für Neustart."></canvas>
++    <div id="hud"></div>
++    <script type="module" src="./main.ts"></script>
++  </body>
++</html>
+diff --git a/arcade/main.ts b/arcade/main.ts
+new file mode 100644
+index 0000000..60db6d7
+--- /dev/null
++++ b/arcade/main.ts
+@@ -0,0 +1,78 @@
++import { Runtime } from '@engine/core'
++import { frames } from '@engine/browser'
++import { board } from './board'
++import { mountHud } from '@arcade/hud'
++import { keys, Round, type Control, type Key, type Point } from './round'
++import './style.css'
++
++const rt = new Runtime<Point, Key, never, Control>()
++const canvas = document.querySelector('canvas')!
++const hud = await mountHud(document.querySelector('#hud')!, c => rt.control(c))
++const events = new AbortController()
++const { signal } = events
++let round = new Round()
++let field: ReturnType<typeof board>
++
++rt.add({
++  id: 'round',
++  control(c) {
++    round.target = undefined
++    if (c === 'restart') {
++      round = new Round()
++      rt.reset()
++    }
++    if (c === 'pause') rt.pause()
++    else rt.resume()
++  },
++  tick({ dt, held, actions }) {
++    const x = (held.KeyD || held.ArrowRight || 0) - (held.KeyA || held.ArrowLeft || 0)
++    const z = (held.KeyS || held.ArrowDown || 0) - (held.KeyW || held.ArrowUp || 0)
++    round.step(dt, field.direction(x, z), actions.at(-1))
++  },
++})
++rt.add({
++  id: 'outputs', dependsOn: ['round'],
++  start() {
++    field = board(canvas)
++  },
++  render() {
++    field.draw(round, rt.paused)
++    hud?.set({ points: round.points, paused: rt.paused })
++  },
++  dispose() {
++    field?.dispose()
++    hud?.dispose()
++  },
++})
++rt.add({
++  id: 'input', dependsOn: ['outputs'],
++  start() {
++    const keyboard = (e: KeyboardEvent) => {
++      if (e.type === 'keydown' && (e.altKey || e.ctrlKey || e.metaKey || e.repeat)) return
++      const key = keys.find(k => k === e.code)
++      if (key) {
++        e.preventDefault()
++        rt.hold(key, Number(e.type === 'keydown'))
++      } else if (e.type === 'keydown') {
++        if (e.code === 'Escape') rt.control(rt.paused ? 'resume' : 'pause')
++        if (e.code === 'KeyR') rt.control('restart')
++      }
++    }
++    window.addEventListener('keydown', keyboard, { signal })
++    window.addEventListener('keyup', keyboard, { signal })
++    canvas.addEventListener('pointerdown', e => {
++      if (e.isPrimary && e.button === 0) rt.action(field.point(e))
++    }, { signal })
++    window.addEventListener('blur', () => rt.control('pause'), { signal })
++    document.addEventListener('visibilitychange', () => {
++      if (document.hidden) rt.control('pause')
++    }, { signal })
++    window.addEventListener('pagehide', e => {
++      if (e.persisted) rt.control('pause')
++      else rt.dispose()
++    }, { signal })
++  },
++  dispose: () => events.abort(),
++})
++rt.add(frames(rt))
++rt.start()
+diff --git a/arcade/round.ts b/arcade/round.ts
+new file mode 100644
+index 0000000..c220409
+--- /dev/null
++++ b/arcade/round.ts
+@@ -0,0 +1,45 @@
++export type Point = { x: number; z: number }
++export type Control = 'pause' | 'resume' | 'restart'
++export type Score = { points: number; paused: boolean }
++export type Hud = { set(score: Score): void; dispose(): void }
++
++export const keys = ['KeyA', 'KeyD', 'KeyW', 'KeyS', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'] as const
++export type Key = (typeof keys)[number]
++const limit = (n: number, bound: number) => Math.min(bound, Math.max(-bound, n))
++export const crystals = [
++  [3, 0, 0xff478f], [-4, -2, 0x3feeee], [0, -2.6, 0xffb540], [4.6, -2.4, 0x9981ff],
++  [-2.4, 0.3, 0x9981ff], [-4.6, 2.4, 0xffb540], [0.8, 2.5, 0x3feeee], [4.5, 2, 0xffb540],
++] as const
++
++export class Round {
++  x = 0
++  z = 0
++  points = 0
++  time = 0
++  target?: Point
++  collected = crystals.map(() => false)
++
++  step(dt: number, { x, z }: Point, target?: Point) {
++    this.time += dt
++    if (target) this.target = { x: limit(target.x, 5.55), z: limit(target.z, 3.55) }
++    if (x || z) this.target = undefined
++    else if (this.target) {
++      x = this.target.x - this.x
++      z = this.target.z - this.z
++      if (Math.hypot(x, z) < 0.01) this.target = undefined
++    }
++    const distance = Math.hypot(x, z)
++    const step = distance > 0 ? Math.min(1, 5 * dt / distance) : 0
++    this.x = limit(this.x + x * step, 5.55)
++    this.z = limit(this.z + z * step, 3.55)
++    crystals.forEach(([cx, cz], i) => {
++      if (!this.collected[i] && Math.hypot(cx - this.x, cz - this.z) <= 0.62) {
++        this.points++
++        this.collected[i] = true
++      }
++    })
++    // Leave the last pickup empty until the player has moved away.
++    if (this.collected.every(Boolean) && crystals.every(([cx, cz]) => Math.hypot(cx - this.x, cz - this.z) > 0.8))
++      this.collected.fill(false)
++  }
++}
+diff --git a/arcade/style.css b/arcade/style.css
+new file mode 100644
+index 0000000..bce8ce0
+--- /dev/null
++++ b/arcade/style.css
+@@ -0,0 +1,12 @@
++body {
++  margin: 0;
++  background: radial-gradient(ellipse at 60% 0, #26366c, transparent 65%),
++              radial-gradient(ellipse at 0% 90%, #242049, transparent 60%), #070e21;
++}
++canvas {
++  display: block;
++  width: 100vw;
++  height: 100dvh;
++  touch-action: none;
++  cursor: crosshair;
++}
+diff --git a/package.json b/package.json
+index 874c2ad..de40cd2 100644
+--- a/package.json
++++ b/package.json
+@@ -11,9 +11,9 @@
+     "assets:check": "node tools/blender/check.mjs",
+     "start": "npm run dev",
+     "dev": "npm run sdk:verify && vite --host 127.0.0.1",
+-    "build": "npm run sdk:verify && npm run levels:verify && tsc --noEmit && vite build && node tools/precache.mjs",
++    "build": "npm run build:engine && npm run levels:verify && npm run typecheck && vite build && node tools/precache.mjs",
+     "preview": "npm run sdk:verify && vite preview --host 127.0.0.1",
+-    "test": "npm run sdk:verify && npm run sdk:test && vitest run && npm run assets:check",
++    "test": "npm run sdk:verify && npm run sdk:test && npm run check:imports && vitest run && npm run assets:check",
+     "test:browser": "node tools/browser.mjs",
+     "test:visual": "node tools/visual.mjs",
+     "levels:generate": "node tools/levels/run.mjs generate",
+@@ -22,7 +22,20 @@
+     "levels:verify": "node tools/levels/run.mjs verify",
+     "test:developer": "node tools/levels/developer.mjs",
+     "test:campaign": "node tools/levels/browser.mjs --finish",
+-    "test:lod": "node tools/levels/lod.mjs"
++    "test:lod": "node tools/levels/lod.mjs",
++    "typecheck": "tsc --noEmit",
++    "check:imports": "node tools/engine/verify.mjs sources",
++    "build:engine": "npm run sdk:verify && vite build --config vite.engine.config.ts && tsc -p tsconfig.engine.json && node tools/engine/verify.mjs library",
++    "build:arcade": "npm run build:engine && tsc -p tsconfig.arcade.json && vite build --config vite.arcade.config.ts",
++    "build:bare": "tsc -p tsconfig.bare.json && vite build --config vite.engine.config.ts --mode bare && vite build --config vite.arcade.config.ts --mode bare",
++    "preview:arcade": "vite preview --config vite.arcade.config.ts",
++    "preview:bare": "vite preview --config vite.arcade.config.ts --mode bare",
++    "build:all": "npm run build && npm run build:arcade && npm run build:bare && npm run check:apps",
++    "check:apps": "node tools/engine/verify.mjs apps",
++    "test:arcade": "node tools/arcade-browser.mjs",
++    "test:vergleich": "node tools/engine-qa/check.mjs",
++    "test:surfaces": "node tools/engine/xtend.mjs && node tests/engine-asset-browser.mjs",
++    "test:routes": "node tools/engine/run-routes.mjs"
+   },
+   "dependencies": {
+     "@fontsource-variable/manrope": "5.3.2",
+diff --git a/tools/arcade-browser.mjs b/tools/arcade-browser.mjs
+new file mode 100644
+index 0000000..ef70075
+--- /dev/null
++++ b/tools/arcade-browser.mjs
+@@ -0,0 +1,126 @@
++// Exercise both production builds. No simulation hooks or writable debug state.
++import assert from 'node:assert/strict'
++import { mkdir, writeFile } from 'node:fs/promises'
++import { resolve } from 'node:path'
++import { chromium } from 'playwright'
++import { PNG } from 'pngjs'
++import { preview } from 'vite'
++
++const shots = process.env.ARCADE_SHOTS
++if (shots) await mkdir(shots, { recursive: true })
++
++// Find the white marble and the sole pink crystal in the actual game pixels.
++// Exclude the header/footer. The same check works with no HUD or DOM score.
++function locate(buffer) {
++  const { data, width, height } = PNG.sync.read(buffer)
++  const marble = { x: 0, y: 0, pixels: 0 }, crystal = { ...marble }
++  for (let y = Math.floor(height * 0.18); y < height * 0.82; y++) {
++    for (let x = 0; x < width; x++) {
++      const i = 4 * (y * width + x)
++      const r = data[i], g = data[i+1], b = data[i+2]
++      const target = Math.min(r, g, b) > 218 ? marble
++        : r > 125 && r > 1.8 * g && b > g * 1.2 && r > b * 1.1 ? crystal : null
++      if (target) { target.pixels++; target.x += x; target.y += y }
++    }
++  }
++  for (const t of [marble, crystal]) {
++    t.x = Math.round(t.x / Math.max(1, t.pixels))
++    t.y = Math.round(t.y / Math.max(1, t.pixels))
++  }
++  return { marble, crystal }
++}
++
++async function play(browser, hud) {
++  const dir = hud ? 'dist-arcade' : 'dist-arcade-bare'
++  const server = await preview({
++    configFile: false, build: { outDir: resolve(dir) }, preview: { host: '127.0.0.1', port: 0 },
++  })
++  const errors = []
++  const page = await browser.newPage({ viewport: { width: 1080, height: 720 }, hasTouch: true })
++  page.on('pageerror', e => errors.push(e.message))
++  page.on('request', req => {
++    if (/\/levels\/|\.glb|restlicht/i.test(req.url()) || (!hud && /xtend|rmt-kernel/i.test(req.url())))
++      errors.push(req.url())
++  })
++  page.setDefaultTimeout(10000)
++  const measure = async (label, valid) => {
++    const end = Date.now() + 7000
++    let sample
++    do {
++      const frame = await page.screenshot()
++      sample = locate(frame)
++      if (sample.marble.pixels > 30 && valid(sample)) {
++        if (shots) await writeFile(resolve(shots, dir + '-' + label + '.png'), frame)
++        return sample
++      }
++      await page.waitForTimeout(70)
++    } while (Date.now() < end && !errors.length)
++    assert.fail(JSON.stringify({ dir, label, sample, errors }))
++  }
++  const score = async digits => {
++    if (hud) await page.locator('output').filter({ hasText: digits }).waitFor()
++    else assert.equal(await page.locator('#hud > *').count(), 0)
++  }
++  const control = (name, code) => hud ? page.locator('[data-act="' + name + '"]').click() : page.keyboard.press(code)
++  try {
++    await page.addInitScript(() => {
++      const request = window.requestAnimationFrame.bind(window)
++      window.frameCount = 0
++      window.requestAnimationFrame = fn => request(t => { window.frameCount++; fn(t) })
++    })
++    await page.goto('http://127.0.0.1:' + server.httpServer.address().port + '/')
++    await score('000')
++    const canvas = await page.locator('canvas').elementHandle()
++    const initial = s => Math.abs(s.marble.x - 540) < 10 && s.crystal.pixels > 100 && s.crystal.x > 660
++    const start = await measure('start', initial)
++    await control('pause', 'Escape')
++    if (hud) await page.locator('[data-act="resume"]').waitFor()
++    await page.keyboard.down('d')
++    await page.waitForTimeout(700)
++    assert.deepEqual((await measure('pause', initial)).marble, start.marble)
++    await control('resume', 'Escape')
++    await page.waitForTimeout(250)
++    await page.keyboard.up('d')
++    await measure('resume', initial) // Held input from the pause was dropped.
++    await page.keyboard.down('ArrowRight')
++    const point = await measure('point', s => s.marble.x > 680 && !s.crystal.pixels)
++    await page.keyboard.up('ArrowRight')
++    await score('001')
++    await control('restart', 'r')
++    await score('000')
++    await measure('restart', initial)
++    await page.setViewportSize({ width: 390, height: 844 })
++    const mobile = await measure('mobile', s => s.crystal.pixels > 40 && s.crystal.y < s.marble.y - 60)
++    await page.touchscreen.tap(mobile.crystal.x, mobile.crystal.y)
++    const touch = await measure('touch', s => s.marble.y < 350 && !s.crystal.pixels)
++    await score('001')
++    assert.ok(await canvas.evaluate(c => c === document.querySelector('canvas')))
++    await page.keyboard.press('Escape')
++    await page.keyboard.press('r')
++    await score('000')
++    await measure('reset', s => s.crystal.pixels > 40 && s.crystal.y < s.marble.y - 60)
++    await page.evaluate(() => {
++      for (let i = 0; i < 2; i++) window.dispatchEvent(new PageTransitionEvent('pagehide'))
++    })
++    await page.waitForTimeout(250)
++    const stopped = await page.evaluate(() => window.frameCount)
++    assert.ok(stopped > 0)
++    await page.waitForTimeout(250)
++    assert.equal(await page.evaluate(() => window.frameCount), stopped, 'Frame loop after disposal')
++    assert.deepEqual(errors, [])
++    console.log(JSON.stringify({ dir, browser: browser.version(), start, point, mobile, touch, framesAfterDispose: 0 }))
++  } finally {
++    await page.close()
++    await server.close()
++  }
++}
++
++const browser = await chromium.launch({
++  channel: 'chromium', args: ['--enable-gpu', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])],
++})
++try {
++  await play(browser, true)
++  await play(browser, false)
++} finally {
++  await browser.close()
++}
+diff --git a/tools/engine/graph.ts b/tools/engine/graph.ts
+new file mode 100644
+index 0000000..e2d1f13
+--- /dev/null
++++ b/tools/engine/graph.ts
+@@ -0,0 +1,79 @@
++import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
++import { normalizePath, type Plugin } from 'vite'
++import { relative, resolve } from 'node:path'
++
++type App = 'restlicht' | 'arcade' | 'bare'
++
++export const engineAlias = (build: boolean, bare = false) => ({
++  find: /^@engine\/(core|browser|assets|three|xtend)$/,
++  replacement: normalizePath(
++    resolve(build ? (bare ? 'dist-engine-bare' : 'dist-engine') + '/$1/index.js' : 'engine/$1/index.ts')
++  ),
++})
++
++/** Inspect resolved IDs as well as emitted modules so a split or unused dynamic entry cannot hide a dependency. */
++export function graph(app: App): Plugin {
++  const relativeId = (id: string) => normalizePath(id.startsWith('\0') ? id : relative(process.cwd(), id))
++  const ids = new Set<string>()
++  const arcade = app !== 'restlicht',
++    bare = app === 'bare'
++  const prefix = bare ? 'dist-engine-bare/' : 'dist-engine/'
++  return {
++    name: 'application-boundaries',
++    apply: 'build',
++    generateBundle(_, bundle) {
++      const seen = new Set<string>()
++      for (const moduleId of this.getModuleIds()) {
++        const id = relativeId(moduleId)
++        ids.add(id)
++        if (/(^|\/)tools\/|^docs\/|^src\/route\.ts|^engine\//.test(id)) this.error('Non-runtime module: ' + id)
++        if (arcade && /^(src|public|art|sdk)\//.test(id)) this.error('Game dependency: ' + id)
++        if (bare && /(^|\/)\.sdk\/|@ccslabs\/|\/xtend\/|arcade\/hud\./.test(id))
++          this.error('HUD dependency: ' + id)
++        if (id.includes('node_modules/three/') && !id.startsWith('node_modules/three/'))
++          this.error('Duplicate Three installation: ' + id)
++      }
++      const chunks = Object.values(bundle).flatMap((c) => {
++        if (c.type === 'asset') return []
++        const modules = Object.entries(c.modules)
++          .filter(([, m]) => m.renderedLength > 0)
++          .map(([k]) => relativeId(k))
++        for (const m of modules) seen.add(m)
++        if (bare && /\bxtend\b|@ccslabs|restlicht|rmt-kernel/i.test(c.code))
++          this.error('Forbidden payload in ' + c.fileName)
++        return [{ file: c.fileName, entry: c.isEntry, imports: c.imports, dynamic: c.dynamicImports, modules }]
++      })
++      const required = ['core', 'browser', 'three', ...(!bare ? ['xtend'] : []), ...(!arcade ? ['assets'] : [])]
++      for (const id of required)
++        if (!seen.has(prefix + id + '/index.js')) this.error('Engine entry missing: ' + id)
++      for (const m of seen)
++        if (m.startsWith('dist-engine') && !required.some((id) => m === prefix + id + '/index.js'))
++          this.error('Unexpected adapter: ' + m)
++      if (!seen.has('node_modules/three/build/three.module.js')) this.error('Missing Three runtime')
++      if (!bare && !seen.has('.sdk/xtend/rmt-kernel/dist/scheduler.js')) this.error('Missing RMT kernel')
++      if (arcade) {
++        if (!seen.has('arcade/' + (bare ? 'bare' : 'hud') + '.ts')) this.error('Wrong HUD variant')
++        if (bare)
++          this.emitFile({
++            type: 'asset',
++            fileName: 'third-party-LICENSE.txt',
++            source: readFileSync('node_modules/three/LICENSE'),
++          })
++      }
++      mkdirSync('.tmp/engine-graphs', { recursive: true })
++      const manifest = { app, required, ids: [...ids].sort(), chunks }
++      writeFileSync('.tmp/engine-graphs/' + app + '.json', JSON.stringify(manifest, null, 2) + '\n')
++    },
++    writeBundle(output, bundle) {
++      if (!arcade) return
++      const dir = output.dir!
++      const entries = readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile())
++      for (const f of entries) {
++        const name = normalizePath(relative(dir, resolve(f.parentPath, f.name)))
++        if (!Object.hasOwn(bundle, name)) this.error('Untracked copy in ' + app + ': ' + name)
++        if (bare && !/^(index\.html|third-party-LICENSE\.txt|assets\/[^/]+\.(js|css))$/.test(name))
++          this.error('Unexpected file in bare build: ' + name)
++      }
++    },
++  }
++}
+diff --git a/tools/engine/provenance.ts b/tools/engine/provenance.ts
+new file mode 100644
+index 0000000..6fc1914
+--- /dev/null
++++ b/tools/engine/provenance.ts
+@@ -0,0 +1,105 @@
++import { readFileSync } from 'node:fs'
++import { join, resolve } from 'node:path'
++import { normalizePath, type Plugin } from 'vite'
++import { checkout, entries, trackedFiles, verify } from '../../sdk/xtend.mjs'
++
++const prefix = normalizePath(checkout) + '/'
++export const aliases = Object.entries(entries).map(([name, file]) => ({
++  find: new RegExp('^' + name + '$'),
++  replacement: prefix + file,
++}))
++
++export function provenance(arcade = false): Plugin {
++  const pin = verify()
++  const tracked = trackedFiles()
++  const loaded = new Map<string, string>()
++  return {
++    name: 'xtend-github',
++    enforce: 'pre',
++    resolveId(source) {
++      // The exact alias plugin has already handled the permitted bare names.
++      if (source.startsWith('@ccslabs/xtend')) this.error('Kein lokaler XTend-Export für ' + source)
++    },
++    load(id) {
++      const file = id.split('?')[0]
++      if (file.startsWith(prefix)) loaded.set(id, tracked(file))
++      else if (file.includes('node_modules/@ccslabs/xtend')) this.error('Unerlaubte SDK-Quelle ' + file)
++    },
++    generateBundle(_, bundle) {
++      for (const id of this.getModuleIds()) {
++        const path = normalizePath(id)
++        if (path.includes('/tools/levels/') || path.endsWith('/src/route.ts') || path.includes('/docs/kampagne/'))
++          this.error('Entwicklerwerkzeug im Browsergraphen ' + path)
++      }
++      const graph = new Set<string>()
++      for (const id of this.getModuleIds()) {
++        const name = loaded.get(id)
++        if (!name) continue
++        graph.add(name)
++        const info = this.getModuleInfo(id)!
++        for (const dep of [...info.importedIds, ...info.dynamicallyImportedIds]) {
++          if (!loaded.has(dep) && !dep.startsWith('\0vite/'))
++            this.error('Externer SDK-Import ' + name + ' → ' + dep)
++        }
++      }
++      // xtend.js only re-exports its registry. Require that wrapper in the graph
++      // and the actual registry, kernel and dynamically loaded runtime in output.
++      if (!graph.has('xtend.js') || graph.has('xtend.ssr.mjs'))
++        this.error('XTend-Browser-Einstieg fehlt oder SSR-Build erkannt.')
++      const chunks: Record<string, string[]> = {}
++      const resources: Record<string, string> = {}
++      for (const chunk of Object.values(bundle)) {
++        if (chunk.type === 'asset') {
++          // new URL(..., import.meta.url) in the optional Classic loader emits raw JS assets.
++          for (const original of chunk.originalFileNames) {
++            const file = normalizePath(resolve(arcade ? 'arcade' : '.', original))
++            if (!file.startsWith(prefix)) continue
++            resources[chunk.fileName] = tracked(file)
++            if (!readFileSync(file).equals(Buffer.from(chunk.source)))
++              this.error('Veränderte XTend-Ressource ' + original)
++          }
++          continue
++        }
++        for (const [id, info] of Object.entries(chunk.modules)) {
++          const name = loaded.get(id)
++          if (name && info.renderedLength > 0) (chunks[chunk.fileName] ??= []).push(name)
++        }
++      }
++      const bundled = new Set(Object.values(chunks).flat())
++      for (const name of [
++        'xtend-registry.mjs',
++        'rmt-kernel/dist/scheduler.js',
++        'xtendrmt/rmt-runtime.esm.js',
++        'xtendrmt/rmt-kernel-orchestration-controller.js',
++        'fabric/xtend-fabric.js',
++      ]) {
++        if (!bundled.has(name)) this.error('Modul fehlt im XTend-Bundle ' + name)
++      }
++      this.emitFile({
++        type: 'asset',
++        fileName: 'xtend.json',
++        source: JSON.stringify({ ...pin, entries, chunks, resources }, null, 2),
++      })
++      this.emitFile({
++        type: 'asset',
++        fileName: 'xtend-LICENSE.txt',
++        source: readFileSync(join(checkout, 'LICENSE')),
++      })
++      const libraries = arcade
++        ? ['three']
++        : ['three', '@fontsource/barlow-condensed', '@fontsource/ibm-plex-mono', '@fontsource-variable/manrope']
++      const licenses = libraries.map(
++        (name) => name + '\n\n' + readFileSync(join('node_modules', name, 'LICENSE'), 'utf8')
++      )
++      this.emitFile({ type: 'asset', fileName: 'third-party-LICENSE.txt', source: licenses.join('\n\n') })
++      console.log(
++        '[XTend] ' +
++          bundled.size +
++          ' verifizierte Module in ' +
++          Object.keys(chunks).length +
++          ' Chunks · ' +
++          pin.commit
++      )
++    },
++  }
++}
+diff --git a/tools/engine/run-routes.mjs b/tools/engine/run-routes.mjs
+new file mode 100644
+index 0000000..f03fc08
+--- /dev/null
++++ b/tools/engine/run-routes.mjs
+@@ -0,0 +1,8 @@
++import { mkdtemp, mkdir } from 'node:fs/promises'
++import { join } from 'node:path'
++const parent = '.tmp/engine-runs'
++await mkdir(parent, { recursive: true })
++const path = join(await mkdtemp(join(parent, 'routes-')), 'report')
++console.log('Zielläufe →', path)
++process.argv.splice(2, process.argv.length, 'dist', path, 'docs/engine/wege/vorher/routes.json')
++await import('./routes.mjs')
+diff --git a/tools/engine/verify.mjs b/tools/engine/verify.mjs
+new file mode 100644
+index 0000000..20d52a5
+--- /dev/null
++++ b/tools/engine/verify.mjs
+@@ -0,0 +1,173 @@
++import { mkdtempSync, copyFileSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
++import { tmpdir } from 'node:os'
++import { join, resolve } from 'node:path'
++import { execFileSync } from 'node:child_process'
++import assert from 'node:assert/strict'
++import ts from 'typescript'
++
++const read = (p) => readFileSync(p, 'utf8')
++const imports = (p) => ts.preProcessFile(read(p), true, true).importedFiles.map((f) => f.fileName)
++const lib = ['core', 'browser', 'assets', 'three', 'xtend']
++const arg = process.argv[2]
++const tsc = resolve('node_modules/typescript/bin/tsc')
++const compile = (cwd, args) => execFileSync(process.execPath, [tsc, ...args], { cwd, stdio: 'inherit' })
++
++if (arg === 'sources') {
++  for (const name of lib) {
++    for (const spec of imports('engine/' + name + '/index.ts')) {
++      assert(
++        (name === 'three' && /^three(\/|$)/.test(spec)) || (name === 'xtend' && spec === '@ccslabs/xtend'),
++        'Invalid adapter dependency ' + name + ' → ' + spec
++      )
++    }
++  }
++  for (const dir of ['src', 'arcade']) {
++    for (const file of readdirSync(dir, { recursive: true }).filter((p) => p.endsWith('.ts'))) {
++      for (const spec of imports(join(dir, file))) {
++        assert(
++          !/(^|\/)\.?sdk\/|@ccslabs\/|(^|\/)(dist-)?engine\//.test(spec) || spec.startsWith('@engine/'),
++          file + ' → ' + spec
++        )
++        if (spec.startsWith('@engine/'))
++          assert(
++            lib.some((k) => spec === '@engine/' + k),
++            'Private import ' + spec
++          )
++        if (dir === 'arcade') assert(!spec.includes('../') && !spec.startsWith('/'), file + ' → ' + spec)
++      }
++    }
++  }
++  const opts = ts.getParsedCommandLineOfConfigFile(resolve('tsconfig.json'), {}, ts.sys).options
++  for (const [name, entry] of Object.entries({
++    '@ccslabs/xtend': 'xtend.d.ts',
++    '@ccslabs/xtend/registry': 'xtend.d.ts',
++    '@ccslabs/xtend-rmt-kernel': 'rmt-kernel/dist/scheduler.d.ts',
++  })) {
++    const path = ts.resolveModuleName(name, resolve('engine/xtend/index.ts'), opts, ts.sys).resolvedModule
++      ?.resolvedFileName
++    assert.equal(path, resolve('.sdk/xtend', entry))
++    console.log(name, '→', entry)
++  }
++  // Also catch ambient APIs used solely in function bodies, absent from the declaration.
++  const sandbox = mkdtempSync(join(tmpdir(), 'rl-types-'))
++  try {
++    copyFileSync('engine/core/index.ts', join(sandbox, 'index.ts'))
++    writeFileSync(
++      join(sandbox, 'tsconfig.json'),
++      JSON.stringify({
++        compilerOptions: {
++          strict: true,
++          types: [],
++          lib: ['ES2022'],
++          target: 'ES2022',
++          skipLibCheck: false,
++          noEmit: true,
++        },
++      })
++    )
++    compile(sandbox, [])
++  } finally {
++    rmSync(sandbox, { recursive: true, force: true })
++  }
++  console.log('Source boundaries OK')
++} else if (arg === 'library') {
++  const dir = mkdtempSync(join(tmpdir(), 'rl-core-'))
++  try {
++    assert(!dir.startsWith(process.cwd() + '/'))
++    for (const name of lib) {
++      const base = 'dist-engine/' + name + '/index.'
++      for (const ext of ['js', 'd.ts']) {
++        const specs = imports(base + ext)
++        for (const spec of specs)
++          assert(
++            (name === 'three' && spec.startsWith('three')) || (name === 'xtend' && spec === '@ccslabs/xtend'),
++            name + ' → ' + spec
++          )
++        if (ext === 'js' && ['three', 'xtend'].includes(name))
++          assert(specs.includes(name === 'three' ? 'three' : '@ccslabs/xtend'))
++        if (name === 'core') copyFileSync(base + ext, join(dir, 'index.' + ext))
++      }
++    }
++    writeFileSync(join(dir, 'package.json'), '{"type":"module"}')
++    writeFileSync(
++      join(dir, 'tsconfig.json'),
++      JSON.stringify({
++        compilerOptions: {
++          target: 'ES2022',
++          module: 'NodeNext',
++          strict: true,
++          types: [],
++          lib: ['ES2022'],
++          skipLibCheck: false,
++        },
++      })
++    )
++    writeFileSync(
++      join(dir, 'run.ts'),
++      `
++import {Runtime} from './index.js'
++const rt=new Runtime<'fire', 'right','x','resume'>()
++const events:string[]=[]
++let distance=0
++rt.add({id:'sim',control(c){if(c==='resume')rt.resume()},
++  tick({actions,held,deltas}){
++    events.push(...actions)
++    distance+=(held.right??0)+(deltas.x??0)
++  },
++  dispose(){events.push('disposed')}
++})
++rt.start()
++rt.frame(0)
++rt.action('fire')
++rt.delta('x',7)
++rt.hold('right',1)
++rt.frame(2)
++rt.frame(51)
++rt.pause()
++rt.action('fire')
++rt.control('resume')
++rt.frame(10000)
++rt.dispose()
++rt.dispose()
++if(distance!==10||events.join(',')!=='fire,disposed')throw Error('Isolation failed')
++`
++    )
++    compile(dir, [])
++    execFileSync(process.execPath, ['run.js'], { cwd: dir, env: {}, stdio: 'inherit' })
++    console.log('Standalone Core ESM + declarations OK (ES2022, types [], strict, skipLibCheck false)')
++  } finally {
++    rmSync(dir, { recursive: true, force: true })
++  }
++} else if (arg === 'apps') {
++  for (const app of ['restlicht', 'arcade', 'bare']) {
++    const dir = app === 'restlicht' ? 'dist' : app === 'arcade' ? 'dist-arcade' : 'dist-arcade-bare'
++    const report = JSON.parse(read('.tmp/engine-graphs/' + app + '.json'))
++    const files = readdirSync(dir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile())
++    if (app !== 'bare') {
++      const pin = JSON.parse(read('sdk/xtend.lock.json'))
++      const sdk = JSON.parse(read(dir + '/xtend.json'))
++      assert.equal(sdk.commit, pin.commit)
++      assert(Object.values(sdk.chunks).flat().includes('rmt-kernel/dist/scheduler.js'))
++    } else {
++      for (const file of files) {
++        assert.match(file.name, /^(index\.html|third-party-LICENSE\.txt|[\w-]+\.(js|css))$/)
++        assert.doesNotMatch(
++          read(join(file.parentPath, file.name)),
++          /restlicht|@ccslabs|\bxtend\b|rmt-kernel|\/levels\/|\.glb\b/i
++        )
++      }
++      for (const mod of ['three', 'core', 'browser'])
++        assert.equal(read('dist-engine/' + mod + '/index.js'), read('dist-engine-bare/' + mod + '/index.js'))
++    }
++    const chunks = report.chunks.map((c) => c.file)
++    for (const chunk of report.chunks)
++      for (const dep of [...chunk.dynamic, ...chunk.imports]) assert(chunks.includes(dep), dep)
++    console.log(
++      app,
++      report.required.join(', '),
++      report.ids.length + ' IDs',
++      chunks.length + ' chunks',
++      files.length + ' files'
++    )
++  }
++} else throw Error('Expected sources, library or apps')
+diff --git a/tsconfig.arcade.json b/tsconfig.arcade.json
+new file mode 100644
+index 0000000..3ed974d
+--- /dev/null
++++ b/tsconfig.arcade.json
+@@ -0,0 +1,13 @@
++{
++  "extends":"./tsconfig.json",
++  "compilerOptions": {
++    "paths": {
++      "@engine/*": ["./dist-engine/*/index.d.ts"],
++      "@arcade/hud": ["./arcade/hud.ts"],
++      "@ccslabs/xtend": ["./.sdk/xtend/xtend.d.ts"],
++      "@ccslabs/xtend/registry": ["./.sdk/xtend/xtend.d.ts"],
++      "@ccslabs/xtend-rmt-kernel": ["./.sdk/xtend/rmt-kernel/dist/scheduler.d.ts"]
++    }
++  },
++  "include":["arcade/main.ts"]
++}
+diff --git a/tsconfig.bare.json b/tsconfig.bare.json
+new file mode 100644
+index 0000000..07cd6af
+--- /dev/null
++++ b/tsconfig.bare.json
+@@ -0,0 +1,9 @@
++{
++  "extends":"./tsconfig.arcade.json",
++  "compilerOptions": {
++    "paths": {
++      "@engine/*": ["./engine/*/index.ts"],
++      "@arcade/hud": ["./arcade/bare.ts"]
++    }
++  }
++}
+diff --git a/tsconfig.engine.json b/tsconfig.engine.json
+new file mode 100644
+index 0000000..4d3d859
+--- /dev/null
++++ b/tsconfig.engine.json
+@@ -0,0 +1,8 @@
++{
++  "extends":"./tsconfig.json",
++  "compilerOptions": {
++    "noEmit": false, "declaration": true, "emitDeclarationOnly": true,
++    "rootDir":"engine", "outDir":"dist-engine", "types":[], "allowJs":false
++  },
++  "include":["engine/**/*.ts"]
++}
+diff --git a/tsconfig.json b/tsconfig.json
+index d3413dc..2ca8711 100644
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -18,5 +18,5 @@
+       "@ccslabs/xtend-rmt-kernel": ["./.sdk/xtend/rmt-kernel/dist/scheduler.d.ts"]
+     }
+   },
+-  "include": ["src/**/*.ts", "tests/**/*.ts", "sdk/**/*.ts", "vite.config.ts", "tools/scene.ts", "tools/levels/**/*.ts"]
++  "include": ["src/**/*.ts", "tests/**/*.ts", "sdk/**/*.ts", "vite*.config.ts", "engine/**/*.ts", "tools/engine/*.ts", "tools/scene.ts", "tools/levels/**/*.ts"]
+ }
+diff --git a/vite.arcade.config.ts b/vite.arcade.config.ts
+new file mode 100644
+index 0000000..28ca538
+--- /dev/null
++++ b/vite.arcade.config.ts
+@@ -0,0 +1,36 @@
++import { resolve } from 'node:path'
++import { defineConfig } from 'vite'
++import { aliases, provenance } from './tools/engine/provenance'
++import { engineAlias, graph } from './tools/engine/graph'
++
++export default defineConfig(({ mode, command }) => {
++  const bare = mode === 'bare'
++  return {
++    root: resolve('arcade'),
++    publicDir: false,
++    plugins: [...(!bare ? [provenance(true)] : []), graph(bare ? 'bare' : 'arcade')],
++    resolve: {
++      dedupe: ['three'],
++      alias: [
++        { find: /^@arcade\/hud$/, replacement: resolve(bare ? 'arcade/bare.ts' : 'arcade/hud.ts') },
++        engineAlias(command === 'build', bare),
++        ...(!bare ? aliases : []),
++      ],
++    },
++    server: { hmr: false },
++    preview: { host: '127.0.0.1', port: bare ? 4175 : 4174, strictPort: true },
++    build: {
++      target: 'es2022',
++      emptyOutDir: true,
++      outDir: resolve(bare ? 'dist-arcade-bare' : 'dist-arcade'),
++      chunkSizeWarningLimit: 750,
++      rollupOptions: {
++        output: {
++          manualChunks(id) {
++            if (id.includes('/node_modules/three/')) return 'three'
++          },
++        },
++      },
++    },
++  }
++})
+diff --git a/vite.config.ts b/vite.config.ts
+index 62b8491..9a3fdc6 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -1,89 +1,14 @@
+-import { readFileSync } from 'node:fs'
+-import { join, resolve } from 'node:path'
+-import { normalizePath, type Plugin } from 'vite'
+ import { defineConfig } from 'vitest/config'
+-import { checkout, entries, trackedFiles, verify } from './sdk/xtend.mjs'
++import { entries } from './sdk/xtend.mjs'
++import { aliases, provenance } from './tools/engine/provenance'
++import { engineAlias, graph } from './tools/engine/graph'
+ 
+-const prefix = normalizePath(checkout) + '/'
+-const aliases = Object.entries(entries).map(([name, file]) => ({
+-  find: new RegExp('^' + name + '$'),
+-  replacement: prefix + file
+-}))
+-
+-function provenance(): Plugin {
+-  const pin = verify()
+-  const tracked = trackedFiles()
+-  const loaded = new Map<string, string>()
+-  return {
+-    name: 'xtend-github',
+-    enforce: 'pre',
+-    resolveId(source) {
+-      // The exact alias plugin has already handled the permitted bare names.
+-      if (source.startsWith('@ccslabs/xtend')) this.error('Kein lokaler XTend-Export für ' + source)
+-    },
+-    load(id) {
+-      const file = id.split('?')[0]
+-      if (file.startsWith(prefix)) loaded.set(id, tracked(file))
+-      else if (file.includes('node_modules/@ccslabs/xtend')) this.error('Unerlaubte SDK-Quelle ' + file)
+-    },
+-    generateBundle(_, bundle) {
+-      for (const id of this.getModuleIds()) {
+-        const path = normalizePath(id)
+-        if (path.includes('/tools/levels/') || path.endsWith('/src/route.ts') || path.includes('/docs/kampagne/'))
+-          this.error('Entwicklerwerkzeug im Browsergraphen ' + path)
+-      }
+-      const graph = new Set<string>()
+-      for (const id of this.getModuleIds()) {
+-        const name = loaded.get(id)
+-        if (!name) continue
+-        graph.add(name)
+-        const info = this.getModuleInfo(id)!
+-        for (const dep of [...info.importedIds, ...info.dynamicallyImportedIds]) {
+-          if (!loaded.has(dep) && !dep.startsWith('\0vite/')) this.error('Externer SDK-Import ' + name + ' → ' + dep)
+-        }
+-      }
+-      // xtend.js only re-exports its registry. Require that wrapper in the graph
+-      // and the actual registry, kernel and dynamically loaded runtime in output.
+-      if (!graph.has('xtend.js') || graph.has('xtend.ssr.mjs')) this.error('XTend-Browser-Einstieg fehlt oder SSR-Build erkannt.')
+-      const chunks: Record<string, string[]> = {}
+-      const resources: Record<string, string> = {}
+-      for (const chunk of Object.values(bundle)) {
+-        if (chunk.type === 'asset') {
+-          // new URL(..., import.meta.url) in the optional Classic loader emits raw JS assets.
+-          for (const original of chunk.originalFileNames) {
+-            const file = normalizePath(resolve(original))
+-            if (!file.startsWith(prefix)) continue
+-            resources[chunk.fileName] = tracked(file)
+-            if (!readFileSync(file).equals(Buffer.from(chunk.source))) this.error('Veränderte XTend-Ressource ' + original)
+-          }
+-          continue
+-        }
+-        for (const [id, info] of Object.entries(chunk.modules)) {
+-          const name = loaded.get(id)
+-          if (name && info.renderedLength > 0) (chunks[chunk.fileName] ??= []).push(name)
+-        }
+-      }
+-      const bundled = new Set(Object.values(chunks).flat())
+-      for (const name of ['xtend-registry.mjs', 'rmt-kernel/dist/scheduler.js',
+-        'xtendrmt/rmt-runtime.esm.js', 'xtendrmt/rmt-kernel-orchestration-controller.js', 'fabric/xtend-fabric.js']) {
+-        if (!bundled.has(name)) this.error('Modul fehlt im XTend-Bundle ' + name)
+-      }
+-      this.emitFile({ type: 'asset', fileName: 'xtend.json', source: JSON.stringify({ ...pin, entries, chunks, resources }, null, 2) })
+-      this.emitFile({ type: 'asset', fileName: 'xtend-LICENSE.txt', source: readFileSync(join(checkout, 'LICENSE')) })
+-      const libraries = ['three', '@fontsource/barlow-condensed', '@fontsource/ibm-plex-mono', '@fontsource-variable/manrope']
+-      const licenses = libraries.map(name => name + '\n\n' + readFileSync(join('node_modules', name, 'LICENSE'), 'utf8'))
+-      this.emitFile({ type: 'asset', fileName: 'third-party-LICENSE.txt', source: licenses.join('\n\n') })
+-      console.log('[XTend] ' + bundled.size + ' verifizierte Module in ' + Object.keys(chunks).length + ' Chunks · ' + pin.commit)
+-    }
+-  }
+-}
+-
+-export default defineConfig({
++export default defineConfig(({ command }) => ({
+   // Match browser ESM in Vitest, whose CommonJS shim otherwise activates UMD code.
+   define: process.env.VITEST ? { module: 'undefined' } : {},
+-  plugins: [provenance()],
++  plugins: [provenance(), graph('restlicht')],
+   resolve: {
+-    alias: [...aliases, { find: /^@engine\/(core|browser|assets|three|xtend)$/, replacement: resolve('engine/$1/index.ts') }],
++    alias: [...aliases, engineAlias(command === 'build')],
+     dedupe: ['three'],
+   },
+   optimizeDeps: { exclude: Object.keys(entries) },
+@@ -96,8 +21,8 @@ export default defineConfig({
+       output: {
+         manualChunks(id) {
+           if (id.includes('/node_modules/three/')) return 'three'
+-        }
+-      }
+-    }
+-  }
+-})
++        },
++      },
++    },
++  },
++}))
+diff --git a/vite.engine.config.ts b/vite.engine.config.ts
+new file mode 100644
+index 0000000..30cec93
+--- /dev/null
++++ b/vite.engine.config.ts
+@@ -0,0 +1,21 @@
++import { defineConfig } from 'vite'
++import { resolve } from 'node:path'
++
++export default defineConfig(({ mode }) => {
++  const bare = mode === 'bare'
++  const modules = bare ? ['core', 'browser', 'three'] : ['core', 'browser', 'assets', 'three', 'xtend']
++  return {
++    publicDir: false,
++    build: {
++      target: 'es2022',
++      outDir: bare ? 'dist-engine-bare' : 'dist-engine',
++      emptyOutDir: true,
++      lib: {
++        entry: Object.fromEntries(modules.map((id) => [id, resolve('engine', id, 'index.ts')])),
++        formats: ['es'],
++        fileName: (_, id) => id + '/index.js',
++      },
++      rollupOptions: { external: (id) => /^(?:three|@ccslabs\/xtend(?:-rmt-kernel)?)(?:\/|$)/.test(id) },
++    },
++  }
++})

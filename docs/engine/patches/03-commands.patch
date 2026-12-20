@@ -1,0 +1,328 @@
+diff --git a/engine/core/index.ts b/engine/core/index.ts
+index b5c1a5b..e55e1a7 100644
+--- a/engine/core/index.ts
++++ b/engine/core/index.ts
+@@ -1,21 +1,28 @@
+ /** Registration order is execution order. Dependencies must precede their consumers. */
+-export interface System {
++export type Axes<K extends string> = Readonly<Partial<Record<K, number>>>
++export interface Inputs<A, H extends string, D extends string> {
++  readonly actions: readonly A[]
++  readonly held: Axes<H>
++  readonly deltas: Axes<D>
++}
++export interface System<C = never> {
+   readonly id: string
+   readonly dependsOn?: readonly string[]
+   start?(): void
++  control?(control: C): void
+   dispose?(): void
+ }
+ 
+-export class Runtime {
+-  protected readonly systems: System[] = []
+-  private owned: System[] = []
++export class Runtime<A = never, H extends string = never, D extends string = never, C = never> {
++  protected readonly systems: System<C>[] = []
++  private owned: System<C>[] = []
+   private state: 'new' | 'starting' | 'running' | 'disposed' = 'new'
+   private stopped = false
+ 
+   get running() { return this.state === 'running' }
+   get paused() { return this.stopped }
+ 
+-  add(system: System) {
++  add(system: System<C>) {
+     if (this.state !== 'new') throw new Error('Registration closed')
+     this.systems.push(system)
+     return this
+@@ -44,12 +51,58 @@ export class Runtime {
+     }
+   }
+ 
+-  pause() { this.stopped = true }
+-  resume() { this.stopped = false }
++  private actions: A[] = []
++  private held: Partial<Record<H, number>> = {}
++  private deltas: Partial<Record<D, number>> = {}
++  private controls: C[] = []
++  private draining = false
++
++  // Control commands run synchronously, including resume and menu navigation.
++  // Nested dispatch waits for all systems to observe the current command.
++  control(command: C) {
++    if (!this.running) return
++    this.controls.push(command)
++    if (this.draining) return
++    this.draining = true
++    try {
++      while (this.controls.length) {
++        const next = this.controls.shift()!
++        for (const system of this.systems) system.control?.(next)
++      }
++    } finally {
++      this.controls.length = 0
++      this.draining = false
++    }
++  }
++
++  action(command: A) {
++    if (this.running && !this.paused) this.actions.push(command)
++  }
++  hold(key: H, value: number) {
++    if (this.running && !this.paused) this.held[key] = value
++  }
++  delta(key: D, amount: number) {
++    if (this.running && !this.paused) this.deltas[key] = (this.deltas[key] ?? 0) + amount
++  }
++  consume(): Inputs<A,H,D> {
++    const input = { actions: this.actions, held: { ...this.held }, deltas: this.deltas }
++    this.actions = []
++    this.deltas = {}
++    return input
++  }
++  reset() {
++    this.actions = []
++    this.held = {}
++    this.deltas = {}
++  }
++  pause() { this.stopped = true; this.reset() }
++  resume() { if (this.stopped) this.reset(); this.stopped = false }
+ 
+   dispose() {
+     if (this.state === 'disposed') return
+     this.state = 'disposed'
++    this.controls.length = 0
++    this.reset()
+     const errors = []
+     for (const system of this.owned.reverse()) {
+       try { system.dispose?.() } catch (error) { errors.push(error) }
+diff --git a/src/input.ts b/src/input.ts
+index 9c9ea93..a58c3c9 100644
+--- a/src/input.ts
++++ b/src/input.ts
+@@ -1,14 +1,23 @@
++import type { Runtime } from '@engine/core'
+ import type { Command, Game } from './sim'
+ 
++export type Control = 'tour' | 'stats' | 'map' | 'pause' | 'resume'
++export type GameRuntime = Runtime<'crouch', 'forward' | 'right' | 'turn' | 'crouch', 'lookX' | 'lookY', Control>
++
++export function sample(runtime: GameRuntime, input: Command) {
++  runtime.hold('forward', input.forward)
++  runtime.hold('right', input.right)
++  runtime.hold('turn', input.turn)
++  runtime.hold('crouch', Number(!!input.crouch))
++  runtime.delta('lookX', input.lookX)
++  runtime.delta('lookY', input.lookY)
++}
++
+ type Controls = {
+   game: () => Game | null
+   touring: () => boolean
+   developer: () => boolean
+-  toggleTour: () => void
+-  toggleStats: () => void
+-  map: () => void
+-  pause: () => void
+-  resume: () => void
++  runtime: GameRuntime
+   sensitivity?: () => number
+ }
+ type Contact = { id: number; x: number; y: number }
+@@ -47,6 +56,7 @@ export function bindInput(canvas: HTMLCanvasElement, controls: Controls) {
+   const playing = () => controls.game()?.mode === 'play'
+ 
+   function reset() {
++    controls.runtime.reset()
+     held.clear()
+     pressed.clear()
+     for (const point of [stick, drag]) {
+@@ -60,7 +70,7 @@ export function bindInput(canvas: HTMLCanvasElement, controls: Controls) {
+ 
+   function pause() {
+     reset()
+-    if (playing() || controls.game()?.mode === 'map' || controls.touring()) controls.pause()
++    if (playing() || controls.game()?.mode === 'map' || controls.touring()) controls.runtime.control('pause')
+   }
+ 
+   window.addEventListener(
+@@ -73,7 +83,7 @@ export function bindInput(canvas: HTMLCanvasElement, controls: Controls) {
+         if (e.repeat) return
+         if (mode !== 'pause' || controls.touring()) pause()
+         // Some browsers deliver both lock loss and the corresponding Escape event.
+-        else if (performance.now() - lostLockAt > 200) controls.resume()
++        else if (performance.now() - lostLockAt > 200) controls.runtime.control('resume')
+         return
+       }
+       if (
+@@ -83,8 +93,8 @@ export function bindInput(canvas: HTMLCanvasElement, controls: Controls) {
+       ) {
+         e.preventDefault()
+         if (!e.repeat) {
+-          if (e.code === 'KeyK') controls.toggleTour()
+-          else controls.toggleStats()
++          if (e.code === 'KeyK') controls.runtime.control('tour')
++          else controls.runtime.control('stats')
+         }
+         return
+       }
+@@ -93,7 +103,7 @@ export function bindInput(canvas: HTMLCanvasElement, controls: Controls) {
+         e.preventDefault()
+         if (!e.repeat) {
+           reset()
+-          controls.map()
++          controls.runtime.control('map')
+         }
+       } else if (moveKeys.has(e.code)) {
+         e.preventDefault()
+diff --git a/src/main.ts b/src/main.ts
+index 402b5f3..8831854 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -15,13 +15,13 @@ import { levels } from './levels'
+ import { CatalogError, loadCatalog, loadSelected } from './catalog'
+ import { renderCampaign } from './renderCampaign'
+ import { Game, type Command } from './sim'
+-import { bindInput } from './input'
++import { bindInput, sample, type GameRuntime, type Control } from './input'
+ import { Soundscape } from './audio'
+ import { createUI } from './ui'
+ import { defaults, preferences, display, settingsKey, type Slider } from './options'
+ import type { Options, Pose } from './types'
+ 
+-const runtime = new Runtime()
++const runtime: GameRuntime = new Runtime()
+ const lifetime = new AbortController()
+ const listeners = { signal: lifetime.signal }
+ const root = document.querySelector<HTMLElement>('#ui')!
+@@ -63,11 +63,7 @@ function connect() {
+   game: () => game,
+   touring: () => !!tour,
+   developer: () => options.developer,
+-  toggleTour,
+-  toggleStats,
+-  map: toggleMap,
+-  pause,
+-  resume,
++  runtime,
+   sensitivity: () => options.sensitivity,
+ })
+ }
+@@ -76,6 +72,10 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+     .register('/sw.js', { updateViaCache: 'none' })
+     .catch((error) => console.warn('Offline-Modus nicht verfügbar', error))
+ }
++function control(command: Control) {
++  const handlers = { stats: toggleStats, tour: toggleTour, map: toggleMap, pause, resume }
++  handlers[command]()
++}
+ function toggleStats() {
+   if (!options.developer || !game || (!tour && game.mode !== 'play')) return
+   monitor.reset()
+@@ -179,7 +179,7 @@ async function start(index: number) {
+     view.render(level.start, performance.now())
+     game = new Game(level)
+     runtime.resume()
+-    if (document.hidden || !document.hasFocus()) pause()
++    if (document.hidden || !document.hasFocus()) runtime.control('pause')
+     else ui.game(game)
+   } catch (e) {
+     if (world && view?.world !== world) world.dispose()
+@@ -231,7 +231,7 @@ root.addEventListener('pointerdown', (event) => {
+     (event.target as Element).closest('[data-act="crouch"]')
+   ) {
+     event.preventDefault()
+-    toggleCrouch()
++    runtime.action('crouch')
+   }
+ }, listeners)
+ root.addEventListener('input', (event) => {
+@@ -265,25 +265,17 @@ root.addEventListener('click', (event) => {
+       ui.menu()
+       break
+     case 'tour':
+-      toggleTour()
+-      break
+     case 'stats':
+-      toggleStats()
+-      break
+     case 'map':
+-      toggleMap()
++    case 'pause':
++    case 'resume':
++      runtime.control(a)
+       break
+     case 'zoom':
+       ui.set({ detail: !ui.get().detail })
+       break
+     case 'crouch':
+-      toggleCrouch()
+-      break
+-    case 'pause':
+-      pause()
+-      break
+-    case 'resume':
+-      resume()
++      runtime.action('crouch')
+       break
+     case 'retry':
+       void start(ui.get().index)
+@@ -334,7 +326,7 @@ window.addEventListener(
+ 
+ window.addEventListener('resize', () => { resized = true }, listeners)
+ window.addEventListener('pagehide', (event) => {
+-  pause()
++  runtime.control('pause')
+   if (!event.persisted) runtime.dispose()
+ }, listeners)
+ }
+@@ -370,7 +362,11 @@ function frame(t: number) {
+       sound.update(tour.pose)
+     } else {
+       const before = game.started
+-      game.step(command ?? input.read(touchCrouch))
++      sample(runtime, command ?? input.read())
++      const {actions, held, deltas} = runtime.consume()
++      for (const action of actions) if (action === 'crouch') toggleCrouch()
++      game.step({forward:held.forward ?? 0,right:held.right ?? 0,turn:held.turn ?? 0,
++        crouch:touchCrouch || !!held.crouch,lookX:deltas.lookX ?? 0,lookY:deltas.lookY ?? 0})
+       const contact = view.render(game.pose, t)
+       sound.update(game.pose)
+       if (game.mode === 'result') {
+@@ -396,7 +392,7 @@ runtime.add({ id: 'shell', start: connectUI, dispose() {
+   lifetime.abort()
+   ui.dispose()
+ } })
+-runtime.add({ id: 'game', dependsOn: ['shell'], start: connect, dispose() {
++runtime.add({ id: 'game', dependsOn: ['shell'], start: connect, control, dispose() {
+   reset()
+   input?.dispose()
+   sound.dispose()
+diff --git a/tests/engine-core.test.ts b/tests/engine-core.test.ts
+index da403b2..298b8ac 100644
+--- a/tests/engine-core.test.ts
++++ b/tests/engine-core.test.ts
+@@ -37,3 +37,22 @@ it('isolates concurrent and consecutive instances and disposes once', () => {
+   run('A').dispose()
+   expect(calls).toEqual(['A','B','-A','-B','A','-A'])
+ })
++it('buffers deltas and actions once, keeps axes, resets and drains controls even on pause', () => {
++  const rt=new Runtime<'use','left','mouse','pause'|'resume'>()
++  const log:string[]=[]
++  rt.add({id:'sim',control(c){
++    log.push(c)
++    if (c==='pause') { rt.pause(); rt.action('use'); rt.hold('left',1); rt.delta('mouse',4); rt.control('resume') }
++    else rt.resume()
++  }}).add({id:'ui',control(c){log.push('ui '+c)}})
++  rt.start()
++  rt.action('use')
++  rt.delta('mouse',1)
++  rt.delta('mouse',2)
++  rt.hold('left',1)
++  expect(rt.consume()).toEqual({actions:['use'],held:{left:1},deltas:{mouse:3}})
++  expect(rt.consume()).toEqual({actions:[],held:{left:1},deltas:{}})
++  rt.control('pause')
++  expect(log).toEqual(['pause','ui pause','resume','ui resume'])
++  expect(rt.consume()).toEqual({actions:[],held:{},deltas:{}})
++})

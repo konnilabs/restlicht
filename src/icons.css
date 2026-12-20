@@ -1,0 +1,39 @@
+.i-arrow {
+  mask-image: url(/icons/arrow.svg);
+}
+.i-close {
+  mask-image: url(/icons/close.svg);
+}
+.i-pause {
+  mask-image: url(/icons/pause.svg);
+}
+.i-replay {
+  mask-image: url(/icons/replay.svg);
+}
+.i-map {
+  mask-image: url(/icons/map.svg);
+}
+.i-crouch {
+  mask-image: url(/icons/crouch.svg);
+}
+.i-keyboard {
+  mask-image: url(/icons/keyboard.svg);
+}
+.i-settings {
+  mask-image: url(/icons/settings.svg);
+}
+.i-clock {
+  mask-image: url(/icons/clock.svg);
+}
+.i-cup {
+  mask-image: url(/icons/cup.svg);
+}
+.i-sound {
+  mask-image: url(/icons/sound.svg);
+}
+.i-mute {
+  mask-image: url(/icons/mute.svg);
+}
+.i-mouse {
+  mask-image: url(/icons/mouse.svg);
+}

@@ -1,0 +1,40 @@
+
+> restlicht@1.0.0 test:campaign
+> node tools/levels/browser.mjs --finish --no-report
+
+{
+  id: 'office-01',
+  geometries: 94,
+  textures: 18,
+  restart: { geometries: 94, textures: 18 }
+}
+{ id: 'office-02', geometries: 92, textures: 22 }
+{ id: 'office-03', geometries: 94, textures: 21 }
+{
+  id: 'airport-01',
+  geometries: 70,
+  textures: 29,
+  restart: { geometries: 70, textures: 29 }
+}
+{ id: 'airport-02', geometries: 88, textures: 31 }
+{ id: 'airport-03', geometries: 34, textures: 10 }
+{
+  id: 'tunnels-01',
+  geometries: 53,
+  textures: 9,
+  restart: { geometries: 53, textures: 9 }
+}
+{ id: 'tunnels-02', geometries: 54, textures: 10 }
+{ id: 'tunnels-03', geometries: 60, textures: 9 }
+[
+  'Katalogfehler und Klassiker',
+  'Dateiintegrität',
+  'Nur gewählte Karte geladen',
+  'GLB-Download beim Themenwechsel abgebrochen',
+  'Neustart ohne Netzwerk und alle Karten offline',
+  'Alle Themen und Karten',
+  'Gehen, Karte, Zoom, Pause und Neustart je Thema',
+  'Startpose, Uhr und GPU-Ressourcen nach Neustart',
+  'Office 01 bis zum Ziel, Ergebnis, Nächstes Level und Bestzeit nach Neustart',
+  'Alle drei Klassiker geladen und zur Levelwahl zurückgekehrt'
+]

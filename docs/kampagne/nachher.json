@@ -1,0 +1,59 @@
+{
+  "browser": "161.0.8219.4",
+  "results": [
+    {
+      "theme": "office",
+      "quality": "Hoch",
+      "loadMs": 349,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "medianCalls": 86,
+      "maxCalls": 100
+    },
+    {
+      "theme": "airport",
+      "quality": "Hoch",
+      "loadMs": 715,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "medianCalls": 87,
+      "maxCalls": 104
+    },
+    {
+      "theme": "tunnels",
+      "quality": "Hoch",
+      "loadMs": 487,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "medianCalls": 51,
+      "maxCalls": 56
+    },
+    {
+      "theme": "office",
+      "quality": "Sparsam",
+      "loadMs": 330,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "medianCalls": 72,
+      "maxCalls": 86
+    },
+    {
+      "theme": "airport",
+      "quality": "Sparsam",
+      "loadMs": 702,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "medianCalls": 73,
+      "maxCalls": 90
+    },
+    {
+      "theme": "tunnels",
+      "quality": "Sparsam",
+      "loadMs": 461,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "medianCalls": 37,
+      "maxCalls": 42
+    }
+  ]
+}

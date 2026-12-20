@@ -1,0 +1,12 @@
+
+> restlicht@1.0.0 typecheck
+> tsc --noEmit
+
+
+> restlicht@1.0.0 check:imports
+> node tools/engine/verify.mjs sources
+
+@ccslabs/xtend → xtend.d.ts
+@ccslabs/xtend/registry → xtend.d.ts
+@ccslabs/xtend-rmt-kernel → rmt-kernel/dist/scheduler.d.ts
+Source boundaries OK

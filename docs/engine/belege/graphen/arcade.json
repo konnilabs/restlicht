@@ -1,0 +1,174 @@
+{
+  "app": "arcade",
+  "required": [
+    "core",
+    "browser",
+    "three",
+    "xtend"
+  ],
+  "ids": [
+    "\u0000vite/modulepreload-polyfill.js",
+    "\u0000vite/preload-helper.js",
+    ".sdk/xtend/fabric/xtend-fabric.js",
+    ".sdk/xtend/rmt-kernel/dist/scheduler.js",
+    ".sdk/xtend/xtend-loader.js",
+    ".sdk/xtend/xtend-registry.mjs",
+    ".sdk/xtend/xtend.js",
+    ".sdk/xtend/xtendrmt/rmt-action-effect-runtime.js",
+    ".sdk/xtend/xtendrmt/rmt-animation-engine-runtime.js",
+    ".sdk/xtend/xtendrmt/rmt-app-host-adapter.js",
+    ".sdk/xtend/xtendrmt/rmt-app-runtime.js",
+    ".sdk/xtend/xtendrmt/rmt-app-view-projector.js",
+    ".sdk/xtend/xtendrmt/rmt-browser-scheduler.js",
+    ".sdk/xtend/xtendrmt/rmt-dom-descriptor-renderer.js",
+    ".sdk/xtend/xtendrmt/rmt-dom-renderer.js",
+    ".sdk/xtend/xtendrmt/rmt-event-routing-runtime.js",
+    ".sdk/xtend/xtendrmt/rmt-form-validation-evaluator.js",
+    ".sdk/xtend/xtendrmt/rmt-form-validation-model-command-adapter.js",
+    ".sdk/xtend/xtendrmt/rmt-form-validation-runtime.js",
+    ".sdk/xtend/xtendrmt/rmt-form-validation-view-projector.js",
+    ".sdk/xtend/xtendrmt/rmt-kernel-orchestration-controller.js",
+    ".sdk/xtend/xtendrmt/rmt-kernel-scheduler.js",
+    ".sdk/xtend/xtendrmt/rmt-orchestration-controller.js",
+    ".sdk/xtend/xtendrmt/rmt-resume-capture-adapter.js",
+    ".sdk/xtend/xtendrmt/rmt-resume-command-adapter.js",
+    ".sdk/xtend/xtendrmt/rmt-resume-command-controller.js",
+    ".sdk/xtend/xtendrmt/rmt-resume-host-adapter.js",
+    ".sdk/xtend/xtendrmt/rmt-resume-protocol.js",
+    ".sdk/xtend/xtendrmt/rmt-resume-runtime.js",
+    ".sdk/xtend/xtendrmt/rmt-rich-text-adapter.js",
+    ".sdk/xtend/xtendrmt/rmt-runtime.esm.js",
+    ".sdk/xtend/xtendrmt/rmt-scheduler-compat.js",
+    ".sdk/xtend/xtendrmt/rmt-scheduler-host.js",
+    ".sdk/xtend/xtendrmt/rmt-state-selector-runtime.js",
+    ".sdk/xtend/xtendrmt/rmt-surface-resource-graph-runtime.js",
+    ".sdk/xtend/xtendrmt/rmt-surface-transition-runtime.js",
+    "arcade/board.ts",
+    "arcade/hud.css",
+    "arcade/hud.ts",
+    "arcade/index.html",
+    "arcade/main.ts",
+    "arcade/round.ts",
+    "arcade/style.css",
+    "dist-engine/browser/index.js",
+    "dist-engine/core/index.js",
+    "dist-engine/three/index.js",
+    "dist-engine/xtend/index.js",
+    "node_modules/three/build/three.core.js",
+    "node_modules/three/build/three.module.js",
+    "node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js"
+  ],
+  "chunks": [
+    {
+      "file": "assets/three-DZeGZXal.js",
+      "entry": false,
+      "imports": [],
+      "dynamic": [],
+      "modules": [
+        "node_modules/three/build/three.core.js",
+        "node_modules/three/build/three.module.js",
+        "node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js"
+      ]
+    },
+    {
+      "file": "assets/index-BGGtywiP.js",
+      "entry": true,
+      "imports": [
+        "assets/three-DZeGZXal.js",
+        "assets/rmt-scheduler-compat-Db6G4yys.js"
+      ],
+      "dynamic": [
+        "assets/xtend-fabric-CHFuvbzz.js",
+        "assets/rmt-runtime.esm-C_Sv1imO.js",
+        "assets/rmt-kernel-orchestration-controller-DRzVwp4_.js",
+        "assets/xtend-loader-DGKVbk-O.js"
+      ],
+      "modules": [
+        "\u0000vite/modulepreload-polyfill.js",
+        "dist-engine/core/index.js",
+        "dist-engine/browser/index.js",
+        "dist-engine/three/index.js",
+        "arcade/round.ts",
+        "arcade/board.ts",
+        "\u0000vite/preload-helper.js",
+        ".sdk/xtend/xtendrmt/rmt-browser-scheduler.js",
+        ".sdk/xtend/xtendrmt/rmt-dom-renderer.js",
+        ".sdk/xtend/xtendrmt/rmt-rich-text-adapter.js",
+        ".sdk/xtend/xtendrmt/rmt-dom-descriptor-renderer.js",
+        ".sdk/xtend/xtendrmt/rmt-app-runtime.js",
+        ".sdk/xtend/xtendrmt/rmt-app-host-adapter.js",
+        ".sdk/xtend/xtendrmt/rmt-app-view-projector.js",
+        ".sdk/xtend/xtendrmt/rmt-state-selector-runtime.js",
+        ".sdk/xtend/xtendrmt/rmt-action-effect-runtime.js",
+        ".sdk/xtend/xtendrmt/rmt-event-routing-runtime.js",
+        ".sdk/xtend/xtendrmt/rmt-animation-engine-runtime.js",
+        ".sdk/xtend/xtendrmt/rmt-form-validation-evaluator.js",
+        ".sdk/xtend/xtendrmt/rmt-form-validation-view-projector.js",
+        ".sdk/xtend/xtendrmt/rmt-form-validation-model-command-adapter.js",
+        ".sdk/xtend/xtendrmt/rmt-form-validation-runtime.js",
+        ".sdk/xtend/xtendrmt/rmt-surface-transition-runtime.js",
+        ".sdk/xtend/xtendrmt/rmt-surface-resource-graph-runtime.js",
+        ".sdk/xtend/xtend-registry.mjs",
+        "dist-engine/xtend/index.js",
+        "arcade/hud.ts",
+        "arcade/main.ts"
+      ]
+    },
+    {
+      "file": "assets/xtend-fabric-CHFuvbzz.js",
+      "entry": false,
+      "imports": [],
+      "dynamic": [],
+      "modules": [
+        ".sdk/xtend/fabric/xtend-fabric.js"
+      ]
+    },
+    {
+      "file": "assets/rmt-runtime.esm-C_Sv1imO.js",
+      "entry": false,
+      "imports": [],
+      "dynamic": [],
+      "modules": [
+        ".sdk/xtend/xtendrmt/rmt-resume-protocol.js",
+        ".sdk/xtend/xtendrmt/rmt-resume-capture-adapter.js",
+        ".sdk/xtend/xtendrmt/rmt-resume-host-adapter.js",
+        ".sdk/xtend/xtendrmt/rmt-resume-command-adapter.js",
+        ".sdk/xtend/xtendrmt/rmt-resume-command-controller.js",
+        ".sdk/xtend/xtendrmt/rmt-resume-runtime.js",
+        ".sdk/xtend/xtendrmt/rmt-runtime.esm.js"
+      ]
+    },
+    {
+      "file": "assets/rmt-kernel-orchestration-controller-DRzVwp4_.js",
+      "entry": false,
+      "imports": [
+        "assets/rmt-scheduler-compat-Db6G4yys.js"
+      ],
+      "dynamic": [],
+      "modules": [
+        ".sdk/xtend/xtendrmt/rmt-orchestration-controller.js",
+        ".sdk/xtend/xtendrmt/rmt-kernel-orchestration-controller.js"
+      ]
+    },
+    {
+      "file": "assets/rmt-scheduler-compat-Db6G4yys.js",
+      "entry": false,
+      "imports": [],
+      "dynamic": [],
+      "modules": [
+        ".sdk/xtend/rmt-kernel/dist/scheduler.js",
+        ".sdk/xtend/xtendrmt/rmt-scheduler-host.js",
+        ".sdk/xtend/xtendrmt/rmt-scheduler-compat.js"
+      ]
+    },
+    {
+      "file": "assets/xtend-loader-DGKVbk-O.js",
+      "entry": false,
+      "imports": [],
+      "dynamic": [],
+      "modules": [
+        ".sdk/xtend/xtend-loader.js"
+      ]
+    }
+  ]
+}

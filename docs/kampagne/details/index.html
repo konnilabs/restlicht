@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESTLICHT · Bildvergleich</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1120px,93%);background:#0b1115;color:#edf2ee;font:16px/1.5 system-ui,sans-serif}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{margin:24px 0;color:#9eb0bd;font:13px/1.5 ui-monospace,monospace}
+header b{color:#ffbf53;letter-spacing:.08em}
+a{color:#82e6d9;text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:clamp(28px,5vw,56px);line-height:1.04;letter-spacing:-.04em;margin:28px 0 16px}
+p{margin:8px 0 20px;max-width:83ch;color:#bac9cf}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+button{color:#c6d6dc;background:#142028;border:1px solid #29363e;padding:9px 14px;border-radius:4px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{color:#102421;background:#82e6d9;border-color:#82e6d9}
+button:hover{border-color:#82e6d9}
+figure{margin:0;position:relative;overflow:hidden;aspect-ratio:16/9;--split:42%;cursor:ew-resize;touch-action:pan-y}
+figure img,figure input{position:absolute;inset:0;width:100%;height:100%;margin:0;pointer-events:none;user-select:none}
+#past{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure input{opacity:0}
+figure:focus-within{outline:2px solid #ffbf53;outline-offset:3px}
+#divider{position:absolute;left:var(--split);width:2px;height:100%;background:#fff;box-shadow:0 0 5px #0007;transform:translateX(-1px)}
+#divider::after{content:'‹  ›';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:100%;background:#fff;color:#0b1115;font:bold 20px/42px system-ui;width:42px;text-align:center;white-space:pre}
+.tag{position:absolute;top:3%;left:2%;padding:5px 10px;background:#061017dc;border-radius:3px;font:12px/1.4 ui-monospace,monospace;letter-spacing:.1em;color:white}
+.tag+span{left:auto;right:2%;color:#82e6d9}
+footer{margin-top:14px}
+@media(max-width:600px){button{padding:7px 10px;font-size:14px}footer{font-size:12px}p{font-size:14px}}
+</style>
+</head>
+<body>
+<header><b>RESTLICHT &nbsp; / &nbsp; BILDVERGLEICH</b><a href="../index.html">Zur Kartenübersicht ↗</a></header>
+<main>
+<nav aria-label="Ansicht wählen"></nav>
+<section aria-live="polite">
+<h1></h1>
+<p id="info"></p>
+</section>
+<figure>
+<img id="now" alt="Neue Fassung">
+<img id="past" alt="Vorherige Fassung">
+<div id="divider"></div>
+<span class="tag">VORHER</span><span class="tag">JETZT</span>
+<input type="range" min="0" max="100" value="42" aria-label="Anteil der früheren Ansicht in Prozent">
+</figure>
+</main>
+<footer><span>Trennlinie ziehen oder mit den Pfeiltasten verschieben.</span><span class="row"><a id="oldLink">Vorher ↗</a><a id="newLink">Jetzt ↗</a></span></footer>
+<script>
+const roof = 'Das Vordach folgt der gesamten Fensterfront. Lüftungsgeräte, Leitungen und Antennen verschieben sich beim Gehen vor der Stadtansicht.'
+const views = [
+  ['airport-01','Airport 01','Lichtbänder am Gate','Das Licht fällt von der Unterseite der Leuchte in den Raum. Die Halterungen und das Gehäuse zeichnen sich vor der Decke ab.'],
+  ['airport-02','Airport 02','Blick zur Hallendecke','Die Montagepunkte sitzen knapp unter der Decke. Die Lichtbänder bleiben auch aus dem flachen Blickwinkel erkennbar.'],
+  ['office-01','Office 01','Über den Gleisen',roof],
+  ['office-02','Office 02','Am Kanal',roof],
+  ['office-03','Office 03','Zwischen den Türmen',roof],
+  ['tunnels-02','Zielportal','Ausgang der Druckkammer','Der abgerundete Rahmen umfasst 15 zurückgesetzte Lichtlamellen. Die freie Breite beträgt weiterhin 2,42 m.']
+]
+const $=q=>document.querySelector(q)
+const figure=$('figure'), slider=$('input')
+function update(){
+  figure.style.setProperty('--split',slider.value+'%')
+  $('.tag').hidden=slider.valueAsNumber<13
+  $('.tag+span').hidden=slider.valueAsNumber>87
+}
+function show(index){
+  const [id, title, caption, info]=views[index]
+  document.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===index)))
+  $('h1').textContent=caption
+  $('#info').textContent=info
+  $('#oldLink').href=$('#past').src=id+'-vorher.jpg'
+  $('#newLink').href=$('#now').src=id+'.jpg'
+  history.replaceState(null,'','#'+id)
+  slider.value=42
+  update()
+}
+views.forEach((v,i)=>{
+  const button=document.createElement('button')
+  button.textContent=v[1]
+  button.onclick=()=>show(i)
+  $('nav').append(button)
+})
+function move(e){
+  if(!figure.hasPointerCapture(e.pointerId))return
+  const b=figure.getBoundingClientRect()
+  slider.value=(e.clientX-b.left)/b.width*100
+  update()
+}
+figure.onpointerdown=e=>{
+  e.preventDefault()
+  figure.setPointerCapture(e.pointerId)
+  slider.focus({preventScroll:true})
+  move(e)
+}
+figure.onpointermove=move
+slider.oninput=update
+show(Math.max(0,views.findIndex(v=>v[0]==location.hash.slice(1))))
+</script>
+</body>
+</html>

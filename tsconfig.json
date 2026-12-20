@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["node", "vite/client"],
+    "strict": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": false,
+    "allowJs": true,
+    "noEmit": true,
+    "paths": {
+      "@engine/*": ["./engine/*/index.ts"],
+      "@ccslabs/xtend": ["./.sdk/xtend/xtend.d.ts"],
+      "@ccslabs/xtend/registry": ["./.sdk/xtend/xtend.d.ts"],
+      "@ccslabs/xtend-rmt-kernel": ["./.sdk/xtend/rmt-kernel/dist/scheduler.d.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts", "sdk/**/*.ts", "vite*.config.ts", "engine/**/*.ts", "tools/engine/*.ts", "tools/scene.ts", "tools/levels/**/*.ts"]
+}

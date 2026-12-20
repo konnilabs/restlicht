@@ -1,0 +1,253 @@
+diff --git a/engine/geometry/index.ts b/engine/geometry/index.ts
+new file mode 100644
+index 0000000..72caeb3
+--- /dev/null
++++ b/engine/geometry/index.ts
+@@ -0,0 +1,64 @@
++/** Ground-plane coordinates and center-based bounds in the same units as the caller's radius. */
++export type Point = { x: number; z: number }
++export type Rect = Point & { w: number; d: number }
++
++export function diskClear(solids: readonly Rect[], x: number, z: number, radius: number): boolean {
++  for (const rect of solids) {
++    const dx = Math.max(0, Math.abs(x - rect.x) - rect.w / 2)
++    const dz = Math.max(0, Math.abs(z - rect.z) - rect.d / 2)
++    if (dx * dx + dz * dz < radius * radius - 1e-10) return false
++  }
++  return true
++}
++
++// Return the first contact parameter with a rectangle or Infinity for a miss.
++export function entry(a: Point, b: Point, r: Rect, expandX = 0, expandZ = 0) {
++  const x = r.x - a.x,
++    z = r.z - a.z,
++    dx = b.x - a.x,
++    dz = b.z - a.z
++  const w = r.w / 2 + expandX,
++    d = r.d / 2 + expandZ
++  let lo = 0,
++    hi = 1
++  if (dx) {
++    const s = x / dx,
++      h = w / Math.abs(dx)
++    lo = Math.max(lo, s - h)
++    hi = Math.min(hi, s + h)
++  } else if (Math.abs(x) > w) return Infinity
++  if (dz) {
++    const s = z / dz,
++      h = d / Math.abs(dz)
++    lo = Math.max(lo, s - h)
++    hi = Math.min(hi, s + h)
++  } else if (Math.abs(z) > d) return Infinity
++  return lo <= hi ? lo : Infinity
++}
++
++// Minkowski sum of the AABB and the player disk = two strips and four
++// quarter-circles. No frame-rate-dependent sampling or square-corner bias.
++export function sweepClear(a: Point, b: Point, solids: readonly Rect[], radius: number) {
++  const dx = b.x - a.x,
++    dz = b.z - a.z
++  const left = Math.min(a.x, b.x) - radius,
++    right = Math.max(a.x, b.x) + radius
++  const near = Math.min(a.z, b.z) - radius,
++    far = Math.max(a.z, b.z) + radius
++  const r = radius - 1e-10
++  for (const rect of solids) {
++    const w = rect.w / 2,
++      d = rect.d / 2
++    if (rect.x + w <= left || rect.x - w >= right || rect.z + d <= near || rect.z - d >= far) continue
++    if (entry(a, b, rect, r, 0) < Infinity || entry(a, b, rect, 0, r) < Infinity) return false
++    if (entry(a, b, rect, r, r) === Infinity) continue
++    const l2 = dx * dx + dz * dz
++    for (let i = 0; i < 4; i++) {
++      const x = rect.x - a.x + (i & 1 ? w : -w)
++      const z = rect.z - a.z + (i & 2 ? d : -d)
++      const t = l2 ? Math.max(0, Math.min(1, (x * dx + z * dz) / l2)) : 0
++      if ((x - t * dx) ** 2 + (z - t * dz) ** 2 < radius * radius - 1e-10) return false
++    }
++  }
++  return true
++}
+diff --git a/src/campaign.ts b/src/campaign.ts
+index 6890488..e1d836d 100644
+--- a/src/campaign.ts
++++ b/src/campaign.ts
+@@ -1,7 +1,8 @@
++import type { Point } from '@engine/geometry'
++export type { Point } from '@engine/geometry'
+ import type { Level, Place, Rect } from './types'
+ 
+ export type ModelId = keyof typeof import('../public/assets/models/manifest.json').models
+-export type Point = { x: number; z: number }
+ export type Room = Rect & { id: number; zone: string; landmark?: string }
+ export type Portal = Rect & { a: number; b: number; height?: number }
+ export type Wall = Rect & { id: string; surface: 'solid' | 'glass' | 'window' | 'upright' }
+diff --git a/src/sim.ts b/src/sim.ts
+index 1d2f08c..8aedb33 100644
+--- a/src/sim.ts
++++ b/src/sim.ts
+@@ -1,3 +1,4 @@
++import { diskClear } from '@engine/geometry'
+ import type { Level, Pose, Rect } from './types'
+ import type { CatalogEntry } from './campaign'
+ 
+@@ -62,13 +63,8 @@ export function formatTime(ms: number | null): string {
+   return `${pad(ms / 60000)}:${pad((ms / 1000) % 60)},${pad((ms / 10) % 100)}`
+ }
+ 
+-export function clearAt(solids: Rect[], x: number, z: number, radius = RADIUS): boolean {
+-  for (const rect of solids) {
+-    const dx = Math.max(0, Math.abs(x - rect.x) - rect.w / 2)
+-    const dz = Math.max(0, Math.abs(z - rect.z) - rect.d / 2)
+-    if (dx * dx + dz * dz < radius * radius - 1e-10) return false
+-  }
+-  return true
++export function clearAt(solids: Rect[], x: number, z: number, radius = RADIUS) {
++  return diskClear(solids, x, z, radius)
+ }
+ 
+ export class Game {
+diff --git a/src/types.ts b/src/types.ts
+index d2b2e13..c98a57d 100644
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -1,5 +1,6 @@
++import type { Rect } from '@engine/geometry'
++export type { Rect } from '@engine/geometry'
+ import type { Campaign } from './campaign'
+-export type Rect = { x: number; z: number; w: number; d: number }
+ export type Pose = { x: number; z: number; yaw: number; pitch: number; crouch: number }
+ export type Place = 'office' | 'airport' | 'tunnels'
+ export type Prop = Rect & {
+diff --git a/tools/engine/graph.ts b/tools/engine/graph.ts
+index e2d1f13..bbfa30e 100644
+--- a/tools/engine/graph.ts
++++ b/tools/engine/graph.ts
+@@ -5,7 +5,7 @@ import { relative, resolve } from 'node:path'
+ type App = 'restlicht' | 'arcade' | 'bare'
+ 
+ export const engineAlias = (build: boolean, bare = false) => ({
+-  find: /^@engine\/(core|browser|assets|three|xtend)$/,
++  find: /^@engine\/(core|browser|assets|geometry|three|xtend)$/,
+   replacement: normalizePath(
+     resolve(build ? (bare ? 'dist-engine-bare' : 'dist-engine') + '/$1/index.js' : 'engine/$1/index.ts')
+   ),
+@@ -43,7 +43,13 @@ export function graph(app: App): Plugin {
+           this.error('Forbidden payload in ' + c.fileName)
+         return [{ file: c.fileName, entry: c.isEntry, imports: c.imports, dynamic: c.dynamicImports, modules }]
+       })
+-      const required = ['core', 'browser', 'three', ...(!bare ? ['xtend'] : []), ...(!arcade ? ['assets'] : [])]
++      const required = [
++        'core',
++        'browser',
++        'three',
++        ...(!bare ? ['xtend'] : []),
++        ...(!arcade ? ['assets', 'geometry'] : []),
++      ]
+       for (const id of required)
+         if (!seen.has(prefix + id + '/index.js')) this.error('Engine entry missing: ' + id)
+       for (const m of seen)
+diff --git a/tools/engine/verify.mjs b/tools/engine/verify.mjs
+index 20d52a5..f70b5c3 100644
+--- a/tools/engine/verify.mjs
++++ b/tools/engine/verify.mjs
+@@ -7,7 +7,7 @@ import ts from 'typescript'
+ 
+ const read = (p) => readFileSync(p, 'utf8')
+ const imports = (p) => ts.preProcessFile(read(p), true, true).importedFiles.map((f) => f.fileName)
+-const lib = ['core', 'browser', 'assets', 'three', 'xtend']
++const lib = ['core', 'browser', 'assets', 'geometry', 'three', 'xtend']
+ const arg = process.argv[2]
+ const tsc = resolve('node_modules/typescript/bin/tsc')
+ const compile = (cwd, args) => execFileSync(process.execPath, [tsc, ...args], { cwd, stdio: 'inherit' })
+diff --git a/tools/levels/analyzerNavigation.ts b/tools/levels/analyzerNavigation.ts
+index dd86292..115c972 100644
+--- a/tools/levels/analyzerNavigation.ts
++++ b/tools/levels/analyzerNavigation.ts
+@@ -1,3 +1,5 @@
++import { sweepClear } from '@engine/geometry'
++export { entry } from '@engine/geometry'
+ import { EXIT_HALF_WIDTH, RADIUS, eyeHeight } from '../../src/sim'
+ import type { CampaignLevel, Point, Room } from '../../src/campaign'
+ import type { Rect } from '../../src/types'
+@@ -9,56 +11,8 @@ const bodyHeight = (duck: boolean) => eyeHeight(+duck) + 0.18
+ const MAX_SPACING = 0.55
+ const INSET = 0.04
+ 
+-// Return the first contact parameter with a rectangle or Infinity for a miss.
+-export function entry(a: Point, b: Point, r: Rect, expandX = 0, expandZ = 0) {
+-  const x = r.x - a.x,
+-    z = r.z - a.z,
+-    dx = b.x - a.x,
+-    dz = b.z - a.z
+-  const w = r.w / 2 + expandX,
+-    d = r.d / 2 + expandZ
+-  let lo = 0,
+-    hi = 1
+-  if (dx) {
+-    const s = x / dx,
+-      h = w / Math.abs(dx)
+-    lo = Math.max(lo, s - h)
+-    hi = Math.min(hi, s + h)
+-  } else if (Math.abs(x) > w) return Infinity
+-  if (dz) {
+-    const s = z / dz,
+-      h = d / Math.abs(dz)
+-    lo = Math.max(lo, s - h)
+-    hi = Math.min(hi, s + h)
+-  } else if (Math.abs(z) > d) return Infinity
+-  return lo <= hi ? lo : Infinity
+-}
+-
+-// Minkowski sum of the AABB and the player disk = two strips and four
+-// quarter-circles. No frame-rate-dependent sampling or square-corner bias.
+ export function traversable(a: Point, b: Point, solids: Rect[], radius = RADIUS) {
+-  const dx = b.x - a.x,
+-    dz = b.z - a.z
+-  const left = Math.min(a.x, b.x) - radius,
+-    right = Math.max(a.x, b.x) + radius
+-  const near = Math.min(a.z, b.z) - radius,
+-    far = Math.max(a.z, b.z) + radius
+-  const r = radius - 1e-10
+-  for (const rect of solids) {
+-    const w = rect.w / 2,
+-      d = rect.d / 2
+-    if (rect.x + w <= left || rect.x - w >= right || rect.z + d <= near || rect.z - d >= far) continue
+-    if (entry(a, b, rect, r, 0) < Infinity || entry(a, b, rect, 0, r) < Infinity) return false
+-    if (entry(a, b, rect, r, r) === Infinity) continue
+-    const l2 = dx * dx + dz * dz
+-    for (let i = 0; i < 4; i++) {
+-      const x = rect.x - a.x + (i & 1 ? w : -w)
+-      const z = rect.z - a.z + (i & 2 ? d : -d)
+-      const t = l2 ? Math.max(0, Math.min(1, (x * dx + z * dz) / l2)) : 0
+-      if ((x - t * dx) ** 2 + (z - t * dz) ** 2 < radius * radius - 1e-10) return false
+-    }
+-  }
+-  return true
++  return sweepClear(a, b, solids, radius)
+ }
+ 
+ function contains(r: Room, p: Point) {
+@@ -198,7 +152,8 @@ export function navigation(level: CampaignLevel, furnished: boolean) {
+     const nodes = roomNodes[room.id]
+     const nearby = colliders.filter(
+       (r) =>
+-        Math.abs(r.x - room.x) <= (r.w + room.w) / 2 + RADIUS && Math.abs(r.z - room.z) <= (r.d + room.d) / 2 + RADIUS
++        Math.abs(r.x - room.x) <= (r.w + room.w) / 2 + RADIUS &&
++        Math.abs(r.z - room.z) <= (r.d + room.d) / 2 + RADIUS
+     )
+     for (let j = 1; j < nodes.length; j++)
+       for (let i = 0; i < j; i++) {
+diff --git a/vite.engine.config.ts b/vite.engine.config.ts
+index 30cec93..53fd35c 100644
+--- a/vite.engine.config.ts
++++ b/vite.engine.config.ts
+@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
+ 
+ export default defineConfig(({ mode }) => {
+   const bare = mode === 'bare'
+-  const modules = bare ? ['core', 'browser', 'three'] : ['core', 'browser', 'assets', 'three', 'xtend']
++  const modules = bare ? ['core', 'browser', 'three'] : ['core', 'browser', 'assets', 'geometry', 'three', 'xtend']
+   return {
+     publicDir: false,
+     build: {

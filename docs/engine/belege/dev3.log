@@ -1,0 +1,30 @@
+
+> restlicht@1.0.0 test:developer
+> node tools/levels/developer.mjs
+
+Chromium 161.0.8219.4 [
+  {
+    id: 'office-01',
+    duration: 1266.7000000000003,
+    distance: 0.15639751750930486,
+    change: 0.9780574845679012
+  },
+  {
+    id: 'tunnels',
+    duration: 1266.5999999999995,
+    distance: 1.7559434722232232,
+    change: 0.9624807098765432
+  },
+  {
+    id: 'airport-01',
+    duration: 1266.5,
+    distance: 1.8964724133596889,
+    change: 0.6878533231474407
+  },
+  {
+    id: 'office',
+    duration: 1266.6000000000022,
+    distance: 0.2990908201820075,
+    change: 0.9212480709876543
+  }
+] { prior: 1400, elapsed: 1430 }

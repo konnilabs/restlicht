@@ -1,0 +1,15 @@
+0 office-01 [{"subscriptions":1,"publications":16,"frames":1},94,18,{"entries":20,"references":20,"loading":0},1,3,true,51]
+1 airport-01 [{"subscriptions":1,"publications":35,"frames":1},70,29,{"entries":16,"references":16,"loading":0},1,3,true,51]
+2 office-01 [{"subscriptions":1,"publications":54,"frames":1},94,18,{"entries":20,"references":20,"loading":0},1,3,true,51]
+3 airport-01 [{"subscriptions":1,"publications":73,"frames":1},70,29,{"entries":16,"references":16,"loading":0},1,3,true,51]
+4 office-01 [{"subscriptions":1,"publications":92,"frames":1},94,18,{"entries":20,"references":20,"loading":0},1,3,true,51]
+5 airport-01 [{"subscriptions":1,"publications":111,"frames":1},70,29,{"entries":16,"references":16,"loading":0},1,3,true,51]
+6 office-01 [{"subscriptions":1,"publications":130,"frames":1},94,18,{"entries":20,"references":20,"loading":0},1,3,true,51]
+7 airport-01 [{"subscriptions":1,"publications":149,"frames":1},70,29,{"entries":16,"references":16,"loading":0},1,3,true,51]
+8 office-01 [{"subscriptions":1,"publications":168,"frames":1},94,18,{"entries":20,"references":20,"loading":0},1,3,true,51]
+9 airport-01 [{"subscriptions":1,"publications":187,"frames":1},70,29,{"entries":16,"references":16,"loading":0},1,3,true,51]
+10 office-01 [{"subscriptions":1,"publications":206,"frames":1},94,18,{"entries":20,"references":20,"loading":0},1,3,true,51]
+11 airport-01 [{"subscriptions":1,"publications":225,"frames":1},70,29,{"entries":16,"references":16,"loading":0},1,3,true,51]
+12 office-01 [{"subscriptions":1,"publications":244,"frames":1},94,18,{"entries":20,"references":20,"loading":0},1,3,true,51]
+closed 1 {"pending":0,"sources":0,"closed":[{"subscriptions":0,"publications":251,"frames":0}],"sameCanvas":true,"listeners":{"window":["__playwright_global_listeners_check__","capture/auxclick","capture/click","capture/contextmenu","capture/dblclick","capture/mousedown","capture/mousemove","capture/mouseup","capture/pointerdown","capture/pointerup","capture/touchcancel","capture/touchend","capture/touchstart"],"document":[],"canvas":[],"ui":[]}}
+closed 2 {"pending":0,"sources":0,"closed":[{"subscriptions":0,"publications":251,"frames":0}],"sameCanvas":true,"listeners":{"window":["__playwright_global_listeners_check__","capture/auxclick","capture/click","capture/contextmenu","capture/dblclick","capture/mousedown","capture/mousemove","capture/mouseup","capture/pointerdown","capture/pointerup","capture/touchcancel","capture/touchend","capture/touchstart"],"document":[],"canvas":[],"ui":[]}}

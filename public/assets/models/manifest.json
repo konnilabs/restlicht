@@ -1,0 +1,2947 @@
+{
+  "blender": "5.3.1",
+  "units": "m",
+  "up": "+Y",
+  "front": "+Z",
+  "models": {
+    "chair": {
+      "file": "assets/models/chair.glb",
+      "source": "art/blender/generated/chair.blend",
+      "min": [
+        -0.33312,
+        0.00038,
+        -0.31685
+      ],
+      "max": [
+        0.33312,
+        1.09977,
+        0.34194
+      ],
+      "dimensions": [
+        0.66624,
+        1.09939,
+        0.65879
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collision": [
+        {
+          "type": "cylinder",
+          "center": [
+            0,
+            0.55,
+            0
+          ],
+          "radius": 0.36,
+          "height": 1.1
+        }
+      ],
+      "materials": [
+        "ChairFabric",
+        "ChairFrame",
+        "ChairGrip",
+        "ChairSteel"
+      ]
+    },
+    "panel": {
+      "file": "assets/models/panel.glb",
+      "source": "art/blender/generated/panel.blend",
+      "min": [
+        -0.59,
+        -0.075,
+        -0.29
+      ],
+      "max": [
+        0.59,
+        0.0,
+        0.29
+      ],
+      "dimensions": [
+        1.18,
+        0.075,
+        0.58
+      ],
+      "anchors": {
+        "ceiling": [
+          0,
+          0,
+          0
+        ],
+        "light": [
+          0,
+          -0.076,
+          0
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "PanelFrame",
+        "PanelLight",
+        "PanelSocket"
+      ]
+    },
+    "bench": {
+      "file": "assets/models/bench.glb",
+      "source": "art/blender/generated/bench.blend",
+      "min": [
+        -1.05,
+        0.0,
+        -0.38952
+      ],
+      "max": [
+        1.05,
+        0.91872,
+        0.39
+      ],
+      "dimensions": [
+        2.1,
+        0.91872,
+        0.77952
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.46,
+            0
+          ],
+          "size": [
+            2.1,
+            0.92,
+            0.78
+          ]
+        }
+      ],
+      "materials": [
+        "BenchAlloy",
+        "BenchRail",
+        "BenchTrim",
+        "BenchVinyl"
+      ]
+    },
+    "sign": {
+      "file": "assets/models/sign.glb",
+      "source": "art/blender/generated/sign.blend",
+      "min": [
+        -1.21,
+        -0.34,
+        -0.075
+      ],
+      "max": [
+        1.21,
+        0.82,
+        0.078
+      ],
+      "dimensions": [
+        2.42,
+        1.16,
+        0.153
+      ],
+      "anchors": {
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "display": [
+          0,
+          0,
+          0.077
+        ],
+        "ceiling": [
+          0,
+          0.82,
+          0
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "GateDisplay",
+        "GateFrame",
+        "GateMetal",
+        "GateTrim"
+      ]
+    },
+    "valve": {
+      "file": "assets/models/valve.glb",
+      "source": "art/blender/generated/valve.blend",
+      "min": [
+        -0.4,
+        -0.27,
+        -0.0
+      ],
+      "max": [
+        0.4,
+        0.27,
+        0.45
+      ],
+      "dimensions": [
+        0.8,
+        0.54,
+        0.45
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "left": [
+          -0.4,
+          0,
+          0.132
+        ],
+        "right": [
+          0.4,
+          0,
+          0.132
+        ],
+        "wheel": [
+          0,
+          0,
+          0.412
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0,
+            0.225
+          ],
+          "size": [
+            0.8,
+            0.54,
+            0.45
+          ]
+        }
+      ],
+      "materials": [
+        "ValveBrass",
+        "ValveCasting",
+        "ValveSteel",
+        "ValveWheel"
+      ]
+    },
+    "cage": {
+      "file": "assets/models/cage.glb",
+      "source": "art/blender/generated/cage.blend",
+      "min": [
+        -0.11,
+        -0.23,
+        -0.0
+      ],
+      "max": [
+        0.11,
+        0.23,
+        0.24
+      ],
+      "dimensions": [
+        0.22,
+        0.46,
+        0.24
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "light": [
+          0,
+          0,
+          0.13
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "CageGuard",
+        "CageHousing",
+        "CageLight"
+      ]
+    },
+    "exit": {
+      "file": "assets/models/exit.glb",
+      "source": "art/blender/generated/exit.blend",
+      "min": [
+        -1.4,
+        0.0,
+        -0.25
+      ],
+      "max": [
+        1.4,
+        2.74,
+        0.15
+      ],
+      "dimensions": [
+        2.8,
+        2.74,
+        0.4
+      ],
+      "anchors": {
+        "threshold": [
+          0,
+          0,
+          0
+        ],
+        "light": [
+          0,
+          1.21,
+          -0.18
+        ],
+        "status": [
+          0,
+          2.56,
+          0.142
+        ],
+        "left": [
+          -1.305,
+          0,
+          0
+        ],
+        "right": [
+          1.305,
+          0,
+          0
+        ],
+        "revealL": [
+          -1.21,
+          1.21,
+          0
+        ],
+        "revealR": [
+          1.21,
+          1.21,
+          0
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            -1.305,
+            1.37,
+            -0.05
+          ],
+          "size": [
+            0.19,
+            2.74,
+            0.4
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.305,
+            1.37,
+            -0.05
+          ],
+          "size": [
+            0.19,
+            2.74,
+            0.4
+          ]
+        }
+      ],
+      "materials": [
+        "ExitAlloy",
+        "ExitFrame",
+        "ExitLight",
+        "ExitPilot",
+        "ExitSeal",
+        "ExitTrim"
+      ]
+    },
+    "copier": {
+      "file": "assets/models/copier.glb",
+      "source": "art/blender/generated/copier.blend",
+      "min": [
+        -0.627,
+        0.0,
+        -0.429
+      ],
+      "max": [
+        0.61122,
+        1.389,
+        0.40033
+      ],
+      "dimensions": [
+        1.23822,
+        1.389,
+        0.82933
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "display": [
+          0.218,
+          1.166566,
+          0.352266
+        ],
+        "output": [
+          -0.12,
+          0.894,
+          0.037
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.695,
+            0
+          ],
+          "size": [
+            1.28,
+            1.39,
+            0.87
+          ]
+        }
+      ],
+      "materials": [
+        "CopierCarbon",
+        "CopierCase",
+        "CopierDisplay",
+        "CopierPaper",
+        "CopierStatus",
+        "CopierTrim"
+      ]
+    },
+    "workstation": {
+      "file": "assets/models/workstation.glb",
+      "source": "art/blender/generated/workstation.blend",
+      "min": [
+        -0.3455,
+        0.0,
+        -0.32458
+      ],
+      "max": [
+        0.3455,
+        0.53852,
+        0.337
+      ],
+      "dimensions": [
+        0.691,
+        0.53852,
+        0.66158
+      ],
+      "anchors": {
+        "tabletop": [
+          0,
+          0,
+          0
+        ],
+        "screen": [
+          0,
+          0.342,
+          -0.08
+        ],
+        "keyboard": [
+          -0.022,
+          0,
+          0.258
+        ],
+        "mouse": [
+          0.278,
+          0,
+          0.259
+        ],
+        "cable": [
+          0.179,
+          0,
+          -0.291
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "StationCase",
+        "StationGlass",
+        "StationLED",
+        "StationMetal"
+      ]
+    },
+    "departure": {
+      "file": "assets/models/departure.glb",
+      "source": "art/blender/generated/departure.blend",
+      "min": [
+        -1.54,
+        -0.9,
+        -0.0
+      ],
+      "max": [
+        1.54,
+        0.9,
+        0.12
+      ],
+      "dimensions": [
+        3.08,
+        1.8,
+        0.12
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "display": [
+          0,
+          0,
+          0.112
+        ],
+        "mountL": [
+          -0.8,
+          0,
+          0
+        ],
+        "mountR": [
+          0.8,
+          0,
+          0
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "DepartureCase",
+        "DepartureDisplay",
+        "DepartureSeal",
+        "DepartureTrim"
+      ]
+    },
+    "pump": {
+      "file": "assets/models/pump.glb",
+      "source": "art/blender/generated/pump.blend",
+      "min": [
+        -1.08,
+        0.0,
+        -0.62
+      ],
+      "max": [
+        1.08,
+        1.84,
+        0.62
+      ],
+      "dimensions": [
+        2.16,
+        1.84,
+        1.24
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "valve": [
+          0,
+          1.53,
+          0.126
+        ],
+        "left": [
+          -0.4,
+          1.53,
+          0.258
+        ],
+        "right": [
+          0.4,
+          1.53,
+          0.258
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.92,
+            0
+          ],
+          "size": [
+            2.16,
+            1.84,
+            1.24
+          ]
+        }
+      ],
+      "materials": [
+        "PumpCasting",
+        "PumpGuard",
+        "PumpIron",
+        "PumpMotor",
+        "PumpSteel"
+      ]
+    },
+    "vent": {
+      "file": "assets/models/vent.glb",
+      "source": "art/blender/generated/vent.blend",
+      "min": [
+        -0.48,
+        0.0,
+        -0.905
+      ],
+      "max": [
+        0.48,
+        1.0,
+        0.905
+      ],
+      "dimensions": [
+        0.96,
+        1.0,
+        1.81
+      ],
+      "anchors": {
+        "roof": [
+          0,
+          0,
+          0
+        ],
+        "fan_a": [
+          0,
+          0.944,
+          -0.42
+        ],
+        "fan_b": [
+          0,
+          0.944,
+          0.42
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "VentCase",
+        "VentShadow",
+        "VentTrim"
+      ]
+    },
+    "plant": {
+      "file": "assets/models/plant.glb",
+      "source": "art/blender/generated/plant.blend",
+      "min": [
+        -0.325,
+        0.0,
+        -0.325
+      ],
+      "max": [
+        0.325,
+        1.20168,
+        0.325
+      ],
+      "dimensions": [
+        0.65,
+        1.20168,
+        0.65
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "soil": [
+          0,
+          0.487,
+          0
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.26,
+            0
+          ],
+          "size": [
+            0.65,
+            0.52,
+            0.65
+          ]
+        }
+      ],
+      "materials": [
+        "PlantLeaf",
+        "PlantPot",
+        "PlantShoot",
+        "PlantSoil",
+        "PlantVein"
+      ]
+    },
+    "plant_b": {
+      "file": "assets/models/plant_b.glb",
+      "source": "art/blender/generated/plant_b.blend",
+      "min": [
+        -0.325,
+        0.0,
+        -0.325
+      ],
+      "max": [
+        0.36589,
+        1.55072,
+        0.325
+      ],
+      "dimensions": [
+        0.69089,
+        1.55072,
+        0.65
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "soil": [
+          0,
+          0.487,
+          0
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.26,
+            0
+          ],
+          "size": [
+            0.65,
+            0.52,
+            0.65
+          ]
+        }
+      ],
+      "materials": [
+        "PlantLeaf",
+        "PlantPot",
+        "PlantShoot",
+        "PlantSoil",
+        "PlantVein"
+      ]
+    },
+    "counter": {
+      "file": "assets/models/counter.glb",
+      "source": "art/blender/generated/counter.blend",
+      "min": [
+        -1.7,
+        0.0,
+        -0.52
+      ],
+      "max": [
+        1.7,
+        1.44,
+        0.52
+      ],
+      "dimensions": [
+        3.4,
+        1.44,
+        1.04
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "worktop": [
+          0,
+          1.055,
+          0.245
+        ],
+        "scanner": [
+          0.855,
+          1.047,
+          0.244
+        ],
+        "screen": [
+          -1.32,
+          1.28,
+          -0.256
+        ],
+        "status": [
+          0,
+          0.581,
+          0.478
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.72,
+            0
+          ],
+          "size": [
+            3.4,
+            1.44,
+            1.04
+          ]
+        }
+      ],
+      "materials": [
+        "CounterBand",
+        "CounterCase",
+        "CounterGlass",
+        "CounterShell",
+        "CounterTrim"
+      ]
+    },
+    "crate": {
+      "file": "assets/models/crate.glb",
+      "source": "art/blender/generated/crate.blend",
+      "min": [
+        -0.56,
+        0.0,
+        -0.56
+      ],
+      "max": [
+        0.56,
+        1.12,
+        0.56
+      ],
+      "dimensions": [
+        1.12,
+        1.12,
+        1.12
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "lid": [
+          0,
+          1.12,
+          0
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.56,
+            0
+          ],
+          "size": [
+            1.12,
+            1.12,
+            1.12
+          ]
+        }
+      ],
+      "materials": [
+        "CrateAmber",
+        "CrateRubber",
+        "CrateShell",
+        "CrateSteel",
+        "CrateTrim"
+      ]
+    },
+    "tower": {
+      "file": "assets/models/tower.glb",
+      "source": "art/blender/generated/tower.blend",
+      "min": [
+        -5.94,
+        0.0,
+        -5.94
+      ],
+      "max": [
+        5.94,
+        29.376,
+        5.94
+      ],
+      "dimensions": [
+        11.88,
+        29.376,
+        11.88
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "platform": [
+          0,
+          18.936,
+          0
+        ],
+        "cabin": [
+          0,
+          21.312,
+          0
+        ],
+        "light": [
+          0,
+          29.124,
+          0
+        ],
+        "doorBottom": [
+          -2.223,
+          0.8208,
+          0.1872
+        ],
+        "doorTop": [
+          -2.223,
+          2.8224,
+          0.1872
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "TowerGlass",
+        "TowerLight",
+        "TowerShell"
+      ]
+    },
+    "cabinet": {
+      "file": "assets/models/cabinet.glb",
+      "source": "art/blender/generated/cabinet.blend",
+      "min": [
+        -1.2,
+        0.0,
+        -0.4
+      ],
+      "max": [
+        1.2,
+        2.0,
+        0.4
+      ],
+      "dimensions": [
+        2.4,
+        2.0,
+        0.8
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "card1": [
+          -0.611,
+          1.487,
+          0.391
+        ],
+        "card2": [
+          0.181,
+          1.487,
+          0.391
+        ],
+        "card3": [
+          0.973,
+          1.487,
+          0.391
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1,
+            0
+          ],
+          "size": [
+            2.4,
+            2,
+            0.8
+          ]
+        }
+      ],
+      "materials": [
+        "CabinetCard",
+        "CabinetDoor",
+        "CabinetFrame",
+        "CabinetRecess",
+        "CabinetSteel"
+      ]
+    },
+    "controller": {
+      "file": "assets/models/controller.glb",
+      "source": "art/blender/generated/controller.blend",
+      "min": [
+        -0.5,
+        -0.41,
+        0.0
+      ],
+      "max": [
+        0.5,
+        0.41,
+        0.18
+      ],
+      "dimensions": [
+        1.0,
+        0.82,
+        0.18
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "left": [
+          -0.217,
+          -0.035,
+          0.155
+        ],
+        "right": [
+          0.217,
+          -0.035,
+          0.155
+        ],
+        "nameplate": [
+          0,
+          0.287,
+          0.141
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "ControllerCase",
+        "ControllerPrint",
+        "ControllerRed",
+        "ControllerSteel",
+        "ControllerTrim"
+      ]
+    },
+    "pedestal": {
+      "file": "assets/models/pedestal.glb",
+      "source": "art/blender/generated/pedestal.blend",
+      "min": [
+        -0.265,
+        0.0,
+        -0.355
+      ],
+      "max": [
+        0.265,
+        0.654,
+        0.355
+      ],
+      "dimensions": [
+        0.53,
+        0.654,
+        0.71
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "lock": [
+          0.186,
+          0.572,
+          0.354
+        ],
+        "frontL": [
+          -0.206,
+          0,
+          0.295
+        ],
+        "frontR": [
+          0.206,
+          0,
+          0.295
+        ],
+        "rearL": [
+          -0.206,
+          0,
+          -0.276
+        ],
+        "rearR": [
+          0.206,
+          0,
+          -0.276
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "PedestalCase",
+        "PedestalDoor",
+        "PedestalSteel",
+        "PedestalTrim"
+      ]
+    },
+    "cart": {
+      "file": "assets/models/cart.glb",
+      "source": "art/blender/generated/cart.blend",
+      "min": [
+        -0.32,
+        0.0,
+        -0.51
+      ],
+      "max": [
+        0.32,
+        1.07,
+        0.51
+      ],
+      "dimensions": [
+        0.64,
+        1.07,
+        1.02
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "rearL": [
+          -0.28,
+          0,
+          -0.272
+        ],
+        "rearR": [
+          0.28,
+          0,
+          -0.272
+        ],
+        "front": [
+          0,
+          0,
+          0.343
+        ],
+        "handle": [
+          0,
+          1.042,
+          -0.482
+        ],
+        "nose": [
+          0,
+          0.202,
+          0.51
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.535,
+            0
+          ],
+          "size": [
+            0.64,
+            1.07,
+            1.02
+          ]
+        }
+      ],
+      "materials": [
+        "CartAlloy",
+        "CartGrip",
+        "CartRubber",
+        "CartTrim"
+      ]
+    },
+    "drain": {
+      "file": "assets/models/drain.glb",
+      "source": "art/blender/generated/drain.blend",
+      "min": [
+        -0.48,
+        -0.118,
+        -0.28
+      ],
+      "max": [
+        0.48,
+        0.002,
+        0.28
+      ],
+      "dimensions": [
+        0.96,
+        0.12,
+        0.56
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "left": [
+          -0.382,
+          -0.008,
+          0.004
+        ],
+        "right": [
+          0.382,
+          -0.008,
+          0.004
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "DrainCast",
+        "DrainIron",
+        "DrainSteel",
+        "DrainWell"
+      ]
+    },
+    "tray": {
+      "file": "assets/models/tray.glb",
+      "source": "art/blender/generated/tray.blend",
+      "min": [
+        -0.37,
+        -0.15,
+        -0.0
+      ],
+      "max": [
+        0.37,
+        0.15,
+        0.17
+      ],
+      "dimensions": [
+        0.74,
+        0.3,
+        0.17
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "left": [
+          -0.178,
+          -0.101,
+          0.167
+        ],
+        "right": [
+          0.178,
+          -0.101,
+          0.167
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "TrayBody",
+        "TrayIndex",
+        "TrayInk",
+        "TrayPaper",
+        "TraySteel"
+      ]
+    },
+    "shaft": {
+      "file": "assets/models/shaft.glb",
+      "source": "art/blender/generated/shaft.blend",
+      "min": [
+        -1.3,
+        -0.74,
+        -0.0
+      ],
+      "max": [
+        1.3,
+        0.7,
+        0.24
+      ],
+      "dimensions": [
+        2.6,
+        1.44,
+        0.24
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "first": [
+          -1.14,
+          0,
+          0.19
+        ],
+        "last": [
+          1.128,
+          0,
+          0.19
+        ],
+        "light": [
+          0,
+          0,
+          0.13
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "ShaftBar",
+        "ShaftFrame",
+        "ShaftSeal",
+        "ShaftSteel"
+      ]
+    },
+    "partition": {
+      "file": "assets/models/partition.glb",
+      "source": "art/blender/generated/partition.blend",
+      "min": [
+        -1.745,
+        0.0,
+        -0.1405
+      ],
+      "max": [
+        1.745,
+        1.4,
+        0.0495
+      ],
+      "dimensions": [
+        3.49,
+        1.4,
+        0.19
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          1.4,
+          0
+        ],
+        "left": [
+          -1.708,
+          0.79,
+          -0.099
+        ],
+        "center": [
+          0,
+          0.79,
+          -0.099
+        ],
+        "right": [
+          1.708,
+          0.79,
+          -0.099
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "PartitionFit",
+        "PartitionFrame",
+        "PartitionGrip"
+      ]
+    },
+    "gateplate": {
+      "file": "assets/models/gateplate.glb",
+      "source": "art/blender/generated/gateplate.blend",
+      "min": [
+        -0.9,
+        -0.9,
+        -0.0
+      ],
+      "max": [
+        0.9,
+        0.9,
+        0.07
+      ],
+      "dimensions": [
+        1.8,
+        1.8,
+        0.07
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "mountL": [
+          -0.58,
+          0,
+          0
+        ],
+        "mountR": [
+          0.58,
+          0,
+          0
+        ],
+        "print": [
+          0,
+          0,
+          0.065
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "PlateAlloy",
+        "PlateEnamel",
+        "PlateSeal"
+      ]
+    },
+    "traverse": {
+      "file": "assets/models/traverse.glb",
+      "source": "art/blender/generated/traverse.blend",
+      "min": [
+        -1.275,
+        -0.56,
+        -0.09
+      ],
+      "max": [
+        1.275,
+        0.0,
+        0.09
+      ],
+      "dimensions": [
+        2.55,
+        0.56,
+        0.18
+      ],
+      "anchors": {
+        "ceiling": [
+          0,
+          0,
+          0
+        ],
+        "pipe1": [
+          -0.875,
+          -0.29,
+          0
+        ],
+        "pipe2": [
+          -0.505,
+          -0.29,
+          0
+        ],
+        "pipe3": [
+          0.505,
+          -0.29,
+          0
+        ],
+        "pipe4": [
+          0.875,
+          -0.29,
+          0
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "TraverseGrip",
+        "TraverseMark",
+        "TraverseRail",
+        "TraverseSteel"
+      ]
+    },
+    "sidedoor": {
+      "file": "assets/models/sidedoor.glb",
+      "source": "art/blender/generated/sidedoor.blend",
+      "min": [
+        -0.605,
+        0.0,
+        -0.0
+      ],
+      "max": [
+        0.605,
+        2.27,
+        0.116
+      ],
+      "dimensions": [
+        1.21,
+        2.27,
+        0.116
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          2.27,
+          0
+        ],
+        "handle": [
+          -0.47,
+          1.04,
+          0.038
+        ],
+        "grille": [
+          0,
+          1.74,
+          0.038
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "SideDoorFrame",
+        "SideDoorPanel",
+        "SideDoorSeal",
+        "SideDoorSteel"
+      ]
+    },
+    "pillar": {
+      "file": "assets/models/pillar.glb",
+      "source": "art/blender/generated/pillar.blend",
+      "min": [
+        -0.51,
+        0.0,
+        -0.86
+      ],
+      "max": [
+        0.51,
+        7.25,
+        0.86
+      ],
+      "dimensions": [
+        1.02,
+        7.25,
+        1.72
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "ceiling": [
+          0,
+          7.25,
+          0
+        ],
+        "bumper": [
+          0,
+          0.42,
+          0.425
+        ],
+        "shaft": [
+          0,
+          1.62,
+          0.4
+        ],
+        "crown": [
+          0,
+          7.2,
+          0.86
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            3.625,
+            0
+          ],
+          "size": [
+            0.85,
+            7.25,
+            0.85
+          ]
+        }
+      ],
+      "materials": [
+        "PillarEnamel",
+        "PillarSeal",
+        "PillarSteel"
+      ]
+    },
+    "hosereel": {
+      "file": "assets/models/hosereel.glb",
+      "source": "art/blender/generated/hosereel.blend",
+      "min": [
+        -0.34,
+        -0.637,
+        -0.0
+      ],
+      "max": [
+        0.54,
+        0.34,
+        0.218
+      ],
+      "dimensions": [
+        0.88,
+        0.977,
+        0.218
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "hub": [
+          0,
+          0,
+          0.218
+        ],
+        "inlet": [
+          -0.15,
+          -0.555,
+          0.132
+        ],
+        "nozzle": [
+          0.47,
+          0.22,
+          0.132
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "HoseBrass",
+        "HoseEnamel",
+        "HoseRed",
+        "HoseRubber",
+        "HoseSteel"
+      ]
+    },
+    "wallclock": {
+      "file": "assets/models/wallclock.glb",
+      "source": "art/blender/generated/wallclock.blend",
+      "min": [
+        -0.2,
+        -0.2,
+        0.0
+      ],
+      "max": [
+        0.2,
+        0.2,
+        0.054
+      ],
+      "dimensions": [
+        0.4,
+        0.4,
+        0.054
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "dial": [
+          0,
+          0,
+          0.033
+        ],
+        "hour": [
+          -0.10483568151636319,
+          0.01566779757973867,
+          0.04
+        ],
+        "minute": [
+          0.15161287811373989,
+          -0.032226312076752694,
+          0.045
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "ClockAccent",
+        "ClockCase",
+        "ClockDial",
+        "ClockInk"
+      ]
+    },
+    "sizer": {
+      "file": "assets/models/sizer.glb",
+      "source": "art/blender/generated/sizer.blend",
+      "min": [
+        -0.44,
+        0.0,
+        -0.26
+      ],
+      "max": [
+        0.44,
+        1.43,
+        0.26
+      ],
+      "dimensions": [
+        0.88,
+        1.43,
+        0.52
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "rearL": [
+          -0.355,
+          0,
+          -0.212
+        ],
+        "rearR": [
+          0.355,
+          0,
+          -0.212
+        ],
+        "frontL": [
+          -0.355,
+          0,
+          0.212
+        ],
+        "frontR": [
+          0.355,
+          0,
+          0.212
+        ],
+        "print": [
+          0,
+          1.24,
+          -0.15
+        ],
+        "tray": [
+          0,
+          0.44,
+          0.035
+        ],
+        "rim": [
+          0,
+          0.84,
+          0.035
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.715,
+            0
+          ],
+          "size": [
+            0.88,
+            1.43,
+            0.52
+          ]
+        }
+      ],
+      "materials": [
+        "SizerAlloy",
+        "SizerFrame",
+        "SizerGrip",
+        "SizerRubber"
+      ]
+    },
+    "pipeclamp": {
+      "file": "assets/models/pipeclamp.glb",
+      "source": "art/blender/generated/pipeclamp.blend",
+      "min": [
+        -0.046,
+        -0.116,
+        0.0
+      ],
+      "max": [
+        0.046,
+        0.116,
+        0.217
+      ],
+      "dimensions": [
+        0.092,
+        0.232,
+        0.217
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "pipe": [
+          0,
+          0,
+          0.132
+        ],
+        "boltTop": [
+          0,
+          0.101,
+          0.157
+        ],
+        "boltBottom": [
+          0,
+          -0.101,
+          0.157
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "ClampBand",
+        "ClampBolt",
+        "ClampGrip"
+      ]
+    },
+    "notepad": {
+      "file": "assets/models/notepad.glb",
+      "source": "art/blender/generated/notepad.blend",
+      "min": [
+        -0.105,
+        0.0,
+        -0.1489
+      ],
+      "max": [
+        0.10507,
+        0.0267,
+        0.14857
+      ],
+      "dimensions": [
+        0.21007,
+        0.0267,
+        0.29747
+      ],
+      "anchors": {
+        "tabletop": [
+          0,
+          0,
+          0
+        ],
+        "paper": [
+          0,
+          0.013,
+          0
+        ],
+        "tip": [
+          -0.07187833591804092,
+          0.0185,
+          0.05301107063413864
+        ],
+        "button": [
+          0.06387833591804092,
+          0.0185,
+          0.004988929365861365
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "PadBoard",
+        "PadPage",
+        "PadPen",
+        "PadSteel"
+      ]
+    },
+    "lightstrip": {
+      "file": "assets/models/lightstrip.glb",
+      "source": "art/blender/generated/lightstrip.blend",
+      "min": [
+        -1.49,
+        0.0,
+        -0.09
+      ],
+      "max": [
+        1.49,
+        0.0915,
+        0.09
+      ],
+      "dimensions": [
+        2.98,
+        0.0915,
+        0.18
+      ],
+      "anchors": {
+        "light": [
+          0,
+          0,
+          0
+        ],
+        "left": [
+          -1.44,
+          0,
+          0
+        ],
+        "right": [
+          1.44,
+          0,
+          0
+        ],
+        "mountL": [
+          -0.97,
+          0.0915,
+          0
+        ],
+        "mountR": [
+          0.97,
+          0.0915,
+          0
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "StripClip",
+        "StripDiffuser",
+        "StripFrame"
+      ]
+    },
+    "cornerguard": {
+      "file": "assets/models/cornerguard.glb",
+      "source": "art/blender/generated/cornerguard.blend",
+      "min": [
+        -0.106,
+        -0.38,
+        -0.114
+      ],
+      "max": [
+        0.106,
+        0.38,
+        0.006
+      ],
+      "dimensions": [
+        0.212,
+        0.76,
+        0.12
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "face": [
+          0,
+          0,
+          0.006
+        ],
+        "left": [
+          -0.106,
+          0,
+          -0.055
+        ],
+        "right": [
+          0.106,
+          0,
+          -0.055
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "GuardPaint",
+        "GuardScrew",
+        "GuardSocket"
+      ]
+    },
+    "mug": {
+      "file": "assets/models/mug.glb",
+      "source": "art/blender/generated/mug.blend",
+      "min": [
+        -0.046,
+        0.0,
+        -0.046
+      ],
+      "max": [
+        0.08,
+        0.108,
+        0.046
+      ],
+      "dimensions": [
+        0.126,
+        0.108,
+        0.092
+      ],
+      "anchors": {
+        "tabletop": [
+          0,
+          0,
+          0
+        ],
+        "rim": [
+          0,
+          0.108,
+          0.0435
+        ],
+        "inside": [
+          0,
+          0.011,
+          0
+        ],
+        "handle": [
+          0.08,
+          0.062,
+          0
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "MugFoot",
+        "MugGlaze",
+        "MugTrim"
+      ]
+    },
+    "tug": {
+      "file": "assets/models/tug.glb",
+      "source": "art/blender/generated/tug.blend",
+      "min": [
+        -0.715,
+        0.0,
+        -1.5915
+      ],
+      "max": [
+        0.715,
+        1.64,
+        1.455
+      ],
+      "dimensions": [
+        1.43,
+        1.64,
+        3.0465
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "frontL": [
+          -0.555,
+          0,
+          0.82
+        ],
+        "frontR": [
+          0.555,
+          0,
+          0.82
+        ],
+        "rearL": [
+          -0.555,
+          0,
+          -0.82
+        ],
+        "rearR": [
+          0.555,
+          0,
+          -0.82
+        ],
+        "seat": [
+          -0.215,
+          0.852,
+          -0.315
+        ],
+        "hitch": [
+          0,
+          0.315,
+          -1.497
+        ],
+        "nose": [
+          0,
+          0.355,
+          1.44
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "TugAlloy",
+        "TugLens",
+        "TugPaint",
+        "TugReflector",
+        "TugRubber"
+      ]
+    },
+    "condensate": {
+      "file": "assets/models/condensate.glb",
+      "source": "art/blender/generated/condensate.blend",
+      "min": [
+        -0.15006,
+        -0.705,
+        -0.47506
+      ],
+      "max": [
+        0.76108,
+        0.0,
+        0.84608
+      ],
+      "dimensions": [
+        0.91114,
+        0.705,
+        1.32114
+      ],
+      "anchors": {
+        "inlet": [
+          -0.075,
+          0,
+          -0.4
+        ],
+        "mountA": [
+          -0.075,
+          -0.506,
+          0
+        ],
+        "mountB": [
+          0.555,
+          -0.506,
+          0
+        ],
+        "dropA": [
+          -0.075,
+          -0.705,
+          0.82
+        ],
+        "dropB": [
+          0.735,
+          -0.705,
+          0.05
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "CondensateBrass",
+        "CondensateCopper",
+        "CondensateOxide",
+        "CondensateScale",
+        "CondensateSteel"
+      ]
+    },
+    "desk": {
+      "file": "assets/models/desk.glb",
+      "source": "art/blender/generated/desk.blend",
+      "min": [
+        -1.74,
+        0.0,
+        -0.48
+      ],
+      "max": [
+        1.74,
+        0.7925,
+        0.55
+      ],
+      "dimensions": [
+        3.48,
+        0.7925,
+        1.03
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "tabletop": [
+          0,
+          0.79,
+          0
+        ],
+        "left": [
+          -0.8,
+          0.79,
+          0
+        ],
+        "right": [
+          0.8,
+          0.79,
+          0
+        ],
+        "frontL": [
+          -1.57,
+          0,
+          0.364
+        ],
+        "frontR": [
+          1.57,
+          0,
+          0.364
+        ],
+        "rearL": [
+          -1.57,
+          0,
+          -0.338
+        ],
+        "rearR": [
+          1.57,
+          0,
+          -0.338
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.395,
+            0.035
+          ],
+          "size": [
+            3.48,
+            0.79,
+            1.03
+          ]
+        }
+      ],
+      "materials": [
+        "DeskFrame",
+        "DeskLaminate",
+        "DeskSteel",
+        "DeskTrim"
+      ]
+    },
+    "hosefeed": {
+      "file": "assets/models/hosefeed.glb",
+      "source": "art/blender/generated/hosefeed.blend",
+      "min": [
+        -0.86,
+        -0.11,
+        0.0
+      ],
+      "max": [
+        0.86,
+        0.11,
+        0.20831
+      ],
+      "dimensions": [
+        1.72,
+        0.22,
+        0.20831
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "left": [
+          -0.75,
+          0,
+          0
+        ],
+        "right": [
+          0.75,
+          0,
+          0
+        ],
+        "inlet": [
+          0,
+          0,
+          0.132
+        ],
+        "clampL": [
+          -0.46,
+          0,
+          0.132
+        ],
+        "clampR": [
+          0.46,
+          0,
+          0.132
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "FeedBolt",
+        "FeedEnamel",
+        "FeedFlange",
+        "FeedMark"
+      ]
+    },
+    "kiosk": {
+      "file": "assets/models/kiosk.glb",
+      "source": "art/blender/generated/kiosk.blend",
+      "min": [
+        -2.4,
+        -1.575,
+        0.0
+      ],
+      "max": [
+        2.4,
+        1.575,
+        0.1
+      ],
+      "dimensions": [
+        4.8,
+        3.15,
+        0.1
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "print": [
+          0,
+          1.305,
+          0.088
+        ],
+        "status": [
+          -1.24,
+          0.015,
+          0.068
+        ],
+        "lock": [
+          0,
+          -1.486,
+          0.099
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "KioskAlloy",
+        "KioskFrame",
+        "KioskPrint"
+      ]
+    },
+    "pinboard": {
+      "file": "assets/models/pinboard.glb",
+      "source": "art/blender/generated/pinboard.blend",
+      "min": [
+        -0.86,
+        -0.46,
+        -0.0
+      ],
+      "max": [
+        0.86,
+        0.46,
+        0.065
+      ],
+      "dimensions": [
+        1.72,
+        0.92,
+        0.065
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "felt": [
+          0,
+          0,
+          0.036
+        ],
+        "left": [
+          -0.49,
+          0.185,
+          0.038125
+        ],
+        "right": [
+          0.21,
+          0.1,
+          0.038125
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "PinboardFelt",
+        "PinboardMetal",
+        "PinboardPaper"
+      ]
+    },
+    "pipesleeve": {
+      "file": "assets/models/pipesleeve.glb",
+      "source": "art/blender/generated/pipesleeve.blend",
+      "min": [
+        -0.395,
+        -0.19,
+        -0.0
+      ],
+      "max": [
+        0.395,
+        0.19,
+        0.064
+      ],
+      "dimensions": [
+        0.79,
+        0.38,
+        0.064
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "left": [
+          -0.185,
+          0,
+          0
+        ],
+        "right": [
+          0.185,
+          0,
+          0
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "SleeveGrip",
+        "SleeveIron",
+        "SleeveSteel"
+      ]
+    },
+    "trailer": {
+      "file": "assets/models/trailer.glb",
+      "source": "art/blender/generated/trailer.blend",
+      "min": [
+        -0.72,
+        0.0,
+        -1.2
+      ],
+      "max": [
+        0.72,
+        1.2,
+        2.46
+      ],
+      "dimensions": [
+        1.44,
+        1.2,
+        3.66
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "frontL": [
+          -0.555,
+          0,
+          0.82
+        ],
+        "frontR": [
+          0.555,
+          0,
+          0.82
+        ],
+        "rearL": [
+          -0.555,
+          0,
+          -0.82
+        ],
+        "rearR": [
+          0.555,
+          0,
+          -0.82
+        ],
+        "hitch": [
+          0,
+          0.315,
+          2.4
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "TrailerAlloy",
+        "TrailerPaint",
+        "TrailerRubber"
+      ]
+    },
+    "phone": {
+      "file": "assets/models/phone.glb",
+      "source": "art/blender/generated/phone.blend",
+      "min": [
+        -0.11,
+        0.0,
+        -0.1175
+      ],
+      "max": [
+        0.11,
+        0.11,
+        0.1175
+      ],
+      "dimensions": [
+        0.22,
+        0.11,
+        0.235
+      ],
+      "anchors": {
+        "tabletop": [
+          0,
+          0,
+          0
+        ],
+        "display": [
+          0.028,
+          0.06034,
+          -0.063
+        ],
+        "keypad": [
+          0.022,
+          0.04388,
+          0.034
+        ],
+        "receiver": [
+          -0.051,
+          0.084,
+          0.0
+        ],
+        "frontL": [
+          -0.062,
+          0.0,
+          0.076
+        ],
+        "frontR": [
+          0.089,
+          0.0,
+          0.076
+        ],
+        "rearL": [
+          -0.062,
+          0.0,
+          -0.094
+        ],
+        "rearR": [
+          0.089,
+          0.0,
+          -0.094
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "PhonePrint",
+        "PhoneSeal",
+        "PhoneShell"
+      ]
+    },
+    "grille": {
+      "file": "assets/models/grille.glb",
+      "source": "art/blender/generated/grille.blend",
+      "min": [
+        -0.55,
+        -0.25,
+        -0.0
+      ],
+      "max": [
+        0.55,
+        0.25,
+        0.09
+      ],
+      "dimensions": [
+        1.1,
+        0.5,
+        0.09
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "left": [
+          -0.524,
+          0,
+          0.09
+        ],
+        "right": [
+          0.524,
+          0,
+          0.09
+        ],
+        "blade": [
+          0,
+          0.0105,
+          0.073
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "GrilleBack",
+        "GrilleBlade",
+        "GrilleFrame"
+      ]
+    },
+    "chargebench": {
+      "file": "assets/models/chargebench.glb",
+      "source": "art/blender/generated/chargebench.blend",
+      "min": [
+        -1.05,
+        0.0,
+        -0.38952
+      ],
+      "max": [
+        1.05,
+        0.91872,
+        0.39
+      ],
+      "dimensions": [
+        2.1,
+        0.91872,
+        0.77952
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "tray": [
+          0,
+          0.5685,
+          0.126
+        ],
+        "socketL": [
+          -0.18,
+          0.6424,
+          -0.12380000000000001
+        ],
+        "socketR": [
+          0.18,
+          0.6424,
+          -0.12380000000000001
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.46,
+            0
+          ],
+          "size": [
+            2.1,
+            0.92,
+            0.78
+          ]
+        }
+      ],
+      "materials": [
+        "BenchAlloy",
+        "BenchRail",
+        "BenchTrim",
+        "BenchVinyl"
+      ]
+    },
+    "ceilingvent": {
+      "file": "assets/models/ceilingvent.glb",
+      "source": "art/blender/generated/ceilingvent.blend",
+      "min": [
+        -0.3025,
+        -0.082,
+        -0.3025
+      ],
+      "max": [
+        0.3025,
+        0.0,
+        0.3025
+      ],
+      "dimensions": [
+        0.605,
+        0.082,
+        0.605
+      ],
+      "anchors": {
+        "ceiling": [
+          0,
+          0,
+          0
+        ],
+        "rim": [
+          0.28,
+          -0.047,
+          0
+        ],
+        "vane": [
+          0.253,
+          -0.054,
+          0
+        ],
+        "screen": [
+          0,
+          -0.078,
+          0
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "ReturnEnamel",
+        "ReturnPlenum"
+      ]
+    },
+    "junctionbox": {
+      "file": "assets/models/junctionbox.glb",
+      "source": "art/blender/generated/junctionbox.blend",
+      "min": [
+        -0.54,
+        -0.15,
+        -0.0
+      ],
+      "max": [
+        0.54,
+        0.64,
+        0.14
+      ],
+      "dimensions": [
+        1.08,
+        0.79,
+        0.14
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "left": [
+          -0.5,
+          0.48,
+          0
+        ],
+        "right": [
+          0.5,
+          0.6,
+          0
+        ],
+        "glandL": [
+          -0.09,
+          0.15,
+          0.076
+        ],
+        "glandR": [
+          0.09,
+          0.15,
+          0.076
+        ],
+        "warning": [
+          0,
+          0.026,
+          0.136
+        ],
+        "plate": [
+          0,
+          -0.091,
+          0.138
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "JunctionPrint",
+        "JunctionSeal",
+        "JunctionZinc"
+      ]
+    },
+    "beacon": {
+      "file": "assets/models/beacon.glb",
+      "source": "art/blender/generated/beacon.blend",
+      "min": [
+        -0.21,
+        0.0,
+        -0.21
+      ],
+      "max": [
+        0.21,
+        2.0,
+        0.21
+      ],
+      "dimensions": [
+        0.42,
+        2.0,
+        0.42
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "apron": [
+          0,
+          0,
+          0
+        ],
+        "lens": [
+          0,
+          1.89,
+          0
+        ],
+        "cap": [
+          0,
+          2,
+          0
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "BeaconLens",
+        "BeaconSteel"
+      ]
+    },
+    "shredder": {
+      "file": "assets/models/shredder.glb",
+      "source": "art/blender/generated/shredder.blend",
+      "min": [
+        -0.215,
+        0.0,
+        -0.195
+      ],
+      "max": [
+        0.215,
+        0.68,
+        0.195
+      ],
+      "dimensions": [
+        0.43,
+        0.68,
+        0.39
+      ],
+      "anchors": {
+        "floor": [
+          0,
+          0,
+          0
+        ],
+        "window": [
+          0.0,
+          0.27,
+          0.175
+        ],
+        "feed": [
+          0.0,
+          0.646,
+          -0.027
+        ],
+        "control": [
+          0.0,
+          0.677,
+          0.118
+        ],
+        "frontL": [
+          -0.157,
+          0.0,
+          0.134
+        ],
+        "frontR": [
+          0.157,
+          0.0,
+          0.134
+        ],
+        "rearL": [
+          -0.157,
+          0.0,
+          -0.134
+        ],
+        "rearR": [
+          0.157,
+          0.0,
+          -0.134
+        ]
+      },
+      "collision": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.34,
+            0.0
+          ],
+          "size": [
+            0.43,
+            0.68,
+            0.39
+          ]
+        }
+      ],
+      "materials": [
+        "ShredderCarbon",
+        "ShredderIvory",
+        "ShredderPrint"
+      ]
+    },
+    "upperclamp": {
+      "file": "assets/models/upperclamp.glb",
+      "source": "art/blender/generated/upperclamp.blend",
+      "min": [
+        -0.052,
+        -0.186,
+        -0.0
+      ],
+      "max": [
+        0.052,
+        0.221,
+        0.232
+      ],
+      "dimensions": [
+        0.104,
+        0.407,
+        0.232
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "large": [
+          0,
+          0.095,
+          0.132
+        ],
+        "small": [
+          0,
+          -0.095,
+          0.132
+        ],
+        "top": [
+          0,
+          0.207,
+          0.155
+        ],
+        "bottom": [
+          0,
+          -0.174,
+          0.155
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "UpperBand",
+        "UpperGrip",
+        "UpperZinc"
+      ]
+    },
+    "speaker": {
+      "file": "assets/models/speaker.glb",
+      "source": "art/blender/generated/speaker.blend",
+      "min": [
+        -0.93,
+        -0.18,
+        -0.0
+      ],
+      "max": [
+        0.93,
+        0.18,
+        0.2
+      ],
+      "dimensions": [
+        1.86,
+        0.36,
+        0.2
+      ],
+      "anchors": {
+        "wall": [
+          0,
+          0,
+          0
+        ],
+        "grille": [
+          -0.147,
+          0,
+          0.171
+        ],
+        "hatch": [
+          0.765,
+          0,
+          0.175
+        ],
+        "vent": [
+          0.765,
+          0.066,
+          0.19125
+        ]
+      },
+      "collision": [],
+      "materials": [
+        "SpeakerFrame",
+        "SpeakerGrille"
+      ]
+    }
+  }
+}

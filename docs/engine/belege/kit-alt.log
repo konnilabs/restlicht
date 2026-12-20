@@ -1,0 +1,85 @@
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+
+ RUN  v4.1.12 <workspace>/.tmp/extract/resources
+
+ × tests/kit-dispose.test.ts > does not repopulate a disposed scene when an uncancellable decoder finishes 10ms
+   → expected [ InstancedMesh{ …(43) }, …(3) ] to have a length of +0 but got 4
+ × tests/kit-dispose.test.ts > frees decoded source geometry when a second mandatory asset fails 2ms
+   → expected "dispose" to be called 1 times, but got 0 times
+ × tests/kit-dispose.test.ts > rejects a syntactically valid but empty mandatory model by name 1ms
+   → promise resolved "undefined" instead of rejecting
+ × tests/kit-dispose.test.ts > disposes repeated materials and textures once even across duplicate calls 1ms
+   → expected "dispose" to be called 1 times, but got 2 times
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/kit-dispose.test.ts > does not repopulate a disposed scene when an uncancellable decoder finishes
+AssertionError: expected [ InstancedMesh{ …(43) }, …(3) ] to have a length of +0 but got 4
+
+- Expected
++ Received
+
+- 0
++ 4
+
+ ❯ tests/kit-dispose.test.ts:39:30
+     37|   await done
+     38|   await new Promise(resolve => setTimeout(resolve, 0))
+     39|   expect(kit.scene.children).toHaveLength(0)
+       |                              ^
+     40|   expect(freed).toHaveBeenCalledTimes(1)
+     41| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/kit-dispose.test.ts > frees decoded source geometry when a second mandatory asset fails
+AssertionError: expected "dispose" to be called 1 times, but got 0 times
+ ❯ tests/kit-dispose.test.ts:52:17
+     50|   await expect(kit.finish()).rejects.toThrow(/desk\.glb/)
+     51|   kit.dispose()
+     52|   expect(freed).toHaveBeenCalledTimes(1)
+       |                 ^
+     53| })
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/kit-dispose.test.ts > rejects a syntactically valid but empty mandatory model by name
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ tests/kit-dispose.test.ts:60:30
+     58|   const kit = make()
+     59|   try {
+     60|     await expect(kit.finish()).rejects.toThrow(/chair\.glb/)
+       |                              ^
+     61|   } finally { kit.dispose() }
+     62| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/kit-dispose.test.ts > disposes repeated materials and textures once even across duplicate calls
+AssertionError: expected "dispose" to be called 1 times, but got 2 times
+ ❯ tests/kit-dispose.test.ts:73:40
+     71|   kit.dispose()
+     72|   kit.dispose()
+     73|   for (const spy of spies) expect(spy).toHaveBeenCalledTimes(1)
+       |                                        ^
+     74| })
+     75|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  23:12:14
+   Duration  273ms (transform 119ms, setup 0ms, import 162ms, tests 14ms, environment 0ms)
+

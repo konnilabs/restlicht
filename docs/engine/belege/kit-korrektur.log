@@ -1,0 +1,14 @@
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+
+ RUN  v4.1.12 <workspace>/.tmp/extract/resources/correction
+
+ ✓ tests/kit-dispose.test.ts > does not repopulate a disposed scene when an uncancellable decoder finishes 12ms
+ ✓ tests/kit-dispose.test.ts > frees decoded source geometry when a second mandatory asset fails 3ms
+ ✓ tests/kit-dispose.test.ts > rejects a syntactically valid but empty mandatory model by name 1ms
+ ✓ tests/kit-dispose.test.ts > disposes repeated materials and textures once even across duplicate calls 1ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  23:13:48
+   Duration  357ms (transform 162ms, setup 0ms, import 217ms, tests 17ms, environment 0ms)
+

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.glb binary
+*.blend binary
+*.png binary
+*.jpg binary
+*.flac binary
+*.wav binary
+*.mp4 binary
+*.patch -text
+/docs/Blender-Kandidaten.html -diff

@@ -1,0 +1,83 @@
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+{
+  "result": {
+    "log": [
+      [
+        "81",
+        {
+          "subscriptions": 1,
+          "publications": 0
+        },
+        "82",
+        {
+          "subscriptions": 0,
+          "publications": 1
+        },
+        ""
+      ],
+      [
+        "81",
+        {
+          "subscriptions": 1,
+          "publications": 0
+        },
+        "82",
+        {
+          "subscriptions": 0,
+          "publications": 1
+        },
+        ""
+      ],
+      [
+        "81",
+        {
+          "subscriptions": 1,
+          "publications": 0
+        },
+        "82",
+        {
+          "subscriptions": 0,
+          "publications": 1
+        },
+        ""
+      ]
+    ],
+    "renders": 6,
+    "actions": 3
+  },
+  "loaded": [
+    "/.sdk/xtend/xtend.js",
+    "/.sdk/xtend/xtend-registry.mjs",
+    "/.sdk/xtend/xtendrmt/rmt-browser-scheduler.js",
+    "/.sdk/xtend/rmt-kernel/dist/scheduler.js",
+    "/.sdk/xtend/xtendrmt/rmt-app-view-projector.js",
+    "/.sdk/xtend/xtendrmt/rmt-scheduler-host.js",
+    "/.sdk/xtend/xtendrmt/rmt-dom-descriptor-renderer.js",
+    "/.sdk/xtend/xtendrmt/rmt-state-selector-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-action-effect-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-surface-transition-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-animation-engine-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-form-validation-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-event-routing-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-app-host-adapter.js",
+    "/.sdk/xtend/xtendrmt/rmt-app-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-kernel-scheduler.js",
+    "/.sdk/xtend/xtendrmt/rmt-scheduler-compat.js",
+    "/.sdk/xtend/xtendrmt/rmt-surface-resource-graph-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-form-validation-model-command-adapter.js",
+    "/.sdk/xtend/xtendrmt/rmt-form-validation-view-projector.js",
+    "/.sdk/xtend/xtendrmt/rmt-form-validation-evaluator.js",
+    "/.sdk/xtend/xtendrmt/rmt-rich-text-adapter.js",
+    "/.sdk/xtend/xtendrmt/rmt-dom-renderer.js",
+    "/.sdk/xtend/xtendrmt/rmt-kernel-orchestration-controller.js",
+    "/.sdk/xtend/xtendrmt/rmt-orchestration-controller.js",
+    "/.sdk/xtend/xtendrmt/rmt-runtime.esm.js",
+    "/.sdk/xtend/xtendrmt/rmt-resume-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-resume-protocol.js",
+    "/.sdk/xtend/xtendrmt/rmt-resume-capture-adapter.js",
+    "/.sdk/xtend/xtendrmt/rmt-resume-host-adapter.js",
+    "/.sdk/xtend/xtendrmt/rmt-resume-command-adapter.js",
+    "/.sdk/xtend/xtendrmt/rmt-resume-command-controller.js",
+    "/.sdk/xtend/fabric/xtend-fabric.js"
+  ]
+}

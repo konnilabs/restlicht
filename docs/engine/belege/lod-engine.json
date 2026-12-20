@@ -1,0 +1,121 @@
+{
+  "browser": "161.0.8219.4",
+  "export": "office-01",
+  "role": "desk",
+  "choice": {
+    "origin": "blender",
+    "model": "desk",
+    "lods": [
+      "desk"
+    ]
+  },
+  "digest": "7ad98fbb17683089e824e0e5868456380c5736ab46bd13c954211cb5595e1e6b",
+  "competingProxy": "Schreibtisch aus Quadern",
+  "proxyDistance": 8,
+  "positiveControl": true,
+  "corruptGlbRejected": true,
+  "samples": [
+    {
+      "quality": "Hoch",
+      "distance": 2,
+      "width": 1280,
+      "height": 720,
+      "hdr": true,
+      "visiblePrimitives": 4,
+      "materialSlots": [
+        "DeskFrame",
+        "DeskLaminate",
+        "DeskSteel",
+        "DeskTrim"
+      ],
+      "proxiesDrawn": 0,
+      "changedPixels": 121515,
+      "residualPixels": 0
+    },
+    {
+      "quality": "Hoch",
+      "distance": 12,
+      "width": 1280,
+      "height": 720,
+      "hdr": true,
+      "visiblePrimitives": 4,
+      "materialSlots": [
+        "DeskFrame",
+        "DeskLaminate",
+        "DeskSteel",
+        "DeskTrim"
+      ],
+      "proxiesDrawn": 0,
+      "changedPixels": 1743,
+      "residualPixels": 0
+    },
+    {
+      "quality": "Hoch",
+      "distance": 36,
+      "width": 1280,
+      "height": 720,
+      "hdr": true,
+      "visiblePrimitives": 4,
+      "materialSlots": [
+        "DeskFrame",
+        "DeskLaminate",
+        "DeskSteel",
+        "DeskTrim"
+      ],
+      "proxiesDrawn": 0,
+      "changedPixels": 129,
+      "residualPixels": 0
+    },
+    {
+      "quality": "Sparsam",
+      "distance": 2,
+      "width": 934,
+      "height": 526,
+      "hdr": false,
+      "visiblePrimitives": 4,
+      "materialSlots": [
+        "DeskFrame",
+        "DeskLaminate",
+        "DeskSteel",
+        "DeskTrim"
+      ],
+      "proxiesDrawn": 0,
+      "changedPixels": 65298,
+      "residualPixels": 0
+    },
+    {
+      "quality": "Sparsam",
+      "distance": 12,
+      "width": 934,
+      "height": 526,
+      "hdr": false,
+      "visiblePrimitives": 4,
+      "materialSlots": [
+        "DeskFrame",
+        "DeskLaminate",
+        "DeskSteel",
+        "DeskTrim"
+      ],
+      "proxiesDrawn": 0,
+      "changedPixels": 928,
+      "residualPixels": 0
+    },
+    {
+      "quality": "Sparsam",
+      "distance": 36,
+      "width": 934,
+      "height": 526,
+      "hdr": false,
+      "visiblePrimitives": 4,
+      "materialSlots": [
+        "DeskFrame",
+        "DeskLaminate",
+        "DeskSteel",
+        "DeskTrim"
+      ],
+      "proxiesDrawn": 0,
+      "changedPixels": 112,
+      "residualPixels": 0
+    }
+  ]
+}

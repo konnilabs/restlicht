@@ -1,0 +1,59 @@
+{
+  "name": "restlicht",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sdk:sync": "node sdk/xtend.mjs sync",
+    "sdk:verify": "node sdk/xtend.mjs verify",
+    "sdk:test": "node --test sdk/xtend.test.mjs",
+    "assets:build": "node tools/blender/build.mjs && npm run assets:check",
+    "assets:check": "node tools/blender/check.mjs",
+    "start": "npm run dev",
+    "dev": "npm run sdk:verify && vite --host 127.0.0.1",
+    "build": "npm run build:engine && npm run levels:verify && npm run typecheck && vite build && node tools/precache.mjs",
+    "preview": "npm run sdk:verify && vite preview --host 127.0.0.1",
+    "test": "npm run sdk:verify && npm run sdk:test && npm run check:imports && vitest run && npm run assets:check",
+    "test:browser": "node tools/browser.mjs",
+    "test:visual": "node tools/visual.mjs",
+    "levels:generate": "node tools/levels/run.mjs generate",
+    "levels:analyze": "node tools/levels/run.mjs analyze",
+    "levels:bake": "node tools/levels/run.mjs bake",
+    "levels:verify": "node tools/levels/run.mjs verify",
+    "test:developer": "node tools/levels/developer.mjs",
+    "test:campaign": "node tools/levels/browser.mjs --finish",
+    "test:lod": "node tools/levels/lod.mjs",
+    "typecheck": "tsc --noEmit",
+    "check:imports": "node tools/engine/verify.mjs sources",
+    "build:engine": "npm run sdk:verify && vite build --config vite.engine.config.ts && tsc -p tsconfig.engine.json && node tools/engine/verify.mjs library",
+    "build:arcade": "npm run build:engine && tsc -p tsconfig.arcade.json && vite build --config vite.arcade.config.ts",
+    "build:bare": "tsc -p tsconfig.bare.json && vite build --config vite.engine.config.ts --mode bare && vite build --config vite.arcade.config.ts --mode bare",
+    "preview:arcade": "vite preview --config vite.arcade.config.ts",
+    "preview:bare": "vite preview --config vite.arcade.config.ts --mode bare",
+    "build:all": "npm run build && npm run build:arcade && npm run build:bare && npm run check:apps",
+    "check:apps": "node tools/engine/verify.mjs apps",
+    "test:arcade": "node tools/arcade-browser.mjs",
+    "test:vergleich": "node tools/engine-qa/check.mjs",
+    "test:surfaces": "node tools/engine/xtend.mjs && node tests/engine-asset-browser.mjs",
+    "test:routes": "node tools/engine/run-routes.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/three": "0.187.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

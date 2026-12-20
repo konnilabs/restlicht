@@ -1,0 +1,116 @@
+[
+  {
+    "id": "office",
+    "browser": "chromium",
+    "offline": true,
+    "model": "pinboard",
+    "status": 200,
+    "stats": {
+      "width": 1280,
+      "height": 720,
+      "quality": "Hoch",
+      "hdr": true,
+      "eyeHeight": 1.62,
+      "frame": 3,
+      "calls": 148,
+      "triangles": 587314,
+      "geometries": 126,
+      "textures": 46
+    }
+  },
+  {
+    "id": "airport",
+    "browser": "chromium",
+    "offline": true,
+    "model": "kiosk",
+    "status": 200,
+    "stats": {
+      "width": 1280,
+      "height": 720,
+      "quality": "Hoch",
+      "hdr": true,
+      "eyeHeight": 1.62,
+      "frame": 8,
+      "calls": 138,
+      "triangles": 805202,
+      "geometries": 97,
+      "textures": 41
+    }
+  },
+  {
+    "id": "tunnels",
+    "browser": "chromium",
+    "offline": true,
+    "model": "pipesleeve",
+    "status": 200,
+    "stats": {
+      "width": 1280,
+      "height": 720,
+      "quality": "Hoch",
+      "hdr": true,
+      "eyeHeight": 1.62,
+      "frame": 14,
+      "calls": 101,
+      "triangles": 894434,
+      "geometries": 89,
+      "textures": 24
+    }
+  },
+  {
+    "id": "office",
+    "browser": "webkit",
+    "offline": true,
+    "model": "pinboard",
+    "status": 200,
+    "stats": {
+      "width": 1280,
+      "height": 720,
+      "quality": "Hoch",
+      "hdr": true,
+      "eyeHeight": 1.62,
+      "frame": 2,
+      "calls": 148,
+      "triangles": 587314,
+      "geometries": 126,
+      "textures": 46
+    }
+  },
+  {
+    "id": "airport",
+    "browser": "webkit",
+    "offline": true,
+    "model": "kiosk",
+    "status": 200,
+    "stats": {
+      "width": 1280,
+      "height": 720,
+      "quality": "Hoch",
+      "hdr": true,
+      "eyeHeight": 1.62,
+      "frame": 8,
+      "calls": 138,
+      "triangles": 805202,
+      "geometries": 97,
+      "textures": 40
+    }
+  },
+  {
+    "id": "tunnels",
+    "browser": "webkit",
+    "offline": true,
+    "model": "pipesleeve",
+    "status": 200,
+    "stats": {
+      "width": 1280,
+      "height": 720,
+      "quality": "Hoch",
+      "hdr": true,
+      "eyeHeight": 1.62,
+      "frame": 16,
+      "calls": 101,
+      "triangles": 894434,
+      "geometries": 89,
+      "textures": 24
+    }
+  }
+]

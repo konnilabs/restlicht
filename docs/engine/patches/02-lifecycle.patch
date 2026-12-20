@@ -1,0 +1,397 @@
+diff --git a/.dockerignore b/.dockerignore
+index 94082ed..a294eaa 100644
+--- a/.dockerignore
++++ b/.dockerignore
+@@ -8,6 +8,7 @@
+ !sdk/
+ !.sdk/
+ !src/
++!engine/
+ !public/
+ !tests/
+ !tools/
+diff --git a/engine/browser/index.ts b/engine/browser/index.ts
+new file mode 100644
+index 0000000..d99bc91
+--- /dev/null
++++ b/engine/browser/index.ts
+@@ -0,0 +1,16 @@
++/** One request at a time, including while paused (menus, telemetry, previews). */
++export function frames(target: { frame(now: number): void }) {
++  let request: number | undefined
++  function loop(now: number) {
++    request = requestAnimationFrame(loop)
++    target.frame(now)
++  }
++  return {
++    id: 'frames',
++    start() { request = requestAnimationFrame(loop) },
++    dispose() {
++      if (request !== undefined) cancelAnimationFrame(request)
++      request = undefined
++    },
++  }
++}
+diff --git a/engine/core/index.ts b/engine/core/index.ts
+new file mode 100644
+index 0000000..b5c1a5b
+--- /dev/null
++++ b/engine/core/index.ts
+@@ -0,0 +1,61 @@
++/** Registration order is execution order. Dependencies must precede their consumers. */
++export interface System {
++  readonly id: string
++  readonly dependsOn?: readonly string[]
++  start?(): void
++  dispose?(): void
++}
++
++export class Runtime {
++  protected readonly systems: System[] = []
++  private owned: System[] = []
++  private state: 'new' | 'starting' | 'running' | 'disposed' = 'new'
++  private stopped = false
++
++  get running() { return this.state === 'running' }
++  get paused() { return this.stopped }
++
++  add(system: System) {
++    if (this.state !== 'new') throw new Error('Registration closed')
++    this.systems.push(system)
++    return this
++  }
++
++  start() {
++    if (this.state !== 'new') throw new Error('Cannot start twice')
++    const seen = new Set<string>()
++    for (const { id, dependsOn } of this.systems) {
++      if (!id || seen.has(id)) throw new Error('Invalid system ID: ' + id)
++      for (const dependency of dependsOn ?? [])
++        if (!seen.has(dependency)) throw new Error(id + ' requires earlier system ' + dependency)
++      seen.add(id)
++    }
++    this.state = 'starting'
++    try {
++      for (const system of this.systems) {
++        this.owned.push(system) // also release partially acquired resources on failure
++        system.start?.()
++        if (this.state !== 'starting') return
++      }
++      this.state = 'running'
++    } catch (error) {
++      try { this.dispose() } catch (cleanup) { throw new AggregateError([error, cleanup], 'Startup failed') }
++      throw error
++    }
++  }
++
++  pause() { this.stopped = true }
++  resume() { this.stopped = false }
++
++  dispose() {
++    if (this.state === 'disposed') return
++    this.state = 'disposed'
++    const errors = []
++    for (const system of this.owned.reverse()) {
++      try { system.dispose?.() } catch (error) { errors.push(error) }
++    }
++    this.owned = []
++    this.systems.length = 0
++    if (errors.length) throw new AggregateError(errors, 'System cleanup failed')
++  }
++}
+diff --git a/src/main.ts b/src/main.ts
+index 02a761d..402b5f3 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,3 +1,5 @@
++import { Runtime } from '@engine/core'
++import { frames } from '@engine/browser'
+ import { readyXTend } from '@ccslabs/xtend'
+ import '@fontsource/barlow-condensed/latin-600.css'
+ import '@fontsource/barlow-condensed/latin-700.css'
+@@ -19,6 +21,9 @@ import { createUI } from './ui'
+ import { defaults, preferences, display, settingsKey, type Slider } from './options'
+ import type { Options, Pose } from './types'
+ 
++const runtime = new Runtime()
++const lifetime = new AbortController()
++const listeners = { signal: lifetime.signal }
+ const root = document.querySelector<HTMLElement>('#ui')!
+ const canvas = document.querySelector<HTMLCanvasElement>('#world')!
+ const options = preferences()
+@@ -38,17 +43,23 @@ const ui = createUI(root, options, () => touchCrouch)
+ const screen = () => ui.get().screen
+ async function catalog() {
+   const controller = new AbortController()
++  const abort = () => controller.abort()
++  lifetime.signal.addEventListener('abort', abort, { once: true })
+   const timeout = window.setTimeout(() => controller.abort(), 10000)
+   try {
+-    ui.catalog(await loadCatalog(controller.signal))
++    const entries = await loadCatalog(controller.signal)
++    if (!lifetime.signal.aborted) ui.catalog(entries)
+   } catch (error) {
+-    ui.set({ catalogError: (error as Error).message })
++    if (!lifetime.signal.aborted) ui.set({ catalogError: (error as Error).message })
+   } finally {
++    lifetime.signal.removeEventListener('abort', abort)
+     window.clearTimeout(timeout)
+   }
+ }
+-void catalog()
+-const input = bindInput(canvas, {
++let input: ReturnType<typeof bindInput>
++function connect() {
++  void catalog()
++  input = bindInput(canvas, {
+   game: () => game,
+   touring: () => !!tour,
+   developer: () => options.developer,
+@@ -59,6 +70,7 @@ const input = bindInput(canvas, {
+   resume,
+   sensitivity: () => options.sensitivity,
+ })
++}
+ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+   navigator.serviceWorker
+     .register('/sw.js', { updateViaCache: 'none' })
+@@ -78,11 +90,13 @@ function toggleTour() {
+   monitor.reset()
+   if (tour) {
+     tour = null
++    runtime.resume()
+     game.resume()
+     ui.game(game)
+   } else {
+     // The run keeps its pose, map counter and elapsed time. Only the detached
+     // camera moves, so crossing a finish plane cannot submit a time.
++    runtime.pause()
+     game.pause()
+     tour = new CameraTour(game.level, game.pose)
+     lastTourFrame = performance.now()
+@@ -105,6 +119,7 @@ function pause() {
+     view?.render(game.pose, performance.now())
+   }
+   monitor.reset()
++  runtime.pause()
+   game.pause()
+   input.reset()
+   sound.silence()
+@@ -114,6 +129,7 @@ function resume() {
+   if (game?.mode !== 'pause' || screen() !== 'pause') return
+   input.reset()
+   view?.resetGait()
++  runtime.resume()
+   game.resume()
+   if (options.sound) sound.enable(game.level)
+   ui.game(game)
+@@ -121,11 +137,12 @@ function resume() {
+ function reset() {
+   loading?.abort()
+   loading = null
++  runtime.pause()
+   touchCrouch = false
+   tour = null
+   lastPreview = -1
+   monitor.reset()
+-  input.reset()
++  input?.reset()
+   sound.silence()
+   view?.clear()
+   game = null
+@@ -161,6 +178,7 @@ async function start(index: number) {
+     view.use(world, options)
+     view.render(level.start, performance.now())
+     game = new Game(level)
++    runtime.resume()
+     if (document.hidden || !document.hasFocus()) pause()
+     else ui.game(game)
+   } catch (e) {
+@@ -204,6 +222,7 @@ function toggleCrouch() {
+   touchCrouch = !touchCrouch
+   ui.game(game)
+ }
++function connectUI() {
+ // A second thumb does not generate a click while the first is steering on the canvas.
+ root.addEventListener('pointerdown', (event) => {
+   if (
+@@ -214,12 +233,12 @@ root.addEventListener('pointerdown', (event) => {
+     event.preventDefault()
+     toggleCrouch()
+   }
+-})
++}, listeners)
+ root.addEventListener('input', (event) => {
+   const el = event.target as HTMLInputElement
+   const key = el.dataset.option as Slider
+   if (key) change({ [key]: el.valueAsNumber }, key)
+-})
++}, listeners)
+ root.addEventListener('click', (event) => {
+   const a = (event.target as Element).closest<HTMLElement>('[data-act]')?.dataset.act
+   if (!a || ((loading || screen() === 'loading') && a !== 'menu')) return
+@@ -293,7 +312,7 @@ root.addEventListener('click', (event) => {
+       closeSheet()
+       break
+   }
+-})
++}, listeners)
+ window.addEventListener(
+   'keydown',
+   (e) => {
+@@ -310,9 +329,16 @@ window.addEventListener(
+       ui.menu()
+     }
+   },
+-  { capture: true }
++  { ...listeners, capture: true }
+ )
+ 
++window.addEventListener('resize', () => { resized = true }, listeners)
++window.addEventListener('pagehide', (event) => {
++  pause()
++  if (!event.persisted) runtime.dispose()
++}, listeners)
++}
++let resized = false
+ // Browser test instrumentation can supply only ordinary inputs. Never expose a mutable
+ // simulation, clock, scene, or camera. No route or test code is bundled in the client.
+ type Sample = {
+@@ -325,8 +351,9 @@ type Sample = {
+ }
+ const probe = (window as Window & { restlichtFrame?: (s: Sample) => Command | undefined }).restlichtFrame
+ function frame(t: number) {
+-  requestAnimationFrame(frame)
+   if (!game || !view || document.hidden) return
++  if (resized && !tour && game.mode !== 'play') view.render(game.pose, t)
++  resized = false
+   if (tour || game.mode === 'play') {
+     const command = probe?.({
+       id: game.level.campaign?.id ?? game.level.id,
+@@ -365,18 +392,14 @@ function frame(t: number) {
+     ui.clock(game.elapsed)
+   }
+ }
+-requestAnimationFrame(frame)
+-window.addEventListener('resize', () => {
+-  if (game && !tour && game.mode !== 'play')
+-    requestAnimationFrame((t) => {
+-      if (game && !tour) view?.render(game.pose, t)
+-    })
+-})
+-window.addEventListener('pagehide', (event) => {
+-  pause()
+-  if (!event.persisted) {
+-    input.dispose()
+-    reset()
+-    sound.dispose()
+-  }
+-})
++runtime.add({ id: 'shell', start: connectUI, dispose() {
++  lifetime.abort()
++  ui.dispose()
++} })
++runtime.add({ id: 'game', dependsOn: ['shell'], start: connect, dispose() {
++  reset()
++  input?.dispose()
++  sound.dispose()
++} })
++runtime.add(frames({ frame }))
++runtime.start()
+diff --git a/src/ui.ts b/src/ui.ts
+index 3424eb2..4e53663 100644
+--- a/src/ui.ts
++++ b/src/ui.ts
+@@ -467,7 +467,7 @@ export function createUI(root: HTMLElement, options: Options, touchCrouch: () =>
+       { endpointName: 'restlicht.shell', scope: 'game' }
+     )
+   }
+-  store.subscribe(notify)
++  const dispose = store.subscribe(notify)
+   notify()
+   function set(patch: Partial<State>, draw = true) {
+     if (draw) repaint = true
+@@ -476,6 +476,7 @@ export function createUI(root: HTMLElement, options: Options, touchCrouch: () =>
+   return {
+     get,
+     set,
++    dispose,
+     catalog: (entries: CatalogEntry[]) => set({ entries, best: best(entries), catalogError: '' }),
+     menu: () => {
+       map = undefined
+diff --git a/tests/engine-core.test.ts b/tests/engine-core.test.ts
+new file mode 100644
+index 0000000..da403b2
+--- /dev/null
++++ b/tests/engine-core.test.ts
+@@ -0,0 +1,39 @@
++import { expect, it } from 'vitest'
++import { Runtime } from '@engine/core'
++
++it('validates the whole registration order before acquiring anything', () => {
++  for (const id of ['late', 'early']) {
++    let calls = 0
++    const rt = new Runtime()
++    rt.add({id:'early',start(){ calls++ }}).add({id,dependsOn:['late']})
++    expect(() => rt.start()).toThrow()
++    expect(calls).toBe(0)
++  }
++})
++it('rolls back the failing system too and continues past cleanup errors', () => {
++  const calls:string[] = []
++  const rt=new Runtime()
++  for (const id of ['a','b','c','d']) rt.add({ id,
++    start(){calls.push(id); if(id==='c') throw Error('load')},
++    dispose(){calls.push('-'+id); if(id==='b') throw Error('release')},
++  })
++  expect(()=>rt.start()).toThrow(AggregateError)
++  rt.dispose()
++  expect(calls).toEqual(['a','b','c','-c','-b','-a'])
++})
++it('isolates concurrent and consecutive instances and disposes once', () => {
++  const calls:string[]=[]
++  function run(id:string){
++    const rt=new Runtime().add({id:'scene',start(){calls.push(id)},dispose(){calls.push('-'+id)}})
++    rt.start()
++    return rt
++  }
++  const a=run('A'), b=run('B')
++  a.pause()
++  expect(b.paused).toBe(false)
++  a.dispose()
++  a.dispose()
++  b.dispose()
++  run('A').dispose()
++  expect(calls).toEqual(['A','B','-A','-B','A','-A'])
++})
+diff --git a/tsconfig.json b/tsconfig.json
+index a8c82e9..d3413dc 100644
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -12,6 +12,7 @@
+     "allowJs": true,
+     "noEmit": true,
+     "paths": {
++      "@engine/*": ["./engine/*/index.ts"],
+       "@ccslabs/xtend": ["./.sdk/xtend/xtend.d.ts"],
+       "@ccslabs/xtend/registry": ["./.sdk/xtend/xtend.d.ts"],
+       "@ccslabs/xtend-rmt-kernel": ["./.sdk/xtend/rmt-kernel/dist/scheduler.d.ts"]
+diff --git a/vite.config.ts b/vite.config.ts
+index a02c2ef..62b8491 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -82,9 +82,12 @@ export default defineConfig({
+   // Match browser ESM in Vitest, whose CommonJS shim otherwise activates UMD code.
+   define: process.env.VITEST ? { module: 'undefined' } : {},
+   plugins: [provenance()],
+-  resolve: { alias: aliases },
++  resolve: {
++    alias: [...aliases, { find: /^@engine\/(core|browser|assets|three|xtend)$/, replacement: resolve('engine/$1/index.ts') }],
++    dedupe: ['three'],
++  },
+   optimizeDeps: { exclude: Object.keys(entries) },
+-  server: { watch: { ignored: ['**/.sdk/**'] } },
++  server: { hmr: false, watch: { ignored: ['**/.sdk/**'] } },
+   test: { include: ['{tests,src,sdk}/**/*.{test,spec}.ts'] },
+   build: {
+     target: 'es2022',

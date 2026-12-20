@@ -1,0 +1,9 @@
+{
+  "extends":"./tsconfig.arcade.json",
+  "compilerOptions": {
+    "paths": {
+      "@engine/*": ["./engine/*/index.ts"],
+      "@arcade/hud": ["./arcade/bare.ts"]
+    }
+  }
+}

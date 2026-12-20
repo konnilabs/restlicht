@@ -1,0 +1,13 @@
+diff --git a/tools/visual.mjs b/tools/visual.mjs
+index 3b1a3e4..dae1c0a 100644
+--- a/tools/visual.mjs
++++ b/tools/visual.mjs
+@@ -89,7 +89,7 @@ const list = {
+     tray: [7.45, 8.92, -0.34, -0.24, 50],
+     'tray-angle': [7.13, 9.12, -0.86, -0.157, 54, 'Hoch', 1],
+     'tray-room': [7.95, 11.02, -0.146, 0, 56],
+-    'tray-crouch': [8.113, 8.863, 0.551, 0.46, 50, 'Hoch', 0, 1],
++    'tray-crouch': [7.70, 8.99, -0.026, 0.46, 50, 'Hoch', 0, 1],
+     'tray-low': [7.45, 8.92, -0.34, -0.24, 50, 'Sparsam'],
+     copier: [10.25, 10.48, 0.5, -0.44, 53],
+     'copier-display': [9.62, 9.646, 0.105, -0.745, 55],

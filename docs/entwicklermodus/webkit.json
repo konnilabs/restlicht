@@ -1,0 +1,344 @@
+{
+  "engine": "WebKit",
+  "browser": "27.2",
+  "layouts": [
+    {
+      "name": "desktop-stats",
+      "width": 1366,
+      "height": 768,
+      "boxes": [
+        {
+          "id": "hudclock",
+          "x": 24,
+          "y": 22,
+          "width": 212.109375,
+          "height": 46
+        },
+        {
+          "id": "map",
+          "x": 1240,
+          "y": 22,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "pause",
+          "x": 1296,
+          "y": 22,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "dev-stats",
+          "x": 1148,
+          "y": 78,
+          "width": 194,
+          "height": 168.53125
+        },
+        {
+          "id": "hints",
+          "x": 367,
+          "y": 684,
+          "width": 632.359375,
+          "height": 56
+        }
+      ],
+      "problems": []
+    },
+    {
+      "name": "desktop-walking",
+      "width": 1366,
+      "height": 768,
+      "boxes": [
+        {
+          "id": "hudclock",
+          "x": 24,
+          "y": 22,
+          "width": 212.109375,
+          "height": 46
+        },
+        {
+          "id": "map",
+          "x": 1240,
+          "y": 22,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "pause",
+          "x": 1296,
+          "y": 22,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "dev-stats",
+          "x": 1148,
+          "y": 78,
+          "width": 194,
+          "height": 168.53125
+        }
+      ],
+      "problems": []
+    },
+    {
+      "name": "desktop-camera",
+      "width": 1366,
+      "height": 768,
+      "boxes": [
+        {
+          "id": "dev-stats",
+          "x": 1148,
+          "y": 22,
+          "width": 194,
+          "height": 168.53125
+        }
+      ],
+      "problems": []
+    },
+    {
+      "name": "mobile-stats",
+      "width": 390,
+      "height": 844,
+      "boxes": [
+        {
+          "id": "hudclock",
+          "x": 12,
+          "y": 12,
+          "width": 177,
+          "height": 46
+        },
+        {
+          "id": "crouch",
+          "x": 226,
+          "y": 12,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "map",
+          "x": 279,
+          "y": 12,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "pause",
+          "x": 332,
+          "y": 12,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "tour",
+          "x": 12,
+          "y": 68,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "stats",
+          "x": 65,
+          "y": 68,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "dev-stats",
+          "x": 208,
+          "y": 68,
+          "width": 170,
+          "height": 142.125
+        },
+        {
+          "id": "hints",
+          "x": 80,
+          "y": 767,
+          "width": 229.921875,
+          "height": 49
+        }
+      ],
+      "problems": []
+    },
+    {
+      "name": "mobile-camera",
+      "width": 390,
+      "height": 844,
+      "boxes": [
+        {
+          "id": "tour-notice",
+          "x": 84,
+          "y": 778,
+          "width": 222.296875,
+          "height": 44
+        },
+        {
+          "id": "tour",
+          "x": 12,
+          "y": 12,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "stats",
+          "x": 65,
+          "y": 12,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "dev-stats",
+          "x": 208,
+          "y": 12,
+          "width": 170,
+          "height": 142.125
+        }
+      ],
+      "problems": []
+    },
+    {
+      "name": "landscape-camera",
+      "width": 844,
+      "height": 390,
+      "boxes": [
+        {
+          "id": "tour-notice",
+          "x": 311,
+          "y": 324,
+          "width": 222.296875,
+          "height": 44
+        },
+        {
+          "id": "tour",
+          "x": 24,
+          "y": 22,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "stats",
+          "x": 77,
+          "y": 22,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "dev-stats",
+          "x": 650,
+          "y": 22,
+          "width": 170,
+          "height": 142.125
+        }
+      ],
+      "problems": []
+    },
+    {
+      "name": "landscape-stats",
+      "width": 844,
+      "height": 390,
+      "boxes": [
+        {
+          "id": "hudclock",
+          "x": 24,
+          "y": 22,
+          "width": 221.21875,
+          "height": 46
+        },
+        {
+          "id": "crouch",
+          "x": 662,
+          "y": 22,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "map",
+          "x": 718,
+          "y": 22,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "pause",
+          "x": 774,
+          "y": 22,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "tour",
+          "x": 24,
+          "y": 78,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "stats",
+          "x": 77,
+          "y": 78,
+          "width": 46,
+          "height": 46
+        },
+        {
+          "id": "dev-stats",
+          "x": 650,
+          "y": 78,
+          "width": 170,
+          "height": 142.125
+        },
+        {
+          "id": "hints",
+          "x": 297.5,
+          "y": 312,
+          "width": 248.5,
+          "height": 50
+        }
+      ],
+      "problems": []
+    }
+  ],
+  "tours": [
+    {
+      "id": "office-01",
+      "duration": 1251,
+      "distance": 0.18056132421407511,
+      "change": 0.9076003086419753
+    },
+    {
+      "id": "tunnels",
+      "duration": 1261,
+      "distance": 1.423948536578557,
+      "change": 0.9252989969135802
+    },
+    {
+      "id": "airport-01",
+      "duration": 1255,
+      "distance": 1.4956629767447538,
+      "change": 0.454087089381207
+    },
+    {
+      "id": "office",
+      "duration": 1260,
+      "distance": 0.30020772796591677,
+      "change": 0.9598765432098766
+    }
+  ],
+  "revision": "bb02eb008dd5ec69a74b",
+  "enabledSounds": [
+    0.24
+  ],
+  "stats": "65 FPS\n15,4 ms\nDraw Calls\n86\nDreiecke\n291.714\nGeometrien\n86\nTexturen\n14\nSparsam\n997 × 561",
+  "disabledSounds": [],
+  "walkingStats": "60 FPS\n16,7 ms\nDraw Calls\n87\nDreiecke\n344.104\nGeometrien\n89\nTexturen\n14\nSparsam\n997 × 561",
+  "cameraStats": "60 FPS\n16,7 ms\nDraw Calls\n64\nDreiecke\n279.938\nGeometrien\n90\nTexturen\n15\nSparsam\n997 × 561",
+  "clock": {
+    "prior": 1380,
+    "elapsed": 1400
+  },
+  "finish": {
+    "remaining": 0.2393646717224367,
+    "prior": 15480,
+    "resumed": 15490,
+    "score": "00:15,68"
+  }
+}

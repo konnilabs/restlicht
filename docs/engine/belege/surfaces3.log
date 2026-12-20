@@ -1,0 +1,336 @@
+
+> restlicht@1.0.0 test:surfaces
+> node tools/engine/xtend.mjs && node tests/engine-asset-browser.mjs
+
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+{
+  "result": {
+    "log": [
+      [
+        "81",
+        {
+          "subscriptions": 1,
+          "publications": 0
+        },
+        "82",
+        {
+          "subscriptions": 0,
+          "publications": 2
+        },
+        ""
+      ],
+      [
+        "81",
+        {
+          "subscriptions": 1,
+          "publications": 0
+        },
+        "82",
+        {
+          "subscriptions": 0,
+          "publications": 2
+        },
+        ""
+      ],
+      [
+        "81",
+        {
+          "subscriptions": 1,
+          "publications": 0
+        },
+        "82",
+        {
+          "subscriptions": 0,
+          "publications": 2
+        },
+        ""
+      ]
+    ],
+    "renders": 6,
+    "actions": 3
+  },
+  "loaded": [
+    "/.sdk/xtend/xtend.js",
+    "/.sdk/xtend/xtend-registry.mjs",
+    "/.sdk/xtend/xtendrmt/rmt-browser-scheduler.js",
+    "/.sdk/xtend/rmt-kernel/dist/scheduler.js",
+    "/.sdk/xtend/xtendrmt/rmt-app-view-projector.js",
+    "/.sdk/xtend/xtendrmt/rmt-scheduler-host.js",
+    "/.sdk/xtend/xtendrmt/rmt-action-effect-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-state-selector-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-dom-descriptor-renderer.js",
+    "/.sdk/xtend/xtendrmt/rmt-form-validation-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-animation-engine-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-surface-transition-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-event-routing-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-surface-resource-graph-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-app-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-kernel-scheduler.js",
+    "/.sdk/xtend/xtendrmt/rmt-scheduler-compat.js",
+    "/.sdk/xtend/xtendrmt/rmt-app-host-adapter.js",
+    "/.sdk/xtend/xtendrmt/rmt-form-validation-model-command-adapter.js",
+    "/.sdk/xtend/xtendrmt/rmt-form-validation-evaluator.js",
+    "/.sdk/xtend/xtendrmt/rmt-rich-text-adapter.js",
+    "/.sdk/xtend/xtendrmt/rmt-form-validation-view-projector.js",
+    "/.sdk/xtend/xtendrmt/rmt-dom-renderer.js",
+    "/.sdk/xtend/xtendrmt/rmt-kernel-orchestration-controller.js",
+    "/.sdk/xtend/xtendrmt/rmt-orchestration-controller.js",
+    "/.sdk/xtend/xtendrmt/rmt-runtime.esm.js",
+    "/.sdk/xtend/xtendrmt/rmt-resume-runtime.js",
+    "/.sdk/xtend/xtendrmt/rmt-resume-protocol.js",
+    "/.sdk/xtend/xtendrmt/rmt-resume-capture-adapter.js",
+    "/.sdk/xtend/xtendrmt/rmt-resume-host-adapter.js",
+    "/.sdk/xtend/xtendrmt/rmt-resume-command-adapter.js",
+    "/.sdk/xtend/xtendrmt/rmt-resume-command-controller.js",
+    "/.sdk/xtend/fabric/xtend-fabric.js"
+  ]
+}
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+{
+  "browser": "161.0.8219.4",
+  "mounts": 2,
+  "active": 1,
+  "detached": 0,
+  "sameCanvas": true,
+  "caches": [
+    {
+      "entries": 0,
+      "references": 0,
+      "loading": 0
+    },
+    {
+      "entries": 0,
+      "references": 0,
+      "loading": 0
+    },
+    {
+      "entries": 0,
+      "references": 0,
+      "loading": 0
+    }
+  ],
+  "samples": [
+    {
+      "id": "chair",
+      "quality": "Hoch",
+      "distance": 2,
+      "materials": [
+        "ChairFabric",
+        "ChairFrame",
+        "ChairGrip",
+        "ChairSteel"
+      ],
+      "pixels": 25311
+    },
+    {
+      "id": "chair",
+      "quality": "Hoch",
+      "distance": 12,
+      "materials": [
+        "ChairFabric",
+        "ChairFrame",
+        "ChairGrip",
+        "ChairSteel"
+      ],
+      "pixels": 849
+    },
+    {
+      "id": "chair",
+      "quality": "Hoch",
+      "distance": 36,
+      "materials": [
+        "ChairFabric",
+        "ChairFrame",
+        "ChairGrip",
+        "ChairSteel"
+      ],
+      "pixels": 102
+    },
+    {
+      "id": "chair",
+      "quality": "Sparsam",
+      "distance": 2,
+      "materials": [
+        "ChairFabric",
+        "ChairFrame",
+        "ChairGrip",
+        "ChairSteel"
+      ],
+      "pixels": 13719
+    },
+    {
+      "id": "chair",
+      "quality": "Sparsam",
+      "distance": 12,
+      "materials": [
+        "ChairFabric",
+        "ChairFrame",
+        "ChairGrip",
+        "ChairSteel"
+      ],
+      "pixels": 486
+    },
+    {
+      "id": "chair",
+      "quality": "Sparsam",
+      "distance": 36,
+      "materials": [
+        "ChairFabric",
+        "ChairFrame",
+        "ChairGrip",
+        "ChairSteel"
+      ],
+      "pixels": 70
+    },
+    {
+      "id": "bench",
+      "quality": "Hoch",
+      "distance": 2,
+      "materials": [
+        "BenchAlloy",
+        "BenchRail",
+        "BenchTrim",
+        "BenchVinyl"
+      ],
+      "pixels": 85218
+    },
+    {
+      "id": "bench",
+      "quality": "Hoch",
+      "distance": 12,
+      "materials": [
+        "BenchAlloy",
+        "BenchRail",
+        "BenchTrim",
+        "BenchVinyl"
+      ],
+      "pixels": 2650
+    },
+    {
+      "id": "bench",
+      "quality": "Hoch",
+      "distance": 36,
+      "materials": [
+        "BenchAlloy",
+        "BenchRail",
+        "BenchTrim",
+        "BenchVinyl"
+      ],
+      "pixels": 302
+    },
+    {
+      "id": "bench",
+      "quality": "Sparsam",
+      "distance": 2,
+      "materials": [
+        "BenchAlloy",
+        "BenchRail",
+        "BenchTrim",
+        "BenchVinyl"
+      ],
+      "pixels": 45498
+    },
+    {
+      "id": "bench",
+      "quality": "Sparsam",
+      "distance": 12,
+      "materials": [
+        "BenchAlloy",
+        "BenchRail",
+        "BenchTrim",
+        "BenchVinyl"
+      ],
+      "pixels": 1498
+    },
+    {
+      "id": "bench",
+      "quality": "Sparsam",
+      "distance": 36,
+      "materials": [
+        "BenchAlloy",
+        "BenchRail",
+        "BenchTrim",
+        "BenchVinyl"
+      ],
+      "pixels": 177
+    },
+    {
+      "id": "pump",
+      "quality": "Hoch",
+      "distance": 2,
+      "materials": [
+        "PumpCasting",
+        "PumpGuard",
+        "PumpIron",
+        "PumpMotor",
+        "PumpSteel"
+      ],
+      "pixels": 179269
+    },
+    {
+      "id": "pump",
+      "quality": "Hoch",
+      "distance": 12,
+      "materials": [
+        "PumpCasting",
+        "PumpGuard",
+        "PumpIron",
+        "PumpMotor",
+        "PumpSteel"
+      ],
+      "pixels": 4314
+    },
+    {
+      "id": "pump",
+      "quality": "Hoch",
+      "distance": 36,
+      "materials": [
+        "PumpCasting",
+        "PumpGuard",
+        "PumpIron",
+        "PumpMotor",
+        "PumpSteel"
+      ],
+      "pixels": 69
+    },
+    {
+      "id": "pump",
+      "quality": "Sparsam",
+      "distance": 2,
+      "materials": [
+        "PumpCasting",
+        "PumpGuard",
+        "PumpIron",
+        "PumpMotor",
+        "PumpSteel"
+      ],
+      "pixels": 96201
+    },
+    {
+      "id": "pump",
+      "quality": "Sparsam",
+      "distance": 12,
+      "materials": [
+        "PumpCasting",
+        "PumpGuard",
+        "PumpIron",
+        "PumpMotor",
+        "PumpSteel"
+      ],
+      "pixels": 2488
+    },
+    {
+      "id": "pump",
+      "quality": "Sparsam",
+      "distance": 36,
+      "materials": [
+        "PumpCasting",
+        "PumpGuard",
+        "PumpIron",
+        "PumpMotor",
+        "PumpSteel"
+      ],
+      "pixels": 177
+    }
+  ]
+}

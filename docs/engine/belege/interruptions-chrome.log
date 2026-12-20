@@ -1,0 +1,11 @@
+{
+  browser: 'Chromium 161.0.8219.4',
+  offline: false,
+  maps: [],
+  checks: [
+    'Katalogfehler und Klassiker',
+    'Dateiintegrität',
+    'Nur gewählte Karte geladen',
+    'GLB-Download beim Themenwechsel abgebrochen'
+  ]
+}

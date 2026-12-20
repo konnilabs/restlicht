@@ -1,0 +1,91 @@
+{
+  "stepMs": 50,
+  "key": "restlicht:best:office:2117:2",
+  "id": "office",
+  "runs": [
+    {
+      "display": "00:13,95",
+      "record": true,
+      "info": [
+        "––:––,––",
+        "00:13,95",
+        "0"
+      ],
+      "stored": "13950",
+      "commands": 280,
+      "entries": 1,
+      "writes": [
+        [
+          "restlicht:best:office:2117:2",
+          "13950"
+        ]
+      ],
+      "pose": {
+        "x": 17.483466933283275,
+        "z": 1.1897120938161403,
+        "yaw": -0.5168141517329345,
+        "pitch": -0.045,
+        "crouch": 0
+      }
+    },
+    {
+      "display": "00:16,10",
+      "record": false,
+      "info": [
+        "00:13,95",
+        "00:13,95",
+        "1"
+      ],
+      "stored": "13950",
+      "commands": 279,
+      "entries": 2,
+      "writes": [
+        [
+          "restlicht:best:office:2117:2",
+          "13950"
+        ]
+      ],
+      "pose": {
+        "x": 17.483466933283275,
+        "z": 1.1897120938161403,
+        "yaw": -0.5168141517329345,
+        "pitch": -0.045,
+        "crouch": 0
+      }
+    },
+    {
+      "display": "00:13,95",
+      "record": false,
+      "info": [
+        "00:13,95",
+        "00:13,95",
+        "0"
+      ],
+      "stored": "13950",
+      "commands": 280,
+      "entries": 3,
+      "writes": [
+        [
+          "restlicht:best:office:2117:2",
+          "13950"
+        ]
+      ],
+      "pose": {
+        "x": 17.483466933283275,
+        "z": 1.1897120938161403,
+        "yaw": -0.5168141517329345,
+        "pitch": -0.045,
+        "crouch": 0
+      }
+    }
+  ],
+  "system": {
+    "browser": "Chromium 161.0.8219.4",
+    "cpu": "Apple M4",
+    "os": "darwin 27.3.0 arm64",
+    "node": "v26.0.0",
+    "dpr": 1
+  },
+  "next": "airport",
+  "reload": true
+}

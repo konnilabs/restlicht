@@ -1,0 +1,79 @@
+diff --git a/tools/engine/graph.ts b/tools/engine/graph.ts
+index bbfa30e..2864ed0 100644
+--- a/tools/engine/graph.ts
++++ b/tools/engine/graph.ts
+@@ -83,3 +83,18 @@ export function graph(app: App): Plugin {
+     },
+   }
+ }
++
++/** Stateful modules own resources until pagehide. Do not retain instances across edits. */
++export function reloadSystems(): Plugin {
++  return {
++    name: 'reload-stateful-systems',
++    apply: 'serve',
++    handleHotUpdate({ file, server }) {
++      const path = normalizePath(relative(process.cwd(), file))
++      if (/^(engine|src|arcade)\/.*\.(ts|json)$/.test(path)) {
++        server.ws.send({ type: 'full-reload' })
++        return []
++      }
++    },
++  }
++}
+diff --git a/vite.arcade.config.ts b/vite.arcade.config.ts
+index 28ca538..f75a2b7 100644
+--- a/vite.arcade.config.ts
++++ b/vite.arcade.config.ts
+@@ -1,14 +1,14 @@
+ import { resolve } from 'node:path'
+ import { defineConfig } from 'vite'
+ import { aliases, provenance } from './tools/engine/provenance'
+-import { engineAlias, graph } from './tools/engine/graph'
++import { engineAlias, graph, reloadSystems } from './tools/engine/graph'
+ 
+ export default defineConfig(({ mode, command }) => {
+   const bare = mode === 'bare'
+   return {
+     root: resolve('arcade'),
+     publicDir: false,
+-    plugins: [...(!bare ? [provenance(true)] : []), graph(bare ? 'bare' : 'arcade')],
++    plugins: [reloadSystems(), ...(!bare ? [provenance(true)] : []), graph(bare ? 'bare' : 'arcade')],
+     resolve: {
+       dedupe: ['three'],
+       alias: [
+@@ -17,7 +17,6 @@ export default defineConfig(({ mode, command }) => {
+         ...(!bare ? aliases : []),
+       ],
+     },
+-    server: { hmr: false },
+     preview: { host: '127.0.0.1', port: bare ? 4175 : 4174, strictPort: true },
+     build: {
+       target: 'es2022',
+diff --git a/vite.config.ts b/vite.config.ts
+index 9a3fdc6..5686564 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -1,18 +1,18 @@
+ import { defineConfig } from 'vitest/config'
+ import { entries } from './sdk/xtend.mjs'
+ import { aliases, provenance } from './tools/engine/provenance'
+-import { engineAlias, graph } from './tools/engine/graph'
++import { engineAlias, graph, reloadSystems } from './tools/engine/graph'
+ 
+ export default defineConfig(({ command }) => ({
+   // Match browser ESM in Vitest, whose CommonJS shim otherwise activates UMD code.
+   define: process.env.VITEST ? { module: 'undefined' } : {},
+-  plugins: [provenance(), graph('restlicht')],
++  plugins: [reloadSystems(), provenance(), graph('restlicht')],
+   resolve: {
+     alias: [...aliases, engineAlias(command === 'build')],
+     dedupe: ['three'],
+   },
+-  optimizeDeps: { exclude: Object.keys(entries) },
+-  server: { hmr: false, watch: { ignored: ['**/.sdk/**'] } },
++  optimizeDeps: { entries: ['index.html'], exclude: Object.keys(entries) },
++  server: { watch: { ignored: ['**/.sdk/**'] } },
+   test: { include: ['{tests,src,sdk}/**/*.{test,spec}.ts'] },
+   build: {
+     target: 'es2022',

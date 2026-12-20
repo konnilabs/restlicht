@@ -1,0 +1,8 @@
+{
+  "extends":"./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false, "declaration": true, "emitDeclarationOnly": true,
+    "rootDir":"engine", "outDir":"dist-engine", "types":[], "allowJs":false
+  },
+  "include":["engine/**/*.ts"]
+}

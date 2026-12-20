@@ -1,0 +1,125 @@
+diff --git a/tests/engine-reference.test.ts b/tests/engine-reference.test.ts
+new file mode 100644
+index 0000000..ea67149
+--- /dev/null
++++ b/tests/engine-reference.test.ts
+@@ -0,0 +1,62 @@
++import { expect, it } from 'vitest'
++import { Game, IDLE, type Command } from '../src/sim'
++import { levels, pose } from '../src/levels'
++
++// Flat stretch, same movement parameters and score identity as the office.
++export const course = { ...levels[0], walls: [], obstacles: [], start: pose(0, 40), exit: pose(0, 0) }
++const walk = { ...IDLE, forward: 1 }
++
++it('4 s Karte, 3 s gehen, 10 s pausieren, 2 s gehen', () => {
++  let ms = 0
++  const g = new Game(course, null, () => ms)
++  g.toggleMap()
++  ms = 4000
++  g.step(walk)
++  expect(g.pose).toEqual(course.start)
++  g.toggleMap()
++  for (let n = 1; n <= 180; n++) g.step(walk, (ms = 4000 + n * 1000 / 60))
++  g.pause()
++  const before = { ...g.pose }
++  ms += 10000
++  g.step(walk)
++  expect(g.pose).toEqual(before)
++  g.resume()
++  for (let n = 1; n <= 120; n++) g.step(walk, (ms = 17000 + n * 1000 / 60))
++  expect([g.maps, g.elapsed]).toEqual([1, 9000])
++  expect(g.pose.z).toBeCloseTo(24.92, 1)
++})
++
++it('bewertet Gleichstand und langsameren Lauf ohne weiteren Schreibzugriff', () => {
++  let ms = 0
++  const writes: [string, string][] = []
++  const g = new Game({ ...course, start: pose(0, 1) }, {
++    getItem: () => writes.at(-1)?.[1] ?? null,
++    setItem: (key, value) => writes.push([key, value]),
++  }, () => ms)
++  for (const delay of [0, 0, 1000]) {
++    g.restart()
++    g.toggleMap()
++    ms += delay
++    g.toggleMap()
++    for (let i = 0; i < 80; i++) g.step(walk, (ms += 20))
++    expect(g.mode).toBe('result')
++    expect(g.elapsed).toBe(g.best! + delay)
++    expect(g.record).toBe(ms === 1600)
++    expect(writes).toEqual([['restlicht:best:office:' + course.seed + ':' + course.version, String(g.best)]])
++  }
++})
++
++export function trace(i: number): Command {
++  return { forward: +(i < 90), right: +(i >= 70 && i < 115), turn: +(i >= 25 && i < 40),
++    lookX: i === 3 ? 0.12 : 0, lookY: i === 3 ? -0.07 : 0, crouch: i >= 45 && i < 75 }
++}
++it('schützt Beschleunigung, Drehung, Blickdelta, Ducken und Dämpfung gegen doppelte Eingabe', () => {
++  function run(duplicate: boolean) {
++    let ms = 0
++    const g = new Game(course, null, () => ms)
++    for (let i = 0; i <= 150; i++) g.step(trace(duplicate && i === 4 ? 3 : i), (ms = i * 1000 / 60))
++    return g.pose
++  }
++  expect(run(false)).toMatchObject({ yaw: expect.closeTo(-0.6825, 6), pitch: 0.07, crouch: 0 })
++  expect(run(true)).not.toEqual(run(false))
++})
+diff --git a/tools/engine/smoke.mjs b/tools/engine/smoke.mjs
+new file mode 100644
+index 0000000..d0110d8
+--- /dev/null
++++ b/tools/engine/smoke.mjs
+@@ -0,0 +1,51 @@
++import assert from 'node:assert/strict'
++import { chromium } from 'playwright'
++const b = await chromium.launch({channel:'chromium',args:['--enable-gpu',...(process.platform==='darwin'?['--use-angle=metal']:[])]})
++try {
++ const p=await b.newPage({viewport:{width:960,height:600},serviceWorkers:'block'})
++ p.setDefaultTimeout(15000)
++ const errors=[]
++ p.on('pageerror', e=>errors.push(e.message))
++ await p.addInitScript(()=>{
++   window.restlichtFrame=s=>{window.last=s}
++ })
++ await p.goto(process.env.GAME_URL || 'http://127.0.0.1:5412/')
++ const click=a=>p.locator('[data-act="'+a+'"]').first().click()
++ const screen=s=>p.waitForSelector('#ui[data-screen="'+s+'"]')
++ await click('classics')
++ await click('level0')
++ await screen('play')
++ await p.waitForFunction(()=>window.last)
++ const start=await p.evaluate(()=>{window.canvas=document.querySelector('#world');return window.last.pose})
++ await p.keyboard.press('m')
++ await screen('map')
++ await p.keyboard.press('5')
++ await screen('play')
++ await click('map')
++ await screen('map')
++ await p.keyboard.press('Escape')
++ await screen('pause')
++ await click('resume')
++ await screen('map')
++ await click('map')
++ await screen('play')
++ await p.keyboard.down('w')
++ await p.waitForFunction(p=>Math.hypot(last.pose.x-p.x,last.pose.z-p.z)>.15,start)
++ await p.keyboard.up('w')
++ await click('pause')
++ await screen('pause')
++ const n=await p.evaluate(()=>last.stats.frame)
++ await click('retry')
++ await p.waitForFunction(n=>last.stats.frame>n,n)
++ await screen('play')
++ assert.deepEqual(await p.evaluate(()=>last.pose), start)
++ assert.ok(await p.evaluate(()=>canvas===document.querySelector('#world')))
++ assert.deepEqual(errors,[])
++ console.log('Start, M, 5, HUD, Escape, XTend resume, Bewegung, Pause, Neustart, Canvas OK')
++ if(process.argv.includes('--tap')){
++   await p.evaluate(()=>{for(const type of ['keydown','keyup']) window.dispatchEvent(new KeyboardEvent(type,{code:'KeyW'}))})
++   await p.waitForFunction(n=>last.stats.frame>n+10,await p.evaluate(()=>last.stats.frame))
++   assert.notDeepEqual(await p.evaluate(()=>last.pose),start,'Kurzer Tastendruck zwischen Frames verloren')
++   console.log('Kurzer Tastendruck OK')
++ }
++} finally {await b.close()}

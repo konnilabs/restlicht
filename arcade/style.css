@@ -1,0 +1,12 @@
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 60% 0, #26366c, transparent 65%),
+              radial-gradient(ellipse at 0% 90%, #242049, transparent 60%), #070e21;
+}
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100dvh;
+  touch-action: none;
+  cursor: crosshair;
+}

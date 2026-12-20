@@ -1,0 +1,1005 @@
+{
+  "quality": "Sparsam",
+  "warmup": [
+    "office-01",
+    "airport-01",
+    "office-01"
+  ],
+  "samples": [
+    {
+      "n": 0,
+      "id": "office-01",
+      "app": {
+        "subscriptions": 1,
+        "publications": 17,
+        "frames": 1
+      },
+      "geometries": 94,
+      "textures": 18,
+      "models": {
+        "entries": 20,
+        "references": 20,
+        "loading": 0
+      },
+      "pending": 1,
+      "sources": 3,
+      "sameCanvas": true,
+      "globalCount": 51,
+      "listeners": {
+        "window": [
+          "__playwright_global_listeners_check__",
+          "blur",
+          "capture/auxclick",
+          "capture/click",
+          "capture/contextmenu",
+          "capture/dblclick",
+          "capture/keydown",
+          "capture/mousedown",
+          "capture/mousemove",
+          "capture/mouseup",
+          "capture/pointerdown",
+          "capture/pointerup",
+          "capture/touchcancel",
+          "capture/touchend",
+          "capture/touchstart",
+          "keydown",
+          "keyup",
+          "mousemove",
+          "pagehide",
+          "resize",
+          "resize"
+        ],
+        "document": [
+          "pointerlockchange",
+          "pointerlockerror",
+          "visibilitychange"
+        ],
+        "canvas": [
+          "lostpointercapture",
+          "pointercancel",
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "webglcontextcreationerror",
+          "webglcontextlost",
+          "webglcontextrestored"
+        ],
+        "ui": [
+          "click",
+          "input",
+          "pointerdown"
+        ]
+      }
+    },
+    {
+      "n": 1,
+      "id": "airport-01",
+      "app": {
+        "subscriptions": 1,
+        "publications": 35,
+        "frames": 1
+      },
+      "geometries": 70,
+      "textures": 29,
+      "models": {
+        "entries": 16,
+        "references": 16,
+        "loading": 0
+      },
+      "pending": 1,
+      "sources": 3,
+      "sameCanvas": true,
+      "globalCount": 51,
+      "listeners": {
+        "window": [
+          "__playwright_global_listeners_check__",
+          "blur",
+          "capture/auxclick",
+          "capture/click",
+          "capture/contextmenu",
+          "capture/dblclick",
+          "capture/keydown",
+          "capture/mousedown",
+          "capture/mousemove",
+          "capture/mouseup",
+          "capture/pointerdown",
+          "capture/pointerup",
+          "capture/touchcancel",
+          "capture/touchend",
+          "capture/touchstart",
+          "keydown",
+          "keyup",
+          "mousemove",
+          "pagehide",
+          "resize",
+          "resize"
+        ],
+        "document": [
+          "pointerlockchange",
+          "pointerlockerror",
+          "visibilitychange"
+        ],
+        "canvas": [
+          "lostpointercapture",
+          "pointercancel",
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "webglcontextcreationerror",
+          "webglcontextlost",
+          "webglcontextrestored"
+        ],
+        "ui": [
+          "click",
+          "input",
+          "pointerdown"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "id": "office-01",
+      "app": {
+        "subscriptions": 1,
+        "publications": 54,
+        "frames": 1
+      },
+      "geometries": 94,
+      "textures": 18,
+      "models": {
+        "entries": 20,
+        "references": 20,
+        "loading": 0
+      },
+      "pending": 1,
+      "sources": 3,
+      "sameCanvas": true,
+      "globalCount": 51,
+      "listeners": {
+        "window": [
+          "__playwright_global_listeners_check__",
+          "blur",
+          "capture/auxclick",
+          "capture/click",
+          "capture/contextmenu",
+          "capture/dblclick",
+          "capture/keydown",
+          "capture/mousedown",
+          "capture/mousemove",
+          "capture/mouseup",
+          "capture/pointerdown",
+          "capture/pointerup",
+          "capture/touchcancel",
+          "capture/touchend",
+          "capture/touchstart",
+          "keydown",
+          "keyup",
+          "mousemove",
+          "pagehide",
+          "resize",
+          "resize"
+        ],
+        "document": [
+          "pointerlockchange",
+          "pointerlockerror",
+          "visibilitychange"
+        ],
+        "canvas": [
+          "lostpointercapture",
+          "pointercancel",
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "webglcontextcreationerror",
+          "webglcontextlost",
+          "webglcontextrestored"
+        ],
+        "ui": [
+          "click",
+          "input",
+          "pointerdown"
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "id": "airport-01",
+      "app": {
+        "subscriptions": 1,
+        "publications": 74,
+        "frames": 1
+      },
+      "geometries": 70,
+      "textures": 29,
+      "models": {
+        "entries": 16,
+        "references": 16,
+        "loading": 0
+      },
+      "pending": 1,
+      "sources": 3,
+      "sameCanvas": true,
+      "globalCount": 51,
+      "listeners": {
+        "window": [
+          "__playwright_global_listeners_check__",
+          "blur",
+          "capture/auxclick",
+          "capture/click",
+          "capture/contextmenu",
+          "capture/dblclick",
+          "capture/keydown",
+          "capture/mousedown",
+          "capture/mousemove",
+          "capture/mouseup",
+          "capture/pointerdown",
+          "capture/pointerup",
+          "capture/touchcancel",
+          "capture/touchend",
+          "capture/touchstart",
+          "keydown",
+          "keyup",
+          "mousemove",
+          "pagehide",
+          "resize",
+          "resize"
+        ],
+        "document": [
+          "pointerlockchange",
+          "pointerlockerror",
+          "visibilitychange"
+        ],
+        "canvas": [
+          "lostpointercapture",
+          "pointercancel",
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "webglcontextcreationerror",
+          "webglcontextlost",
+          "webglcontextrestored"
+        ],
+        "ui": [
+          "click",
+          "input",
+          "pointerdown"
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "id": "office-01",
+      "app": {
+        "subscriptions": 1,
+        "publications": 93,
+        "frames": 1
+      },
+      "geometries": 94,
+      "textures": 18,
+      "models": {
+        "entries": 20,
+        "references": 20,
+        "loading": 0
+      },
+      "pending": 1,
+      "sources": 3,
+      "sameCanvas": true,
+      "globalCount": 51,
+      "listeners": {
+        "window": [
+          "__playwright_global_listeners_check__",
+          "blur",
+          "capture/auxclick",
+          "capture/click",
+          "capture/contextmenu",
+          "capture/dblclick",
+          "capture/keydown",
+          "capture/mousedown",
+          "capture/mousemove",
+          "capture/mouseup",
+          "capture/pointerdown",
+          "capture/pointerup",
+          "capture/touchcancel",
+          "capture/touchend",
+          "capture/touchstart",
+          "keydown",
+          "keyup",
+          "mousemove",
+          "pagehide",
+          "resize",
+          "resize"
+        ],
+        "document": [
+          "pointerlockchange",
+          "pointerlockerror",
+          "visibilitychange"
+        ],
+        "canvas": [
+          "lostpointercapture",
+          "pointercancel",
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "webglcontextcreationerror",
+          "webglcontextlost",
+          "webglcontextrestored"
+        ],
+        "ui": [
+          "click",
+          "input",
+          "pointerdown"
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "id": "airport-01",
+      "app": {
+        "subscriptions": 1,
+        "publications": 113,
+        "frames": 1
+      },
+      "geometries": 70,
+      "textures": 29,
+      "models": {
+        "entries": 16,
+        "references": 16,
+        "loading": 0
+      },
+      "pending": 1,
+      "sources": 3,
+      "sameCanvas": true,
+      "globalCount": 51,
+      "listeners": {
+        "window": [
+          "__playwright_global_listeners_check__",
+          "blur",
+          "capture/auxclick",
+          "capture/click",
+          "capture/contextmenu",
+          "capture/dblclick",
+          "capture/keydown",
+          "capture/mousedown",
+          "capture/mousemove",
+          "capture/mouseup",
+          "capture/pointerdown",
+          "capture/pointerup",
+          "capture/touchcancel",
+          "capture/touchend",
+          "capture/touchstart",
+          "keydown",
+          "keyup",
+          "mousemove",
+          "pagehide",
+          "resize",
+          "resize"
+        ],
+        "document": [
+          "pointerlockchange",
+          "pointerlockerror",
+          "visibilitychange"
+        ],
+        "canvas": [
+          "lostpointercapture",
+          "pointercancel",
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "webglcontextcreationerror",
+          "webglcontextlost",
+          "webglcontextrestored"
+        ],
+        "ui": [
+          "click",
+          "input",
+          "pointerdown"
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "id": "office-01",
+      "app": {
+        "subscriptions": 1,
+        "publications": 131,
+        "frames": 1
+      },
+      "geometries": 94,
+      "textures": 18,
+      "models": {
+        "entries": 20,
+        "references": 20,
+        "loading": 0
+      },
+      "pending": 1,
+      "sources": 3,
+      "sameCanvas": true,
+      "globalCount": 51,
+      "listeners": {
+        "window": [
+          "__playwright_global_listeners_check__",
+          "blur",
+          "capture/auxclick",
+          "capture/click",
+          "capture/contextmenu",
+          "capture/dblclick",
+          "capture/keydown",
+          "capture/mousedown",
+          "capture/mousemove",
+          "capture/mouseup",
+          "capture/pointerdown",
+          "capture/pointerup",
+          "capture/touchcancel",
+          "capture/touchend",
+          "capture/touchstart",
+          "keydown",
+          "keyup",
+          "mousemove",
+          "pagehide",
+          "resize",
+          "resize"
+        ],
+        "document": [
+          "pointerlockchange",
+          "pointerlockerror",
+          "visibilitychange"
+        ],
+        "canvas": [
+          "lostpointercapture",
+          "pointercancel",
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "webglcontextcreationerror",
+          "webglcontextlost",
+          "webglcontextrestored"
+        ],
+        "ui": [
+          "click",
+          "input",
+          "pointerdown"
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "id": "airport-01",
+      "app": {
+        "subscriptions": 1,
+        "publications": 151,
+        "frames": 1
+      },
+      "geometries": 70,
+      "textures": 29,
+      "models": {
+        "entries": 16,
+        "references": 16,
+        "loading": 0
+      },
+      "pending": 1,
+      "sources": 3,
+      "sameCanvas": true,
+      "globalCount": 51,
+      "listeners": {
+        "window": [
+          "__playwright_global_listeners_check__",
+          "blur",
+          "capture/auxclick",
+          "capture/click",
+          "capture/contextmenu",
+          "capture/dblclick",
+          "capture/keydown",
+          "capture/mousedown",
+          "capture/mousemove",
+          "capture/mouseup",
+          "capture/pointerdown",
+          "capture/pointerup",
+          "capture/touchcancel",
+          "capture/touchend",
+          "capture/touchstart",
+          "keydown",
+          "keyup",
+          "mousemove",
+          "pagehide",
+          "resize",
+          "resize"
+        ],
+        "document": [
+          "pointerlockchange",
+          "pointerlockerror",
+          "visibilitychange"
+        ],
+        "canvas": [
+          "lostpointercapture",
+          "pointercancel",
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "webglcontextcreationerror",
+          "webglcontextlost",
+          "webglcontextrestored"
+        ],
+        "ui": [
+          "click",
+          "input",
+          "pointerdown"
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "id": "office-01",
+      "app": {
+        "subscriptions": 1,
+        "publications": 170,
+        "frames": 1
+      },
+      "geometries": 94,
+      "textures": 18,
+      "models": {
+        "entries": 20,
+        "references": 20,
+        "loading": 0
+      },
+      "pending": 1,
+      "sources": 3,
+      "sameCanvas": true,
+      "globalCount": 51,
+      "listeners": {
+        "window": [
+          "__playwright_global_listeners_check__",
+          "blur",
+          "capture/auxclick",
+          "capture/click",
+          "capture/contextmenu",
+          "capture/dblclick",
+          "capture/keydown",
+          "capture/mousedown",
+          "capture/mousemove",
+          "capture/mouseup",
+          "capture/pointerdown",
+          "capture/pointerup",
+          "capture/touchcancel",
+          "capture/touchend",
+          "capture/touchstart",
+          "keydown",
+          "keyup",
+          "mousemove",
+          "pagehide",
+          "resize",
+          "resize"
+        ],
+        "document": [
+          "pointerlockchange",
+          "pointerlockerror",
+          "visibilitychange"
+        ],
+        "canvas": [
+          "lostpointercapture",
+          "pointercancel",
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "webglcontextcreationerror",
+          "webglcontextlost",
+          "webglcontextrestored"
+        ],
+        "ui": [
+          "click",
+          "input",
+          "pointerdown"
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "id": "airport-01",
+      "app": {
+        "subscriptions": 1,
+        "publications": 189,
+        "frames": 1
+      },
+      "geometries": 70,
+      "textures": 29,
+      "models": {
+        "entries": 16,
+        "references": 16,
+        "loading": 0
+      },
+      "pending": 1,
+      "sources": 3,
+      "sameCanvas": true,
+      "globalCount": 51,
+      "listeners": {
+        "window": [
+          "__playwright_global_listeners_check__",
+          "blur",
+          "capture/auxclick",
+          "capture/click",
+          "capture/contextmenu",
+          "capture/dblclick",
+          "capture/keydown",
+          "capture/mousedown",
+          "capture/mousemove",
+          "capture/mouseup",
+          "capture/pointerdown",
+          "capture/pointerup",
+          "capture/touchcancel",
+          "capture/touchend",
+          "capture/touchstart",
+          "keydown",
+          "keyup",
+          "mousemove",
+          "pagehide",
+          "resize",
+          "resize"
+        ],
+        "document": [
+          "pointerlockchange",
+          "pointerlockerror",
+          "visibilitychange"
+        ],
+        "canvas": [
+          "lostpointercapture",
+          "pointercancel",
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "webglcontextcreationerror",
+          "webglcontextlost",
+          "webglcontextrestored"
+        ],
+        "ui": [
+          "click",
+          "input",
+          "pointerdown"
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "id": "office-01",
+      "app": {
+        "subscriptions": 1,
+        "publications": 208,
+        "frames": 1
+      },
+      "geometries": 94,
+      "textures": 18,
+      "models": {
+        "entries": 20,
+        "references": 20,
+        "loading": 0
+      },
+      "pending": 1,
+      "sources": 3,
+      "sameCanvas": true,
+      "globalCount": 51,
+      "listeners": {
+        "window": [
+          "__playwright_global_listeners_check__",
+          "blur",
+          "capture/auxclick",
+          "capture/click",
+          "capture/contextmenu",
+          "capture/dblclick",
+          "capture/keydown",
+          "capture/mousedown",
+          "capture/mousemove",
+          "capture/mouseup",
+          "capture/pointerdown",
+          "capture/pointerup",
+          "capture/touchcancel",
+          "capture/touchend",
+          "capture/touchstart",
+          "keydown",
+          "keyup",
+          "mousemove",
+          "pagehide",
+          "resize",
+          "resize"
+        ],
+        "document": [
+          "pointerlockchange",
+          "pointerlockerror",
+          "visibilitychange"
+        ],
+        "canvas": [
+          "lostpointercapture",
+          "pointercancel",
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "webglcontextcreationerror",
+          "webglcontextlost",
+          "webglcontextrestored"
+        ],
+        "ui": [
+          "click",
+          "input",
+          "pointerdown"
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "id": "airport-01",
+      "app": {
+        "subscriptions": 1,
+        "publications": 227,
+        "frames": 1
+      },
+      "geometries": 70,
+      "textures": 29,
+      "models": {
+        "entries": 16,
+        "references": 16,
+        "loading": 0
+      },
+      "pending": 1,
+      "sources": 3,
+      "sameCanvas": true,
+      "globalCount": 51,
+      "listeners": {
+        "window": [
+          "__playwright_global_listeners_check__",
+          "blur",
+          "capture/auxclick",
+          "capture/click",
+          "capture/contextmenu",
+          "capture/dblclick",
+          "capture/keydown",
+          "capture/mousedown",
+          "capture/mousemove",
+          "capture/mouseup",
+          "capture/pointerdown",
+          "capture/pointerup",
+          "capture/touchcancel",
+          "capture/touchend",
+          "capture/touchstart",
+          "keydown",
+          "keyup",
+          "mousemove",
+          "pagehide",
+          "resize",
+          "resize"
+        ],
+        "document": [
+          "pointerlockchange",
+          "pointerlockerror",
+          "visibilitychange"
+        ],
+        "canvas": [
+          "lostpointercapture",
+          "pointercancel",
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "webglcontextcreationerror",
+          "webglcontextlost",
+          "webglcontextrestored"
+        ],
+        "ui": [
+          "click",
+          "input",
+          "pointerdown"
+        ]
+      }
+    },
+    {
+      "n": 12,
+      "id": "office-01",
+      "app": {
+        "subscriptions": 1,
+        "publications": 245,
+        "frames": 1
+      },
+      "geometries": 94,
+      "textures": 18,
+      "models": {
+        "entries": 20,
+        "references": 20,
+        "loading": 0
+      },
+      "pending": 1,
+      "sources": 3,
+      "sameCanvas": true,
+      "globalCount": 51,
+      "listeners": {
+        "window": [
+          "__playwright_global_listeners_check__",
+          "blur",
+          "capture/auxclick",
+          "capture/click",
+          "capture/contextmenu",
+          "capture/dblclick",
+          "capture/keydown",
+          "capture/mousedown",
+          "capture/mousemove",
+          "capture/mouseup",
+          "capture/pointerdown",
+          "capture/pointerup",
+          "capture/touchcancel",
+          "capture/touchend",
+          "capture/touchstart",
+          "keydown",
+          "keyup",
+          "mousemove",
+          "pagehide",
+          "resize",
+          "resize"
+        ],
+        "document": [
+          "pointerlockchange",
+          "pointerlockerror",
+          "visibilitychange"
+        ],
+        "canvas": [
+          "lostpointercapture",
+          "pointercancel",
+          "pointerdown",
+          "pointermove",
+          "pointerup",
+          "webglcontextcreationerror",
+          "webglcontextlost",
+          "webglcontextrestored"
+        ],
+        "ui": [
+          "click",
+          "input",
+          "pointerdown"
+        ]
+      }
+    }
+  ],
+  "failures": [],
+  "system": {
+    "browser": "Chromium 161.0.8219.4",
+    "cpu": "Apple M4",
+    "os": "darwin 27.3.0 arm64",
+    "node": "v26.0.0",
+    "dpr": 1
+  },
+  "blank": {
+    "window": [
+      "__playwright_global_listeners_check__",
+      "capture/auxclick",
+      "capture/click",
+      "capture/contextmenu",
+      "capture/dblclick",
+      "capture/mousedown",
+      "capture/mousemove",
+      "capture/mouseup",
+      "capture/pointerdown",
+      "capture/pointerup",
+      "capture/touchcancel",
+      "capture/touchend",
+      "capture/touchstart"
+    ],
+    "document": [],
+    "canvas": [],
+    "ui": []
+  },
+  "before": {
+    "window": [
+      "__playwright_global_listeners_check__",
+      "blur",
+      "capture/auxclick",
+      "capture/click",
+      "capture/contextmenu",
+      "capture/dblclick",
+      "capture/keydown",
+      "capture/mousedown",
+      "capture/mousemove",
+      "capture/mouseup",
+      "capture/pointerdown",
+      "capture/pointerup",
+      "capture/touchcancel",
+      "capture/touchend",
+      "capture/touchstart",
+      "keydown",
+      "keyup",
+      "mousemove",
+      "pagehide",
+      "resize"
+    ],
+    "document": [
+      "pointerlockchange",
+      "pointerlockerror",
+      "visibilitychange"
+    ],
+    "canvas": [
+      "lostpointercapture",
+      "pointercancel",
+      "pointerdown",
+      "pointermove",
+      "pointerup"
+    ],
+    "ui": [
+      "click",
+      "input",
+      "pointerdown"
+    ]
+  },
+  "retry": {
+    "pending": 1,
+    "sources": 3,
+    "closed": [],
+    "sameCanvas": true,
+    "app": {
+      "subscriptions": 1,
+      "publications": 249,
+      "frames": 1
+    },
+    "models": {
+      "entries": 20,
+      "references": 20,
+      "loading": 0
+    }
+  },
+  "after1": {
+    "pending": 0,
+    "sources": 0,
+    "closed": [
+      {
+        "subscriptions": 0,
+        "publications": 252,
+        "frames": 0
+      }
+    ],
+    "sameCanvas": true,
+    "listeners": {
+      "window": [
+        "__playwright_global_listeners_check__",
+        "capture/auxclick",
+        "capture/click",
+        "capture/contextmenu",
+        "capture/dblclick",
+        "capture/mousedown",
+        "capture/mousemove",
+        "capture/mouseup",
+        "capture/pointerdown",
+        "capture/pointerup",
+        "capture/touchcancel",
+        "capture/touchend",
+        "capture/touchstart"
+      ],
+      "document": [],
+      "canvas": [],
+      "ui": []
+    }
+  },
+  "after2": {
+    "pending": 0,
+    "sources": 0,
+    "closed": [
+      {
+        "subscriptions": 0,
+        "publications": 252,
+        "frames": 0
+      }
+    ],
+    "sameCanvas": true,
+    "listeners": {
+      "window": [
+        "__playwright_global_listeners_check__",
+        "capture/auxclick",
+        "capture/click",
+        "capture/contextmenu",
+        "capture/dblclick",
+        "capture/mousedown",
+        "capture/mousemove",
+        "capture/mouseup",
+        "capture/pointerdown",
+        "capture/pointerup",
+        "capture/touchcancel",
+        "capture/touchend",
+        "capture/touchstart"
+      ],
+      "document": [],
+      "canvas": [],
+      "ui": []
+    }
+  },
+  "errors": []
+}

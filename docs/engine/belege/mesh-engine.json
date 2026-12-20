@@ -1,0 +1,248 @@
+{
+  "browser": "161.0.8219.4",
+  "mounts": 2,
+  "active": 1,
+  "detached": 0,
+  "sameCanvas": true,
+  "caches": [
+    {
+      "entries": 0,
+      "references": 0,
+      "loading": 0
+    },
+    {
+      "entries": 0,
+      "references": 0,
+      "loading": 0
+    },
+    {
+      "entries": 0,
+      "references": 0,
+      "loading": 0
+    }
+  ],
+  "samples": [
+    {
+      "id": "chair",
+      "quality": "Hoch",
+      "distance": 2,
+      "materials": [
+        "ChairFabric",
+        "ChairFrame",
+        "ChairGrip",
+        "ChairSteel"
+      ],
+      "pixels": 25311
+    },
+    {
+      "id": "chair",
+      "quality": "Hoch",
+      "distance": 12,
+      "materials": [
+        "ChairFabric",
+        "ChairFrame",
+        "ChairGrip",
+        "ChairSteel"
+      ],
+      "pixels": 849
+    },
+    {
+      "id": "chair",
+      "quality": "Hoch",
+      "distance": 36,
+      "materials": [
+        "ChairFabric",
+        "ChairFrame",
+        "ChairGrip",
+        "ChairSteel"
+      ],
+      "pixels": 102
+    },
+    {
+      "id": "chair",
+      "quality": "Sparsam",
+      "distance": 2,
+      "materials": [
+        "ChairFabric",
+        "ChairFrame",
+        "ChairGrip",
+        "ChairSteel"
+      ],
+      "pixels": 13719
+    },
+    {
+      "id": "chair",
+      "quality": "Sparsam",
+      "distance": 12,
+      "materials": [
+        "ChairFabric",
+        "ChairFrame",
+        "ChairGrip",
+        "ChairSteel"
+      ],
+      "pixels": 486
+    },
+    {
+      "id": "chair",
+      "quality": "Sparsam",
+      "distance": 36,
+      "materials": [
+        "ChairFabric",
+        "ChairFrame",
+        "ChairGrip",
+        "ChairSteel"
+      ],
+      "pixels": 70
+    },
+    {
+      "id": "bench",
+      "quality": "Hoch",
+      "distance": 2,
+      "materials": [
+        "BenchAlloy",
+        "BenchRail",
+        "BenchTrim",
+        "BenchVinyl"
+      ],
+      "pixels": 85218
+    },
+    {
+      "id": "bench",
+      "quality": "Hoch",
+      "distance": 12,
+      "materials": [
+        "BenchAlloy",
+        "BenchRail",
+        "BenchTrim",
+        "BenchVinyl"
+      ],
+      "pixels": 2650
+    },
+    {
+      "id": "bench",
+      "quality": "Hoch",
+      "distance": 36,
+      "materials": [
+        "BenchAlloy",
+        "BenchRail",
+        "BenchTrim",
+        "BenchVinyl"
+      ],
+      "pixels": 302
+    },
+    {
+      "id": "bench",
+      "quality": "Sparsam",
+      "distance": 2,
+      "materials": [
+        "BenchAlloy",
+        "BenchRail",
+        "BenchTrim",
+        "BenchVinyl"
+      ],
+      "pixels": 45498
+    },
+    {
+      "id": "bench",
+      "quality": "Sparsam",
+      "distance": 12,
+      "materials": [
+        "BenchAlloy",
+        "BenchRail",
+        "BenchTrim",
+        "BenchVinyl"
+      ],
+      "pixels": 1498
+    },
+    {
+      "id": "bench",
+      "quality": "Sparsam",
+      "distance": 36,
+      "materials": [
+        "BenchAlloy",
+        "BenchRail",
+        "BenchTrim",
+        "BenchVinyl"
+      ],
+      "pixels": 177
+    },
+    {
+      "id": "pump",
+      "quality": "Hoch",
+      "distance": 2,
+      "materials": [
+        "PumpCasting",
+        "PumpGuard",
+        "PumpIron",
+        "PumpMotor",
+        "PumpSteel"
+      ],
+      "pixels": 179269
+    },
+    {
+      "id": "pump",
+      "quality": "Hoch",
+      "distance": 12,
+      "materials": [
+        "PumpCasting",
+        "PumpGuard",
+        "PumpIron",
+        "PumpMotor",
+        "PumpSteel"
+      ],
+      "pixels": 4314
+    },
+    {
+      "id": "pump",
+      "quality": "Hoch",
+      "distance": 36,
+      "materials": [
+        "PumpCasting",
+        "PumpGuard",
+        "PumpIron",
+        "PumpMotor",
+        "PumpSteel"
+      ],
+      "pixels": 69
+    },
+    {
+      "id": "pump",
+      "quality": "Sparsam",
+      "distance": 2,
+      "materials": [
+        "PumpCasting",
+        "PumpGuard",
+        "PumpIron",
+        "PumpMotor",
+        "PumpSteel"
+      ],
+      "pixels": 96201
+    },
+    {
+      "id": "pump",
+      "quality": "Sparsam",
+      "distance": 12,
+      "materials": [
+        "PumpCasting",
+        "PumpGuard",
+        "PumpIron",
+        "PumpMotor",
+        "PumpSteel"
+      ],
+      "pixels": 2488
+    },
+    {
+      "id": "pump",
+      "quality": "Sparsam",
+      "distance": 36,
+      "materials": [
+        "PumpCasting",
+        "PumpGuard",
+        "PumpIron",
+        "PumpMotor",
+        "PumpSteel"
+      ],
+      "pixels": 177
+    }
+  ]
+}

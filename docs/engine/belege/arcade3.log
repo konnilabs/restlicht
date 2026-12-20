@@ -1,0 +1,6 @@
+
+> restlicht@1.0.0 test:arcade
+> node tools/arcade-browser.mjs
+
+{"dir":"dist-arcade","browser":"161.0.8219.4","start":{"marble":{"x":533,"y":337,"pixels":888},"crystal":{"x":739,"y":336,"pixels":885}},"point":{"marble":{"x":700,"y":337,"pixels":890},"crystal":{"x":0,"y":0,"pixels":0}},"mobile":{"marble":{"x":191,"y":408,"pixels":325},"crystal":{"x":194,"y":309,"pixels":311}},"touch":{"marble":{"x":190,"y":326,"pixels":327},"crystal":{"x":0,"y":0,"pixels":0}},"framesAfterDispose":0}
+{"dir":"dist-arcade-bare","browser":"161.0.8219.4","start":{"marble":{"x":533,"y":337,"pixels":888},"crystal":{"x":739,"y":337,"pixels":814}},"point":{"marble":{"x":722,"y":337,"pixels":886},"crystal":{"x":0,"y":0,"pixels":0}},"mobile":{"marble":{"x":191,"y":408,"pixels":325},"crystal":{"x":194,"y":309,"pixels":308}},"touch":{"marble":{"x":190,"y":309,"pixels":324},"crystal":{"x":0,"y":0,"pixels":0}},"framesAfterDispose":0}

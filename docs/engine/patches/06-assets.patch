@@ -1,0 +1,987 @@
+diff --git a/engine/assets/index.ts b/engine/assets/index.ts
+new file mode 100644
+index 0000000..3eadb83
+--- /dev/null
++++ b/engine/assets/index.ts
+@@ -0,0 +1,96 @@
++/** Metadata and decoding belong to the consumer. Keys are stable within this manifest. */
++export type Manifest<Id extends string, Descriptor> = Readonly<Record<Id, Descriptor>>
++export type Decoder<Id extends string, Descriptor, Value> =
++  (descriptor: Descriptor, signal: AbortSignal, id: Id) => Promise<Value>
++
++export interface Lease<Value> {
++  readonly ready: Promise<Value>
++  dispose(): void
++}
++
++interface Entry<Value> {
++  controller: AbortController
++  references: number
++  ready: Promise<Value>
++  resident?: { value: Value }
++}
++
++/**
++ * One pool per application. A lease belongs to one consumer, never to a URL.
++ * Identity checks distinguish a late completion from a retry of the same ID.
++ */
++export class AssetPool<Id extends string, Descriptor, Value> {
++  private entries = new Map<Id, Entry<Value>>()
++  private closed = false
++
++  constructor(
++    private readonly manifest: Manifest<Id, Descriptor>,
++    private readonly decode: Decoder<Id, Descriptor, Value>,
++    private readonly destroy: (value: Value) => void
++  ) {}
++
++  private load(id: Id) {
++    if (!Object.hasOwn(this.manifest, id)) throw Error('Unknown asset ID: ' + id)
++    const controller = new AbortController()
++    const entry: Entry<Value> = {
++      controller,
++      references: 0,
++      ready: Promise.resolve().then(async () => {
++        controller.signal.throwIfAborted()
++        const value = await this.decode(this.manifest[id], controller.signal, id)
++        if (this.entries.get(id) !== entry) {
++          this.destroy(value)
++          throw Error('Asset released while loading: ' + id)
++        }
++        entry.resident = { value }
++        return value
++      }).catch((error: unknown) => {
++        if (this.entries.get(id) === entry) this.entries.delete(id)
++        throw error
++      }),
++    }
++    this.entries.set(id, entry)
++    return entry
++  }
++
++  acquire(id: Id): Lease<Value> {
++    if (this.closed) throw Error('Asset pool is closed')
++    const entry = this.entries.get(id) ?? this.load(id)
++    entry.references++
++    let released = false
++    return {
++      ready: entry.ready.then((value) => {
++        if (released) throw Error('Asset lease released: ' + id)
++        return value
++      }),
++      dispose: () => {
++        if (released) return
++        released = true
++        if (--entry.references !== 0 || this.entries.get(id) !== entry) return
++        this.entries.delete(id)
++        if (entry.resident) this.destroy(entry.resident.value)
++        else entry.controller.abort()
++      },
++    }
++  }
++
++  stats() {
++    let references = 0, loading = 0
++    for (const entry of this.entries.values()) {
++      references += entry.references
++      if (!entry.resident) loading++
++    }
++    return { entries: this.entries.size, references, loading }
++  }
++
++  /** Close admission and cancel outstanding decodes. Live values are still owned by their leases. */
++  dispose() {
++    if (this.closed) return
++    this.closed = true
++    for (const [id, entry] of this.entries) {
++      if (entry.resident) continue
++      this.entries.delete(id)
++      entry.controller.abort()
++    }
++  }
++}
+diff --git a/engine/three/index.ts b/engine/three/index.ts
+new file mode 100644
+index 0000000..8a08662
+--- /dev/null
++++ b/engine/three/index.ts
+@@ -0,0 +1,76 @@
++import {
++  InstancedMesh, Line, Mesh, Points, ShaderMaterial, Texture, WebGLRenderer,
++  type Camera, type Object3D, type WebGLRendererParameters,
++} from 'three'
++
++/** CSS viewport -> desired drawing-buffer scale. Keep camera rules with the game. */
++export type Resolution = (width: number, height: number, dpr: number) => number
++
++/** One application owns one WebGL surface. It has no frame loop or simulation state. */
++export class ThreeSurface {
++  readonly renderer: WebGLRenderer
++  private resolution: Resolution = (_w, _h, dpr) => dpr
++  private afterResize?: (width: number, height: number) => void
++  private readonly onResize = () => this.resize()
++  private disposed = false
++
++  constructor(canvas: HTMLCanvasElement, options: Omit<WebGLRendererParameters, 'canvas'> = {}) {
++    this.renderer = new WebGLRenderer({ ...options, canvas })
++    window.addEventListener('resize', this.onResize)
++  }
++
++  resize(resolution = this.resolution, afterResize = this.afterResize) {
++    if (this.disposed) return
++    this.resolution = resolution
++    this.afterResize = afterResize
++    const width = Math.max(1, window.innerWidth)
++    const height = Math.max(1, window.innerHeight)
++    const scale = resolution(width, height, window.devicePixelRatio)
++    const w = Math.max(1, Math.round(width * scale))
++    const h = Math.max(1, Math.round(height * scale))
++    this.renderer.setSize(w, h, false)
++    afterResize?.(w, h)
++  }
++
++  render(scene: Object3D, camera: Camera, postprocess?: () => void) {
++    if (this.disposed) return
++    if (postprocess) postprocess()
++    else this.renderer.render(scene, camera)
++  }
++
++  dispose() {
++    if (this.disposed) return
++    this.disposed = true
++    window.removeEventListener('resize', this.onResize)
++    this.afterResize = undefined
++    this.renderer.dispose()
++  }
++}
++
++export type Resource = { dispose(): void }
++
++/** Also used to mark borrowed objects (e.g. geometry and maps of a leased glTF). */
++export function collectResources(root: Object3D, target = new Set<Resource>()) {
++  root.traverse((node) => {
++    if (!(node instanceof Mesh || node instanceof Line || node instanceof Points)) return
++    if (node instanceof InstancedMesh) target.add(node)
++    target.add(node.geometry)
++    for (const mat of Array.isArray(node.material) ? node.material : [node.material]) {
++      if (target.has(mat)) continue
++      target.add(mat)
++      for (const value of Object.values(mat)) if (value instanceof Texture) target.add(value)
++      if (mat instanceof ShaderMaterial) {
++        for (const { value } of Object.values(mat.uniforms)) if (value instanceof Texture) target.add(value)
++      }
++    }
++  })
++  return target
++}
++
++/** Dispose only scene-owned objects, including resources created before a failed mount. */
++export function disposeTree(root: Object3D, borrowed?: ReadonlySet<Resource>, pending?: Iterable<Resource>) {
++  const owned = collectResources(root)
++  if (pending) for (const resource of pending) owned.add(resource)
++  root.clear()
++  for (const resource of owned) if (!borrowed?.has(resource)) resource.dispose()
++}
+diff --git a/src/kit.ts b/src/kit.ts
+index df9aa32..64e9a50 100644
+--- a/src/kit.ts
++++ b/src/kit.ts
+@@ -1,8 +1,10 @@
+ import { Visibility } from './visibility'
+-import type { CampaignLevel } from './campaign'
++import type { CampaignLevel, ModelId } from './campaign'
+ import * as T from 'three'
+ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
++import type { Lease } from '@engine/assets'
++import { collectResources, disposeTree, type Resource } from '@engine/three'
++import { createModels } from './modelAssets'
+ import { doorProjection, sunProjection } from './projection'
+ import { Lighting, type Lamp } from './light'
+ import { paint, texture, type Finish } from './textures'
+@@ -44,7 +46,6 @@ import { Puddles } from './puddles'
+ import { recessedFloor } from './floor'
+ import type { Level, Rect } from './types'
+ 
+-type Model = keyof typeof import('../public/assets/models/manifest.json').models
+ type Placement = { matrix: T.Matrix4; tint: T.Color }
+ export class Kit {
+   private visibility?: Visibility
+@@ -57,12 +58,13 @@ export class Kit {
+   motion: ((x: number, z: number, dt: number) => void)[] = []
+   private batches = new Map<string, T.BufferGeometry[]>()
+   private mats = new Map<string, T.Material>()
+-  private models = new Map<string, { name: Model; items: Placement[] }>()
++  private models = new Map<string, { name: ModelId; items: Placement[] }>()
+   private cache = new Map<string, T.Texture>()
+-  private images: Promise<void>[] = []
+-  private loose = new Set<T.Material>()
+-  private decoded = new Set<T.BufferGeometry>()
+-  private disposed = false
++  private images = new Map<string, T.Texture>()
++  private leases: Lease<T.Group>[] = []
++  private borrowed = new Set<Resource>()
++  private lifetime = new AbortController()
++  private started = false
+   constructor(
+     public level: Level,
+     lamps: Lamp[]
+@@ -213,22 +215,32 @@ export class Kit {
+     this.add(geo.rotateX(rx).rotateY(ry).translate(x, y, z), col, kind)
+   }
+   image(path: string) {
++    const existing = this.images.get(path)
++    if (existing) return existing
+     const map = new T.Texture()
+     map.colorSpace = T.SRGBColorSpace
+     this.cache.set(path, map)
+-    this.images.push(
+-      new T.ImageLoader()
+-        .loadAsync(path)
+-        .then((image) => {
+-          map.image = image
+-          map.needsUpdate = true
+-        })
+-        .catch(() => {
+-          throw Error('Bild konnte nicht geladen werden (' + path + ').')
+-        })
+-    )
++    this.images.set(path, map)
+     return map
+   }
++  private async loadImage(path: string, map: T.Texture) {
++    const { signal } = this.lifetime
++    const image = new Image()
++    const cancel = () => image.removeAttribute('src')
++    signal.addEventListener('abort', cancel, { once: true })
++    try {
++      image.src = path
++      await image.decode()
++      signal.throwIfAborted()
++      map.image = image
++      map.needsUpdate = true
++    } catch (cause) {
++      signal.throwIfAborted()
++      throw Error('Bild konnte nicht geladen werden (' + path + ').', { cause })
++    } finally {
++      signal.removeEventListener('abort', cancel)
++    }
++  }
+   picture(map: T.Texture, x: number, y: number, z: number, w: number, h: number, yaw = 0, strength = 1) {
+     const mat = new T.MeshBasicMaterial({ map, color: new T.Color().setScalar(strength) })
+     const mesh = new T.Mesh(new T.PlaneGeometry(w, h), mat)
+@@ -269,7 +281,7 @@ export class Kit {
+     )
+   }
+   model(
+-    name: Model,
++    name: ModelId,
+     x: number,
+     y: number,
+     z: number,
+@@ -297,24 +309,42 @@ export class Kit {
+     tint.setRGB(Math.min(1.9, tint.r), Math.min(1.9, tint.g), Math.min(1.9, tint.b))
+     this.models.get(key)!.items.push({ matrix, tint })
+   }
+-  async finish() {
+-    if (this.disposed) throw Error('Szene bereits freigegeben.')
+-    const loader = new GLTFLoader()
+-    const sources = new Map<Model, Promise<T.Group>>()
+-    for (const { name } of this.models.values())
+-      if (!sources.has(name))
+-        sources.set(
+-          name,
+-          loader
+-            .loadAsync('/assets/models/' + name + '.glb')
+-            .then(({ scene }) => {
+-              if (!scene.getObjectByProperty('isMesh', true)) throw Error('Leeres Modell')
+-              return scene
+-            })
+-            .catch(() => {
+-              throw Error('Modell fehlt oder ist beschädigt (' + name + '.glb).')
+-            })
+-        )
++  async finish(pool = createModels(), signal?: AbortSignal) {
++    this.lifetime.signal.throwIfAborted()
++    if (this.started) throw Error('Szene bereits geladen.')
++    this.started = true
++    const cancel = () => this.dispose()
++    signal?.addEventListener('abort', cancel, { once: true })
++    try {
++      signal?.throwIfAborted()
++      this.mergeBatches()
++      const sources = new Map<ModelId, T.Group>()
++      const names = new Set(Array.from(this.models.values(), (m) => m.name))
++      const jobs = Array.from(names, async (name) => {
++        try {
++          const lease = pool.acquire(name)
++          this.leases.push(lease)
++          const source = await lease.ready
++          this.lifetime.signal.throwIfAborted()
++          collectResources(source, this.borrowed)
++          sources.set(name, source)
++        } catch (cause) {
++          this.lifetime.signal.throwIfAborted()
++          throw Error('Modell fehlt oder ist beschädigt (' + name + '.glb).', { cause })
++        }
++      })
++      for (const [path, map] of this.images) jobs.push(this.loadImage(path, map))
++      await Promise.all(jobs)
++      this.lifetime.signal.throwIfAborted()
++      this.mount(sources)
++    } catch (error) {
++      this.dispose()
++      throw error
++    } finally {
++      signal?.removeEventListener('abort', cancel)
++    }
++  }
++  private mergeBatches() {
+     for (const [key, geos] of this.batches) {
+       const geom = mergeGeometries(geos)
+       const mesh = new T.Mesh(geom, this.mats.get(key.split('/')[0]))
+@@ -326,30 +356,14 @@ export class Kit {
+       geos.forEach((g) => g.dispose())
+     }
+     this.batches.clear()
+-    const loaded = await Promise.allSettled([...sources.values(), ...this.images])
+-    for (const result of loaded)
+-      if (result.status === 'fulfilled' && result.value) {
+-        result.value.traverse((o) => {
+-          if (o instanceof T.Mesh) {
+-            this.loose.add(o.material)
+-            this.decoded.add(o.geometry)
+-          }
+-        })
+-      }
+-    if (this.disposed) {
+-      this.release()
+-      throw Error('Szene bereits freigegeben.')
+-    }
+-    const fail = loaded.find((r) => r.status === 'rejected')
+-    if (fail?.status === 'rejected') throw fail.reason
++  }
++  private mount(sources: ReadonlyMap<ModelId, T.Group>) {
+     const visibility = this.visibility
+     const campaign = this.level.campaign
+     let inserts: T.MeshBasicMaterial | undefined
+     for (const [key, { name, items }] of this.models) {
+-      const source = await sources.get(name)!
+-      if (this.disposed) throw Error('Szene bereits freigegeben.')
++      const source = sources.get(name)!
+       const variant = key.split(':')[1]
+-      source.updateMatrixWorld()
+       const rooms = visibility ? items.map(({ matrix }) =>
+         visibility.at(matrix.elements[12], matrix.elements[14])) : []
+       if (name === 'mug') {
+@@ -507,7 +521,9 @@ export class Kit {
+           mat.emissive.setScalar(1.48)
+           mat.emissiveMap = map
+         }
+-        const mesh = new T.InstancedMesh(o.geometry, mat, items.length)
++        // traverseFinish writes the scene's per-instance lightSlope into the geometry.
++        const geometry = name === 'traverse' ? o.geometry.clone() : o.geometry
++        const mesh = new T.InstancedMesh(geometry, mat, items.length)
+         items.forEach(({ matrix, tint }, i) => {
+           mesh.setMatrixAt(i, matrix.clone().multiply(o.matrixWorld))
+           mesh.setColorAt(i, tint)
+@@ -522,32 +538,20 @@ export class Kit {
+     }
+   }
+   dispose() {
+-    if (this.disposed) return
+-    this.disposed = true
++    if (this.lifetime.signal.aborted) return
++    this.lifetime.abort()
+     this.puddles?.dispose()
+-    this.release()
+-  }
+-  private release() {
+-    const geometries = this.decoded
+-    const textures = new Set<T.Texture>(this.cache.values())
+-    for (const m of this.mats.values()) this.loose.add(m)
+-    this.scene.traverse((o) => {
+-      if (o instanceof T.InstancedMesh) o.dispose()
+-      if (o instanceof T.Mesh || o instanceof T.Points) {
+-        geometries.add(o.geometry)
+-        this.loose.add(o.material)
+-      }
+-    })
+-    for (const mat of this.loose) {
+-      for (const value of Object.values(mat)) if (value instanceof T.Texture) textures.add(value)
+-      mat.dispose()
+-    }
+-    for (const g of geometries) g.dispose()
+-    for (const t of textures) t.dispose()
+-    this.scene.clear()
+-    this.decoded.clear()
+-    this.loose.clear()
++    const pending = [...this.mats.values(), ...this.cache.values(), ...Array.from(this.batches.values()).flat()]
++    disposeTree(this.scene, this.borrowed, pending)
++    for (const lease of this.leases) lease.dispose()
++    this.leases.length = 0
++    this.motion.length = 0
++    this.visibility = undefined
++    this.borrowed.clear()
+     this.cache.clear()
+     this.mats.clear()
++    this.models.clear()
++    this.images.clear()
++    this.batches.clear()
+   }
+ }
+diff --git a/src/main.ts b/src/main.ts
+index c57f142..1809027 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -172,7 +172,7 @@ async function start(index: number) {
+     view ??= new View(canvas)
+     world = selected ? renderCampaign(selected) : [buildOffice, buildAirport, buildTunnels][index](level)
+     if (world.puddles) world.puddles.clock = () => sound.drops
+-    await world.finish()
++    await world.finish(view.models, signal)
+     // The user can leave while GLBs decode. Never bind a stale scene to the shared canvas.
+     if (signal.aborted) return world.dispose()
+     view.use(world, options)
+@@ -447,6 +447,7 @@ runtime.add({
+   dispose() {
+     reset()
+     input?.dispose()
++    view?.dispose()
+     sound.dispose()
+   },
+ })
+diff --git a/src/modelAssets.ts b/src/modelAssets.ts
+new file mode 100644
+index 0000000..3576100
+--- /dev/null
++++ b/src/modelAssets.ts
+@@ -0,0 +1,36 @@
++import { AssetPool } from '@engine/assets'
++import { disposeTree } from '@engine/three'
++import { Mesh, type Group } from 'three'
++import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
++import { models } from '../public/assets/models/manifest.json'
++import type { ModelId } from './campaign'
++
++type Model = { file: string; materials: string[] }
++
++// FileLoader shares in-flight requests by URL across loading managers. A new
++// scene must never inherit an aborted request from an earlier scene of the same ID.
++export function createModels() {
++  const loader = new GLTFLoader()
++  return new AssetPool<ModelId, Model, Group>(
++    models,
++    async ({ file, materials }, signal) => {
++      const url = '/' + file
++      const response = await fetch(url, { signal })
++      if (!response.ok) throw Error('HTTP ' + response.status)
++      const bytes = await response.arrayBuffer()
++      signal.throwIfAborted()
++      const { scene } = await loader.parseAsync(bytes, url.slice(0, url.lastIndexOf('/') + 1))
++      const slots = new Set<string>()
++      scene.traverse((node) => {
++        if (node instanceof Mesh && node.geometry.getAttribute('position')?.count) slots.add(node.material.name)
++      })
++      if (!slots.size || materials.some((name) => !slots.has(name))) {
++        disposeTree(scene)
++        throw Error('Unvollständige Modellgeometrie')
++      }
++      scene.updateMatrixWorld()
++      return scene
++    },
++    disposeTree
++  )
++}
+diff --git a/src/view.ts b/src/view.ts
+index b196eb4..277ebef 100644
+--- a/src/view.ts
++++ b/src/view.ts
+@@ -1,4 +1,6 @@
+ import * as T from 'three'
++import { ThreeSurface } from '@engine/three'
++import { createModels } from './modelAssets'
+ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
+ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
+ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
+@@ -9,7 +11,10 @@ import type { Kit } from './kit'
+ import type { Options, Pose } from './types'
+ 
+ export class View {
+-  private renderer: T.WebGLRenderer
++  readonly models = createModels()
++  private readonly surface: ThreeSurface
++  private readonly renderer: T.WebGLRenderer
++  private disposed = false
+   private composer: EffectComposer | null = null
+   private camera = new T.PerspectiveCamera(70, 1, 0.038, 105)
+   world: Kit | null = null
+@@ -22,13 +27,14 @@ export class View {
+   private bob = 0
+   private readonly gait = new Gait()
+   constructor(canvas: HTMLCanvasElement) {
+-    this.renderer = new T.WebGLRenderer({ canvas, powerPreference: 'high-performance', antialias: true })
++    this.surface = new ThreeSurface(canvas, { powerPreference: 'high-performance', antialias: true })
++    this.renderer = this.surface.renderer
+     this.renderer.toneMapping = T.ACESFilmicToneMapping
+     this.renderer.info.autoReset = false
+     this.hdr = this.renderer.extensions.has('EXT_color_buffer_float')
+-    window.addEventListener('resize', () => this.resize())
+   }
+   use(world: Kit, options: Options) {
++    if (this.disposed) throw Error('Ansicht bereits freigegeben.')
+     this.clear()
+     this.world = world
+     this.renderer.toneMappingExposure = world.level.id === 'airport' ? 0.79 : 1.04
+@@ -53,18 +59,14 @@ export class View {
+       this.composer.addPass(new UnrealBloomPass(new T.Vector2(1, 1), 0.29, 0.54, 0.97))
+       this.composer.addPass(new OutputPass())
+     }
+-    this.resize()
+-  }
+-  private resize() {
+-    const w = innerWidth,
+-      h = innerHeight,
+-      ratio = Math.min(devicePixelRatio, Math.sqrt(2350000 / (w * h)), 1.6) * (this.quality === 'Hoch' ? 1 : 0.73)
+-    this.camera.aspect = w / h
+-    this.camera.fov = this.fov
+-    this.camera.updateProjectionMatrix()
+-    this.renderer.setPixelRatio(1)
+-    this.renderer.setSize(Math.round(w * ratio), Math.round(h * ratio), false)
+-    this.composer?.setSize(Math.round(w * ratio), Math.round(h * ratio))
++    this.surface.resize(
++      (w, h, dpr) => {
++        this.camera.aspect = w / h
++        this.camera.updateProjectionMatrix()
++        return Math.min(dpr, Math.sqrt(2350000 / (w * h)), 1.6) * (this.quality === 'Hoch' ? 1 : 0.73)
++      },
++      (width, height) => this.composer?.setSize(width, height)
++    )
+   }
+   // Returning from a camera tour or the bobbing preview is a cut, not a stride.
+   resetGait() {
+@@ -91,8 +93,8 @@ export class View {
+     this.camera.rotation.set(p.pitch + bounce * 0.008, p.yaw, sway * 0.017, 'YXZ')
+     this.renderer.info.reset()
+     world.puddles?.update(this.renderer, world.scene, this.camera, world.high.value, world.elapsed.value)
+-    if (this.composer) this.composer.render(dt)
+-    else this.renderer.render(world.scene, this.camera)
++    const composer = this.composer
++    this.surface.render(world.scene, this.camera, composer ? () => composer.render(dt) : undefined)
+     this.frame++
+     return contact
+   }
+@@ -107,6 +109,7 @@ export class View {
+       frame: this.frame,
+       calls: info.render.calls,
+       triangles: info.render.triangles,
++      models: this.models.stats(),
+       ...info.memory,
+     }
+   }
+@@ -123,4 +126,11 @@ export class View {
+     this.quality = ''
+     this.renderer.renderLists.dispose()
+   }
++  dispose() {
++    if (this.disposed) return
++    this.disposed = true
++    this.clear()
++    this.models.dispose()
++    this.surface.dispose()
++  }
+ }
+diff --git a/tests/engine-assets.test.ts b/tests/engine-assets.test.ts
+new file mode 100644
+index 0000000..3644357
+--- /dev/null
++++ b/tests/engine-assets.test.ts
+@@ -0,0 +1,193 @@
++import { readFileSync } from 'node:fs'
++import { AssetPool } from '@engine/assets'
++import { InstancedMesh, type Group, type Mesh } from 'three'
++import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
++import { afterEach, expect, it, vi } from 'vitest'
++import { models } from '../public/assets/models/manifest.json'
++import { Kit } from '../src/kit'
++import { levels } from '../src/levels'
++import { createModels } from '../src/modelAssets'
++import type { ModelId } from '../src/campaign'
++
++afterEach(() => {
++  vi.restoreAllMocks()
++  vi.unstubAllGlobals()
++})
++
++const bytes = (id: ModelId) => Uint8Array.from(readFileSync('public/' + models[id].file)).buffer
++const glb = (id: ModelId) => new GLTFLoader().parseAsync(bytes(id), '')
++const fixture = (id: ModelId) => {
++  const kit = new Kit(levels[0], [])
++  kit.model(id, 1, 0, 1)
++  return kit
++}
++const firstMesh = (root: Group) => root.getObjectByProperty('isMesh', true) as Mesh
++const mockModels = () => {
++  const request = vi.fn(async (url: string) => new Response(Uint8Array.from(readFileSync('public' + url))))
++  vi.stubGlobal('fetch', request)
++  return request
++}
++
++it('decodes every required file by manifest ID with the actual materials', async () => {
++  const requests = mockModels()
++  const pool = createModels()
++  const ids = Object.keys(models) as ModelId[]
++  for (const id of ids) {
++    const lease = pool.acquire(id)
++    expect(firstMesh(await lease.ready)).toBeDefined()
++    lease.dispose()
++    expect(pool.stats()).toEqual({ entries: 0, references: 0, loading: 0 })
++  }
++  expect(requests.mock.calls.map(([url]) => url)).toEqual(ids.map(id => '/' + models[id].file))
++})
++
++it('isolates A → B → A while A completes last and B fails late', async () => {
++  const one = await glb('chair'), two = await glb('chair')
++  const obsolete = vi.spyOn(firstMesh(one.scene).geometry, 'dispose')
++  const current = vi.spyOn(firstMesh(two.scene).geometry, 'dispose')
++  const loads = [0, 1, 2].map(() => ({
++    started: Promise.withResolvers<void>(),
++    data: Promise.withResolvers<typeof one>(),
++    controller: new AbortController(),
++  }))
++  mockModels()
++  const decoder = vi.spyOn(GLTFLoader.prototype, 'parseAsync')
++  for (const load of loads) decoder.mockImplementationOnce(() => {
++    load.started.resolve()
++    return load.data.promise
++  })
++  const pool = createModels()
++  const old = fixture('chair'), other = fixture('desk'), next = fixture('chair')
++  const a = expect(old.finish(pool, loads[0].controller.signal)).rejects.toMatchObject({ name: 'AbortError' })
++  await loads[0].started.promise
++  loads[0].controller.abort()
++  const b = expect(other.finish(pool, loads[1].controller.signal)).rejects.toMatchObject({ name: 'AbortError' })
++  await loads[1].started.promise
++  loads[1].controller.abort()
++  const c = next.finish(pool, loads[2].controller.signal)
++  await loads[2].started.promise
++  loads[2].data.resolve(two)
++  await c
++  loads[1].data.reject(Error('broken'))
++  await b
++  loads[0].data.resolve(one)
++  await a
++  expect(obsolete).toHaveBeenCalledTimes(1)
++  expect(current).not.toHaveBeenCalled()
++  expect(old.scene.children).toHaveLength(0)
++  expect(other.scene.children).toHaveLength(0)
++  const mesh = next.scene.getObjectByName('blender/chair:') as InstancedMesh
++  expect(mesh.geometry).toBe(firstMesh(two.scene).geometry)
++  expect(pool.stats()).toEqual({ entries: 1, references: 1, loading: 0 })
++  next.dispose()
++  next.dispose()
++  expect(current).toHaveBeenCalledTimes(1)
++  expect(pool.stats().entries).toBe(0)
++})
++
++it('shares a real GLB until both scenes release their leases, including during loading', async () => {
++  const requests = mockModels()
++  const pool = createModels()
++  const a = fixture('chair'), b = fixture('chair')
++  const ready = Promise.all([a.finish(pool), b.finish(pool)])
++  expect(pool.stats()).toEqual({ entries: 1, references: 2, loading: 1 })
++  await ready
++  expect(requests).toHaveBeenCalledTimes(1)
++  const first = a.scene.getObjectByName('blender/chair:') as InstancedMesh
++  const second = b.scene.getObjectByName('blender/chair:') as InstancedMesh
++  expect(first.material).not.toBe(second.material)
++  expect(first.geometry).toBe(second.geometry)
++  const freed = vi.spyOn(first.geometry, 'dispose')
++  a.dispose()
++  pool.dispose()
++  pool.dispose()
++  expect(freed).not.toHaveBeenCalled()
++  expect(pool.stats()).toEqual({ entries: 1, references: 1, loading: 0 })
++  b.dispose()
++  expect(freed).toHaveBeenCalledTimes(1)
++  expect(pool.stats().entries).toBe(0)
++})
++
++it('keeps lightSlope attributes private when scenes share a traverse model', async () => {
++  mockModels()
++  const pool = createModels()
++  const a = fixture('traverse'), b = fixture('traverse')
++  b.model('traverse', 2, 0, 2)
++  await Promise.all([a.finish(pool), b.finish(pool)])
++  const slope = (kit: Kit) => kit.scene.children.find((o): o is InstancedMesh =>
++    o instanceof InstancedMesh && o.geometry.hasAttribute('lightSlope')
++  )!.geometry.getAttribute('lightSlope')
++  expect(slope(a).count).toBe(1)
++  expect(slope(b).count).toBe(2)
++  expect(slope(a)).not.toBe(slope(b))
++  a.dispose()
++  b.dispose()
++})
++
++it('diagnoses a valid GLB in the wrong slot, then retries with a fresh lease', async () => {
++  const requests = mockModels()
++  requests.mockResolvedValueOnce(new Response(bytes('desk')))
++  const pool = createModels()
++  const wrong = fixture('chair')
++  await expect(wrong.finish(pool)).rejects.toThrow('chair.glb')
++  expect(wrong.scene.children).toHaveLength(0)
++  expect(pool.stats().entries).toBe(0)
++  const next = fixture('chair')
++  await next.finish(pool)
++  expect(next.scene.getObjectByName('blender/chair:')).toBeDefined()
++  expect(requests).toHaveBeenCalledTimes(2)
++  next.dispose()
++})
++
++it('last lease aborts the decoder, a retry remains independent of late failure', async () => {
++  const first = Promise.withResolvers<string>()
++  const started = Promise.withResolvers<AbortSignal>()
++  const decode = vi.fn(async (url: string, signal: AbortSignal) => {
++    started.resolve(signal)
++    return url
++  }).mockImplementationOnce(async (_, signal) => {
++    started.resolve(signal)
++    return first.promise
++  })
++  const destroy = vi.fn()
++  const pool = new AssetPool({ picture: '/image.jpg' }, decode, destroy)
++  const one = pool.acquire('picture'), two = pool.acquire('picture')
++  const pending = Promise.allSettled([one.ready, two.ready])
++  const signal = await started.promise
++  one.dispose()
++  one.dispose()
++  expect(signal.aborted).toBe(false)
++  two.dispose()
++  expect(signal.aborted).toBe(true)
++  const next = pool.acquire('picture')
++  await expect(next.ready).resolves.toBe('/image.jpg')
++  first.reject(Error('aborted'))
++  expect((await pending).map(r => r.status)).toEqual(['rejected', 'rejected'])
++  expect(pool.stats()).toEqual({ entries: 1, references: 1, loading: 0 })
++  expect(destroy).not.toHaveBeenCalled()
++  next.dispose()
++  expect(destroy).toHaveBeenCalledExactlyOnceWith('/image.jpg')
++  expect(() => pool.acquire('toString' as 'picture')).toThrow('Unknown asset ID')
++  pool.dispose()
++  expect(() => pool.acquire('picture')).toThrow('closed')
++})
++
++it('cancels the scene image and ignores its late decode', async () => {
++  const decoded = Promise.withResolvers<void>()
++  const remove = vi.fn()
++  vi.stubGlobal('Image', class {
++    removeAttribute = remove
++    decode = () => decoded.promise
++  })
++  const kit = new Kit(levels[0], [])
++  const map = kit.image('/outside.jpg')
++  expect(kit.image('/outside.jpg')).toBe(map)
++  const controller = new AbortController()
++  const done = kit.finish(createModels(), controller.signal)
++  controller.abort()
++  decoded.resolve()
++  await expect(done).rejects.toMatchObject({ name: 'AbortError' })
++  expect(remove).toHaveBeenCalledExactlyOnceWith('src')
++  expect(map.image).toBeNull()
++  expect(kit.scene.children).toHaveLength(0)
++})
+diff --git a/tests/engine-three.test.ts b/tests/engine-three.test.ts
+new file mode 100644
+index 0000000..f5d579b
+--- /dev/null
++++ b/tests/engine-three.test.ts
+@@ -0,0 +1,74 @@
++import { afterEach, expect, it, vi } from 'vitest'
++import { collectResources, disposeTree, ThreeSurface } from '@engine/three'
++import {
++  BoxGeometry, InstancedMesh, Mesh, MeshBasicMaterial, PerspectiveCamera, Scene, ShaderMaterial, Texture,
++} from 'three'
++
++vi.mock('three', async (original) => ({
++  ...await original<typeof import('three')>(),
++  WebGLRenderer: class {
++    constructor(public options: object) {}
++    setSize = vi.fn()
++    render = vi.fn()
++    dispose = vi.fn()
++  },
++}))
++
++afterEach(() => {
++  vi.restoreAllMocks()
++  vi.unstubAllGlobals()
++})
++
++it('keeps canvas, size policy and disposal local to each renderer', () => {
++  const host = Object.assign(new EventTarget(), { innerWidth: 960, innerHeight: 540, devicePixelRatio: 2 })
++  vi.stubGlobal('window', host)
++  const canvas = {} as HTMLCanvasElement
++  const a = new ThreeSurface(canvas, { antialias: true })
++  const b = new ThreeSurface({} as HTMLCanvasElement)
++  expect(a.renderer).toMatchObject({ options: { canvas, antialias: true } })
++  const scale = vi.fn((_w, _h, dpr) => Math.min(1.6, dpr))
++  const postSize = vi.fn()
++  a.resize(scale, postSize)
++  b.resize()
++  expect(scale).toHaveBeenLastCalledWith(960, 540, 2)
++  expect(postSize).toHaveBeenCalledWith(1536, 864)
++  expect(a.renderer.setSize).toHaveBeenCalledWith(1536, 864, false)
++  expect(b.renderer.setSize).toHaveBeenCalledWith(1920, 1080, false)
++  const scene = new Scene(), camera = new PerspectiveCamera(), post = vi.fn()
++  a.render(scene, camera)
++  a.render(scene, camera, post)
++  expect(post).toHaveBeenCalledTimes(1)
++  expect(a.renderer.render).toHaveBeenCalledExactlyOnceWith(scene, camera)
++  a.dispose()
++  a.dispose()
++  a.render(scene, camera)
++  host.innerWidth = 500
++  host.dispatchEvent(new Event('resize'))
++  expect(a.renderer.render).toHaveBeenCalledTimes(1)
++  expect(a.renderer.dispose).toHaveBeenCalledTimes(1)
++  expect(scale).toHaveBeenCalledTimes(1)
++  expect(b.renderer.setSize).toHaveBeenLastCalledWith(1000, 1080, false)
++  b.dispose()
++})
++
++it('releases scene resources once, retaining borrowed source textures and geometry', () => {
++  const source = new Scene()
++  const geometry = new BoxGeometry(), map = new Texture()
++  const base = new MeshBasicMaterial({ map })
++  source.add(new Mesh(geometry, base))
++  const shared = [geometry, base, map].map(r => vi.spyOn(r, 'dispose'))
++
++  const scene = new Scene()
++  const clone = base.clone()
++  const instance = new InstancedMesh(geometry, clone, 3)
++  const extra = new Texture()
++  const shader = new ShaderMaterial({ uniforms: { map: { value: extra } } })
++  scene.add(instance, new Mesh(geometry, [clone, shader]))
++  const owned = [instance, clone, shader, extra].map(r => vi.spyOn(r, 'dispose'))
++  disposeTree(scene, collectResources(source), [extra])
++  expect(scene.children).toHaveLength(0)
++  for (const spy of owned) expect(spy).toHaveBeenCalledTimes(1)
++  for (const spy of shared) expect(spy).not.toHaveBeenCalled()
++  disposeTree(source)
++  for (const spy of shared) expect(spy).toHaveBeenCalledTimes(1)
++})
+diff --git a/tests/kit-dispose.test.ts b/tests/kit-dispose.test.ts
+index 3285b56..600a774 100644
+--- a/tests/kit-dispose.test.ts
++++ b/tests/kit-dispose.test.ts
+@@ -1,7 +1,7 @@
+ import { readFileSync } from 'node:fs'
+ import { Mesh, Texture, MeshStandardMaterial, Group } from 'three'
+ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+-import { afterEach, expect, it, vi } from 'vitest'
++import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+ import { Kit } from '../src/kit'
+ import { levels } from '../src/levels'
+ 
+@@ -14,6 +14,10 @@ const make = () => {
+   return kit
+ }
+ 
++beforeEach(() => {
++  vi.stubGlobal('fetch', async () => new Response(fixture()))
++})
++
+ afterEach(() => {
+   vi.restoreAllMocks()
+   vi.unstubAllGlobals()
+@@ -25,7 +29,7 @@ it('does not repopulate a disposed scene when an uncancellable decoder finishes'
+   const freed = vi.spyOn(mesh.geometry, 'dispose')
+   const deferred = Promise.withResolvers<typeof model>()
+   const started = Promise.withResolvers<void>()
+-  vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockImplementation(() => {
++  vi.spyOn(GLTFLoader.prototype, 'parseAsync').mockImplementation(() => {
+     started.resolve()
+     return deferred.promise
+   })
+@@ -44,7 +48,7 @@ it('frees decoded source geometry when a second mandatory asset fails', async ()
+   const model = await chair()
+   const mesh = model.scene.getObjectByProperty('isMesh', true) as Mesh
+   const freed = vi.spyOn(mesh.geometry, 'dispose')
+-  vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockResolvedValueOnce(model).mockRejectedValueOnce(Error('broken'))
++  vi.spyOn(GLTFLoader.prototype, 'parseAsync').mockResolvedValueOnce(model).mockRejectedValueOnce(Error('broken'))
+   const kit = make()
+   kit.model('desk', 2, 0, 2)
+   await expect(kit.finish()).rejects.toThrow(/desk\.glb/)
+@@ -54,7 +58,7 @@ it('frees decoded source geometry when a second mandatory asset fails', async ()
+ 
+ it('rejects a syntactically valid but empty mandatory model by name', async () => {
+   const model = await chair()
+-  vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockResolvedValue({ ...model, scene: new Group() })
++  vi.spyOn(GLTFLoader.prototype, 'parseAsync').mockResolvedValue({ ...model, scene: new Group() })
+   const kit = make()
+   try {
+     await expect(kit.finish()).rejects.toThrow(/chair\.glb/)
+diff --git a/tests/office-print.test.ts b/tests/office-print.test.ts
+index ab69bc5..de1be0b 100644
+--- a/tests/office-print.test.ts
++++ b/tests/office-print.test.ts
+@@ -1,20 +1,17 @@
+ import { readFileSync } from 'node:fs'
+ import { InstancedMesh, Matrix4, Texture, Vector3 } from 'three'
+-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+ import { afterEach, expect, it, vi } from 'vitest'
+ import { models } from '../public/assets/models/manifest.json'
+ import type { CampaignLevel } from '../src/campaign'
+ import { Kit } from '../src/kit'
+ 
+ vi.mock('../src/textures', () => ({ paint: () => new Texture() }))
+-afterEach(() => vi.restoreAllMocks())
++afterEach(() => vi.unstubAllGlobals())
+ 
+ it.each([1, 2, 3])('Office 0%i trägt die gedrehten Einleger vor dem Papier und unter der Metallkante', async (slot) => {
+   const level: CampaignLevel = JSON.parse(readFileSync('public/levels/office-0' + slot + '.json', 'utf8'))
+   const { instances, rooms } = level.campaign
+-  vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockImplementation(async function (this: GLTFLoader, url) {
+-    return this.parseAsync(Uint8Array.from(readFileSync('public' + url)).buffer, '')
+-  })
++  vi.stubGlobal('fetch', async (url: string) => new Response(Uint8Array.from(readFileSync('public' + url))))
+   const k = new Kit(level, [])
+   const parents = instances.filter((p) => p.model === 'cabinet' || p.model === 'tray')
+   for (const p of parents) k.model(p.model, p.x, p.y, p.z, p.yaw, p.variant, p.scale)
+diff --git a/tools/levels/browser.mjs b/tools/levels/browser.mjs
+index c905ad5..c0d1732 100644
+--- a/tools/levels/browser.mjs
++++ b/tools/levels/browser.mjs
+@@ -82,15 +82,20 @@ async function interruptions() {
+   )
+   const pending = p.waitForRequest('**/panel.glb')
+   await click(p, 'retry')
+-  await pending
++  const panel = await pending
++  const completed = panel.response()
+   await click(p, 'menu')
+   await click(p, 'places')
+   await click(p, 'theme1')
+   await click(p, 'airport-01')
+   await ready(p, 'airport-01')
+-  const completed = p.waitForResponse('**/panel.glb')
+   gate.resolve()
+-  await (await completed).finished()
++  // The selected scene must survive both an actual network cancellation and a late response.
++  const response = await completed
++  if (response) {
++    assert.equal(response.status(), 200)
++    await response.finished()
++  } else assert.match(panel.failure()?.errorText ?? '', /abort|cancel/i)
+   const before = (await current(p)).stats.frame
+   await p.waitForFunction((n) => window.last.stats.frame >= n + 30, before)
+   assert.equal((await current(p)).id, 'airport-01')
+@@ -99,7 +104,7 @@ async function interruptions() {
+     'Katalogfehler und Klassiker',
+     'Dateiintegrität',
+     'Nur gewählte Karte geladen',
+-    'Abbruch während GLB-Download und verspätete Antwort nach Themenwechsel'
++    response ? 'Verspätete GLB-Antwort nach Themenwechsel' : 'GLB-Download beim Themenwechsel abgebrochen'
+   )
+   await p.close()
+ }

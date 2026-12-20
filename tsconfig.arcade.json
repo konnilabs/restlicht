@@ -1,0 +1,13 @@
+{
+  "extends":"./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@engine/*": ["./dist-engine/*/index.d.ts"],
+      "@arcade/hud": ["./arcade/hud.ts"],
+      "@ccslabs/xtend": ["./.sdk/xtend/xtend.d.ts"],
+      "@ccslabs/xtend/registry": ["./.sdk/xtend/xtend.d.ts"],
+      "@ccslabs/xtend-rmt-kernel": ["./.sdk/xtend/rmt-kernel/dist/scheduler.d.ts"]
+    }
+  },
+  "include":["arcade/main.ts"]
+}

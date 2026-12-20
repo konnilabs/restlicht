@@ -1,0 +1,85 @@
+
+> restlicht@1.0.0 test:visual
+> node tools/visual.mjs
+
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+docs/shredder.jpg 305369
+docs/shredder-copy.jpg 343715
+docs/shredder-panel.jpg 198595
+docs/shredder-top.jpg 341022
+docs/shredder-low.jpg 207979
+docs/ceilingvent.jpg 342013
+docs/ceilingvent-copy.jpg 365239
+docs/ceilingvent-glint.jpg 377804
+docs/ceilingvent-screen.jpg 280374
+docs/ceilingvent-low.jpg 403254
+docs/phone.jpg 94113
+docs/phone-wide.jpg 150310
+docs/phone-dial.jpg 96086
+docs/phone-note.jpg 122092
+docs/phone-low.jpg 76581
+docs/pinboard.jpg 321589
+docs/pinboard-hall.jpg 212062
+docs/pinboard-print.jpg 298018
+docs/pinboard-edge.jpg 212385
+docs/pinboard-low.jpg 190195
+docs/office.jpg 279357
+docs/office-2.jpg 300128
+docs/office-low.jpg 212246
+docs/mug.jpg 183349
+docs/mug-top.jpg 193049
+docs/mug-detail.jpg 89338
+docs/mug-rim.jpg 74589
+docs/mug-low.jpg 75450
+docs/notepad.jpg 180085
+docs/notepad-edge.jpg 248483
+docs/notepad-pen.jpg 153526
+docs/notepad-page.jpg 149069
+docs/notepad-low.jpg 131996
+docs/wallclock.jpg 316958
+docs/wallclock-lintel.jpg 314554
+docs/wallclock-face.jpg 136304
+docs/wallclock-side.jpg 157807
+docs/wallclock-low.jpg 200632
+docs/sidedoor.jpg 255837
+docs/sidedoor-east.jpg 229556
+docs/sidedoor-handle.jpg 206615
+docs/sidedoor-vent.jpg 242325
+docs/sidedoor-low.jpg 162286
+docs/partition.jpg 289693
+docs/partition-aisle.jpg 314532
+docs/partition-cap.jpg 331154
+docs/partition-clamp.jpg 293989
+docs/partition-low.jpg 221276
+docs/workstation.jpg 225316
+docs/workstation-crouch.jpg 166011
+docs/plant.jpg 333651
+docs/plant-b.jpg 293770
+docs/plant-close.jpg 282780
+docs/pedestal.jpg 269866
+docs/pedestal-pair.jpg 288548
+docs/pedestal-standing.jpg 339796
+docs/cabinet.jpg 224593
+docs/cabinet-copy.jpg 310454
+docs/city-rail.jpg 256092
+docs/city-canal.jpg 237929
+docs/city-towers.jpg 262349
+docs/city-step.jpg 287414
+docs/city-crouch.jpg 247733
+docs/tray.jpg 181103
+docs/tray-angle.jpg 252076
+docs/tray-room.jpg 289191
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: Kamera liegt im Hindernis
+    at preview (http://127.0.0.1:5194/tools/scene.ts:27:69)
+    at eval (eval at evaluate (:377:30), <anonymous>:2:16)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+    at <workspace>/.tmp/extract/final/tools/visual.mjs:283:15 {
+  log: []
+}
+
+Node.js v26.0.0

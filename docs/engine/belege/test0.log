@@ -1,0 +1,91 @@
+
+> restlicht@1.0.0 test
+> npm run sdk:verify && npm run sdk:test && vitest run && npm run assets:check
+
+
+> restlicht@1.0.0 sdk:verify
+> node sdk/xtend.mjs verify
+
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+
+> restlicht@1.0.0 sdk:test
+> node --test sdk/xtend.test.mjs
+
+✔ Der echte Checkout lehnt eine isolierte falsche Commit-ID ab (13.256917ms)
+✔ Auch indirekte, umbenannte Registry-Pakete werden abgelehnt (0.455125ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.671625
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+
+ RUN  v4.1.12 <workspace>
+
+
+ Test Files  30 passed (30)
+      Tests  256 passed (256)
+   Start at  23:10:25
+   Duration  4.42s (transform 2.88s, setup 0ms, import 4.53s, tests 9.37s, environment 9ms)
+
+
+> restlicht@1.0.0 assets:check
+> node tools/blender/check.mjs
+
+chair  0.66624 × 1.09939 × 0.65879 m  4092 Dreiecke  4 Materialien
+copier  1.23822 × 1.389 × 0.82933 m  7862 Dreiecke  6 Materialien
+panel  1.18 × 0.075 × 0.58 m  1372 Dreiecke  3 Materialien
+bench  2.1 × 0.91872 × 0.77952 m  4320 Dreiecke  4 Materialien
+sign  2.42 × 1.16 × 0.153 m  786 Dreiecke  4 Materialien
+valve  0.8 × 0.54 × 0.45 m  3600 Dreiecke  4 Materialien
+cage  0.22 × 0.46 × 0.24 m  2360 Dreiecke  3 Materialien
+exit  2.8 × 2.74 × 0.4 m  23220 Dreiecke  6 Materialien
+workstation  0.691 × 0.53852 × 0.66158 m  3408 Dreiecke  4 Materialien
+departure  3.08 × 1.8 × 0.12 m  3634 Dreiecke  4 Materialien
+pump  2.16 × 1.84 × 1.24 m  13016 Dreiecke  5 Materialien
+vent  0.96 × 1 × 1.81 m  3760 Dreiecke  3 Materialien
+plant  0.65 × 1.20168 × 0.65 m  7346 Dreiecke  5 Materialien
+plant_b  0.69089 × 1.55072 × 0.65 m  8216 Dreiecke  5 Materialien
+counter  3.4 × 1.44 × 1.04 m  7856 Dreiecke  5 Materialien
+crate  1.12 × 1.12 × 1.12 m  10196 Dreiecke  5 Materialien
+cabinet  2.4 × 2 × 0.8 m  6192 Dreiecke  5 Materialien
+controller  1 × 0.82 × 0.18 m  8854 Dreiecke  5 Materialien
+tower  11.88 × 29.376 × 11.88 m  3276 Dreiecke  3 Materialien
+pedestal  0.53 × 0.654 × 0.71 m  1676 Dreiecke  4 Materialien
+cart  0.64 × 1.07 × 1.02 m  6624 Dreiecke  4 Materialien
+drain  0.96 × 0.12 × 0.56 m  5760 Dreiecke  4 Materialien
+tray  0.74 × 0.3 × 0.17 m  3396 Dreiecke  5 Materialien
+shaft  2.6 × 1.44 × 0.24 m  6156 Dreiecke  4 Materialien
+partition  3.49 × 1.4 × 0.19 m  2836 Dreiecke  3 Materialien
+gateplate  1.8 × 1.8 × 0.07 m  1900 Dreiecke  3 Materialien
+traverse  2.55 × 0.56 × 0.18 m  5172 Dreiecke  4 Materialien
+sidedoor  1.21 × 2.27 × 0.116 m  3800 Dreiecke  4 Materialien
+pillar  1.02 × 7.25 × 1.72 m  7452 Dreiecke  3 Materialien
+hosereel  0.88 × 0.977 × 0.218 m  12968 Dreiecke  5 Materialien
+wallclock  0.4 × 0.4 × 0.054 m  2692 Dreiecke  4 Materialien
+sizer  0.88 × 1.43 × 0.52 m  5656 Dreiecke  4 Materialien
+pipeclamp  0.092 × 0.232 × 0.217 m  388 Dreiecke  3 Materialien
+notepad  0.21007 × 0.0267 × 0.29747 m  1040 Dreiecke  4 Materialien
+lightstrip  2.98 × 0.0915 × 0.18 m  484 Dreiecke  3 Materialien
+cornerguard  0.212 × 0.76 × 0.12 m  2700 Dreiecke  3 Materialien
+mug  0.126 × 0.108 × 0.092 m  2168 Dreiecke  3 Materialien
+tug  1.43 × 1.64 × 3.0465 m  10900 Dreiecke  5 Materialien
+condensate  0.91114 × 0.705 × 1.32114 m  8544 Dreiecke  5 Materialien
+desk  3.48 × 0.7925 × 1.03 m  4576 Dreiecke  4 Materialien
+hosefeed  1.72 × 0.22 × 0.20831 m  3080 Dreiecke  4 Materialien
+kiosk  4.8 × 3.15 × 0.1 m  2566 Dreiecke  3 Materialien
+pinboard  1.72 × 0.92 × 0.065 m  1510 Dreiecke  3 Materialien
+chargebench  2.1 × 0.91872 × 0.77952 m  4464 Dreiecke  4 Materialien
+ceilingvent  0.605 × 0.082 × 0.605 m  768 Dreiecke  2 Materialien
+junctionbox  1.08 × 0.79 × 0.14 m  2259 Dreiecke  3 Materialien
+beacon  0.42 × 2 × 0.42 m  900 Dreiecke  2 Materialien
+shredder  0.43 × 0.68 × 0.39 m  2604 Dreiecke  3 Materialien
+upperclamp  0.104 × 0.407 × 0.232 m  860 Dreiecke  3 Materialien
+speaker  1.86 × 0.36 × 0.2 m  844 Dreiecke  2 Materialien
+phone  0.22 × 0.11 × 0.235 m  2774 Dreiecke  3 Materialien
+trailer  1.44 × 1.2 × 3.66 m  3440 Dreiecke  3 Materialien
+grille  1.1 × 0.5 × 0.09 m  1344 Dreiecke  3 Materialien
+pipesleeve  0.79 × 0.38 × 0.064 m  1208 Dreiecke  3 Materialien

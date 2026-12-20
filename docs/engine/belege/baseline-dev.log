@@ -1,0 +1,26 @@
+Chromium 161.0.8219.4 [
+  {
+    id: 'office-01',
+    duration: 1266.5999999999995,
+    distance: 0.14735728048975716,
+    change: 0.9694733796296297
+  },
+  {
+    id: 'tunnels',
+    duration: 1266.699999999999,
+    distance: 1.8657400725876805,
+    change: 0.9832175925925926
+  },
+  {
+    id: 'airport-01',
+    duration: 1266.6,
+    distance: 0.8836633397555973,
+    change: 0.5914438502673797
+  },
+  {
+    id: 'office',
+    duration: 1266.699999999997,
+    distance: 0.3173797436052923,
+    change: 0.9054301697530864
+  }
+] { prior: 1400, elapsed: 1430 }

@@ -1,0 +1,29 @@
+
+> restlicht@1.0.0 test:routes
+> node tools/engine/run-routes.mjs
+
+Zielläufe → .tmp/engine-runs/routes-Y7WtzW/report
+office start
+office 00:15,58 188 OK
+airport start
+airport 00:18,49 223 OK
+tunnels start
+tunnels 00:22,41 270 OK
+office-01 start
+office-01 00:42,08 506 OK
+office-02 start
+office-02 00:51,08 614 OK
+office-03 start
+office-03 01:00,33 725 OK
+airport-01 start
+airport-01 01:35,99 1153 OK
+airport-02 start
+airport-02 01:51,33 1337 OK
+airport-03 start
+airport-03 02:15,24 1624 OK
+tunnels-01 start
+tunnels-01 02:49,74 2038 OK
+tunnels-02 start
+tunnels-02 03:26,66 2481 OK
+tunnels-03 start
+tunnels-03 04:06,83 2963 OK

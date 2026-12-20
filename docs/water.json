@@ -1,0 +1,65 @@
+{
+  "runs": [
+    {
+      "quality": "Hoch",
+      "frames": 197,
+      "width": 1920,
+      "height": 1080,
+      "hdr": true,
+      "median": 16.7,
+      "p95": 16.8,
+      "textures": 24,
+      "geometries": 84,
+      "steps": 5
+    },
+    {
+      "quality": "Sparsam",
+      "frames": 151,
+      "width": 1402,
+      "height": 788,
+      "hdr": false,
+      "median": 16.7,
+      "p95": 16.7,
+      "textures": 11,
+      "geometries": 83,
+      "steps": 5
+    },
+    {
+      "quality": "Hoch",
+      "frames": 28,
+      "width": 1920,
+      "height": 1080,
+      "hdr": true,
+      "median": 16.7,
+      "p95": 16.8,
+      "textures": 24,
+      "geometries": 84,
+      "steps": 6
+    },
+    {
+      "quality": "Sparsam",
+      "frames": 28,
+      "width": 1402,
+      "height": 788,
+      "hdr": false,
+      "median": 16.7,
+      "p95": 16.7,
+      "textures": 11,
+      "geometries": 83,
+      "steps": 4
+    },
+    {
+      "quality": "Hoch",
+      "frames": 28,
+      "width": 1920,
+      "height": 1080,
+      "hdr": true,
+      "median": 16.7,
+      "p95": 16.8,
+      "textures": 24,
+      "geometries": 84,
+      "steps": 6
+    }
+  ],
+  "calm": true
+}

@@ -1,0 +1,26 @@
+[XTend 0.9.1] 825c71127b8ea8aa011c713f74813cdc188bd822 · .sdk/xtend/{xtend.js, rmt-kernel/dist/scheduler.js}
+
+ RUN  v4.1.12 <workspace>
+
+ ✓ tests/engine-three.test.ts > keeps canvas, size policy and disposal local to each renderer 6ms
+ ✓ tests/engine-three.test.ts > releases scene resources once, retaining borrowed source textures and geometry 2ms
+ ✓ tests/kit-dispose.test.ts > does not repopulate a disposed scene when an uncancellable decoder finishes 42ms
+ ✓ tests/kit-dispose.test.ts > frees decoded source geometry when a second mandatory asset fails 3ms
+ ✓ tests/kit-dispose.test.ts > rejects a syntactically valid but empty mandatory model by name 2ms
+ ✓ tests/kit-dispose.test.ts > disposes repeated materials and textures once even across duplicate calls 1ms
+ ✓ tests/office-print.test.ts > Office 01 trägt die gedrehten Einleger vor dem Papier und unter der Metallkante 54ms
+ ✓ tests/office-print.test.ts > Office 02 trägt die gedrehten Einleger vor dem Papier und unter der Metallkante 11ms
+ ✓ tests/office-print.test.ts > Office 03 trägt die gedrehten Einleger vor dem Papier und unter der Metallkante 14ms
+ ✓ tests/engine-assets.test.ts > decodes every required file by manifest ID with the actual materials 90ms
+ ✓ tests/engine-assets.test.ts > isolates A → B → A while A completes last and B fails late 4ms
+ ✓ tests/engine-assets.test.ts > shares a real GLB until both scenes release their leases, including during loading 1ms
+ ✓ tests/engine-assets.test.ts > keeps lightSlope attributes private when scenes share a traverse model 1ms
+ ✓ tests/engine-assets.test.ts > diagnoses a valid GLB in the wrong slot, then retries with a fresh lease 2ms
+ ✓ tests/engine-assets.test.ts > last lease aborts the decoder, a retry remains independent of late failure 1ms
+ ✓ tests/engine-assets.test.ts > cancels the scene image and ignores its late decode 2ms
+
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+   Start at  23:16:53
+   Duration  546ms (transform 618ms, setup 0ms, import 937ms, tests 240ms, environment 1ms)
+
