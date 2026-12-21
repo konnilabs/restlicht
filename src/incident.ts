@@ -4,7 +4,7 @@ import { blocked, type Lighting } from './light'
 // A compact local first-order field for instanced geometry. Store ∂RGB/∂x,y,z and the
 // switchable component in three vec4s after a vec4 with the centre. One row per visible instance, shared across
 // all its draws. The geometry of the leased GLB always remains immutable.
-export function lightGradients(items: { matrix: Matrix4 }[], lighting: Lighting) {
+export function lightGradients(items: { matrix: Matrix4; sampleY: number }[], lighting: Lighting) {
   const centre = new Vector3(),
     a = new Color(),
     b = new Color()
@@ -13,7 +13,7 @@ export function lightGradients(items: { matrix: Matrix4 }[], lighting: Lighting)
   const data = new Float32Array(items.length * 16)
   for (const [i, item] of items.entries()) {
     centre.setFromMatrixPosition(item.matrix)
-    centre.y = Math.max(0.6, centre.y - 0.18)
+    centre.y = item.sampleY
     const { x, y, z } = centre
     centre.toArray(data, i * 16)
     const base = lighting.sample(x, y, z).clone()

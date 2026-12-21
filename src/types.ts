@@ -7,6 +7,7 @@ export type Prop = Rect & {
   kind:
     | 'desk'
     | 'copier'
+    | 'cooler'
     | 'shredder'
     | 'cabinet'
     | 'chair'

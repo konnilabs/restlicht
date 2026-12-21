@@ -9,6 +9,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Lease } from '@engine/assets'
 import { collectResources, disposeTree, type Resource } from '@engine/three'
 import { createModels } from './modelAssets'
+import { models } from '../public/assets/models/manifest.json'
 import { doorProjection, sunProjection } from './projection'
 import { Lighting, taskLight, type Lamp } from './light'
 import { paint, texture, type Finish } from './textures'
@@ -39,6 +40,20 @@ import { beaconFinish } from './beacon'
 import { shredderFinish } from './shredder'
 import { upperclampFinish } from './upperclamp'
 import { speakerFinish } from './speaker'
+import { archiveboxFinish } from './archivebox'
+import { hoistFinish } from './hoist'
+import { coatrackFinish } from './coatrack'
+import { lockersFinish } from './lockers'
+import { pumpsignFinish } from './pumpsign'
+import { tasklampFinish } from './tasklamp'
+import { suitcaseFinish } from './suitcase'
+import { ladderFinish } from './ladder'
+import { timeclockFinish } from './timeclock'
+import { airstairsFinish } from './airstairs'
+import { coolerFinish } from './cooler'
+import { gatemicFinish } from './gatemic'
+import { bellowsFinish } from './bellows'
+import { cablereelFinish } from './cablereel'
 import { grilleFinish } from './grille'
 import { kioskFinish } from './kiosk'
 import { sleeveFinish } from './pipesleeve'
@@ -50,7 +65,24 @@ import { Puddles } from './puddles'
 import { recessedFloor } from './floor'
 import type { Level, Rect } from './types'
 
-type Placement = { matrix: T.Matrix4; tint: T.Color }
+type Placement = { matrix: T.Matrix4; tint: T.Color; sampleY: number }
+
+// Sample the visible subject, even when the transform is on a distant mounting surface.
+const lightSampleOffset: Partial<Record<ModelId, number>> = {
+  flipclock: models.flipclock.anchors.front[1],
+  hoist: models.hoist.anchors.badge[1],
+  coatrack: models.coatrack.anchors.rail[1],
+  lockers: 0,
+  pumpsign: 0,
+  tasklamp: models.tasklamp.anchors.elbow[1],
+  suitcase: 0.1,
+  ladder: models.ladder.anchors.guard[1],
+  timeclock: models.timeclock.anchors.dial[1],
+  cooler: 0.9,
+  gatemic: 0.2,
+  cablereel: models.cablereel.anchors.front[1],
+  archivebox: models.archivebox.dimensions[1] / 2,
+}
 export class Kit {
   private visibility?: Visibility
   scene = new T.Scene()
@@ -345,18 +377,19 @@ export class Kit {
     if (pitch) matrix.multiply(new T.Matrix4().makeRotationX(pitch))
     if (scale !== 1)
       matrix.scale(typeof scale === 'number' ? new T.Vector3().setScalar(scale) : new T.Vector3(...scale))
-    const tint = this.lights.sample(x, Math.max(0.6, y - 0.18), z).clone()
+    const sampleY = Math.max(0.6, y + (lightSampleOffset[name] ?? -0.18))
+    const tint = this.lights.sample(x, sampleY, z).clone()
     tint.addScalar(this.lights.probes ? 0.125 : 0.19)
     if (name === 'vent') tint.setRGB(0.34, 0.41, 0.51)
-    if (name === 'beacon') tint.setScalar(1) // The beacon sits outside the terminal lighting grid.
+    if (name === 'beacon' || name === 'airstairs') tint.setScalar(1) // Outside the terminal lighting grid.
     if (name === 'pillar') tint.setScalar(1) // The pillar shader samples the sun across its full height.
     if (name === 'cart') tint.addScalar(0.23) // Diffuse spill from the glazing behind B6.
-    if (name === 'crate' || name === 'controller') {
+    if (name === 'crate' || name === 'controller' || name === 'hoist' || name === 'cablereel') {
       // Keep the steel fittings readable outside the pools of amber light.
       tint.addScalar(0.22)
     }
     tint.setRGB(Math.min(1.9, tint.r), Math.min(1.9, tint.g), Math.min(1.9, tint.b))
-    this.models.get(key)!.items.push({ matrix, tint })
+    this.models.get(key)!.items.push({ matrix, tint, sampleY })
   }
   async finish(pool = createModels(), signal?: AbortSignal) {
     this.lifetime.signal.throwIfAborted()
@@ -440,13 +473,21 @@ export class Kit {
         name === 'gateplate' ||
         name === 'junctionbox' ||
         name === 'speaker' ||
+        name === 'archivebox' ||
+        name === 'timeclock' ||
+        name === 'cooler' ||
+        name === 'gatemic' ||
+        name === 'cablereel' ||
+        name === 'tasklamp' ||
+        name === 'coatrack' ||
+        name === 'lockers' ||
         name === 'shredder' ||
         name === 'beacon' ||
         name === 'pillar' ||
         name === 'sizer'
       )
         this.scene.add(contactShadows(name, source, items))
-      const exterior = ['beacon','vent','tower','trailer','tug'].includes(name)
+      const exterior = ['beacon','vent','tower','trailer','tug','airstairs'].includes(name)
       const fixture = ['panel','lightstrip','cage','exit'].includes(name)
       const gradient = exterior || fixture || name === 'traverse' || name === 'pillar'
         ? undefined : lightGradients(items, this.lights)
@@ -500,6 +541,20 @@ export class Kit {
         if (name === 'shredder') shredderFinish(mat)
         if (name === 'upperclamp') upperclampFinish(mat)
         if (name === 'speaker') speakerFinish(mat)
+        if (name === 'archivebox') archiveboxFinish(mat)
+        if (name === 'hoist') hoistFinish(mat)
+        if (name === 'coatrack') coatrackFinish(mat)
+        if (name === 'lockers') lockersFinish(mat)
+        if (name === 'pumpsign') pumpsignFinish(mat, variant)
+        if (name === 'tasklamp') tasklampFinish(mat)
+        if (name === 'suitcase') suitcaseFinish(mat)
+        if (name === 'ladder') ladderFinish(mat)
+        if (name === 'timeclock') timeclockFinish(mat)
+        if (name === 'airstairs') airstairsFinish(mat)
+        if (name === 'cablereel') cablereelFinish(mat)
+        if (name === 'cooler') coolerFinish(mat)
+        if (name === 'gatemic') gatemicFinish(mat)
+        if (name === 'bellows') bellowsFinish(mat)
         if (name === 'grille') grilleFinish(mat)
         if (name === 'kiosk') kioskFinish(mat)
         if (name === 'pipesleeve') sleeveFinish(mat)

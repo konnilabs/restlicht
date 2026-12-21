@@ -1,5 +1,7 @@
 import * as T from 'three'
 import type { Kit } from './kit'
+import { airstairsMount } from './airstairsMount'
+import { airstairsShadow } from './airstairs'
 import { projection, windowView } from './panorama'
 
 // Leave a little more room for the illuminated hangars, left of the tower.
@@ -32,9 +34,10 @@ const background = air + `
 
 // The apron is a horizontal mesh. At the outer edge sample exactly the
 // same sightline as the window so there is no seam or moving horizon.
-const ground = projection + air + `
+const ground = projection + air + airstairsShadow + `
   uniform sampler2D concrete;
   uniform vec2 towerBase;
+  uniform vec2 stairsBase;
   float stripe(float d, float halfWidth, float filterWidth) {
     return 1. - smoothstep(halfWidth-filterWidth, halfWidth+filterWidth, abs(d));
   }
@@ -107,6 +110,7 @@ const ground = projection + air + `
     fade = max(fade,smoothstep(44.,68.,abs(p.y)));
     light = mix(light, airLight(uv,edge), fade);
     light *= 1.-fade*(.22*shadow + .16*mirror);
+    light *= 1.-stairShade(pane.xz-stairsBase, min(.12,max(aa.x,aa.y)));
 ` + output
 
 // Use the outdoor sight distance for the shaft and cab. The denser hall
@@ -129,13 +133,19 @@ export function airfield(k: Kit) {
   const { width, depth } = k.level
   const origin = new T.Vector3(width, 1.62, depth / 2)
   const towerBase = new T.Vector2(width + 39, origin.z - 22)
+  const stairs = airstairsMount(width, depth)
   const map = k.image('/assets/airfield/dawn.jpg')
   const view = windowView(k, 'airfield', origin, depth, 180, map, background)
   const concrete = k.image('/assets/airfield/apron.jpg')
   concrete.wrapS = concrete.wrapT = T.RepeatWrapping
   concrete.anisotropy = 4
   const mat = new T.ShaderMaterial({
-    uniforms: { ...view, concrete: { value: concrete }, towerBase: { value: towerBase } },
+    uniforms: {
+      ...view,
+      concrete: { value: concrete },
+      towerBase: { value: towerBase },
+      stairsBase: { value: new T.Vector2(stairs.x, stairs.z) },
+    },
     vertexShader: `
       varying vec3 pane;
       void main() {
@@ -150,10 +160,10 @@ export function airfield(k: Kit) {
   apron.rotation.x = -Math.PI / 2
   apron.position.set(width + 22.5, -0.7, depth / 2)
   k.scene.add(apron)
-  if (!k.level.campaign) k.model('tower', towerBase.x, apron.position.y, towerBase.y)
-
-  // The classic dressing below is specific to its original apron.
+  // Campaign models are placed from the level inventory.
   if (k.level.campaign) return
+  k.model('tower', towerBase.x, apron.position.y, towerBase.y)
+  k.model('airstairs', stairs.x, stairs.y, stairs.z)
 
   // Keep the six markers centred in selected bays between the 2.8 m mullions.
   for (const bay of [0, 2, 5, 7, 9, 12])

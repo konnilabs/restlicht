@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import type { ModelId } from '../../src/campaign'
 import type { Place } from '../../src/types'
 
-type Contact = 'floor' | 'wall' | 'ceiling' | 'tabletop' | 'threshold' | 'apron' | 'pump' | 'roof' | 'pipe' | 'lintel'
+type Contact = 'counter' | 'overheadPipe' | 'crate' | 'cart' | 'cabinet' | 'floor' | 'wall' | 'ceiling' | 'tabletop' | 'threshold' | 'apron' | 'pump' | 'roof' | 'pipe' | 'lintel'
 type Meta = {
   source: string
   file: string
@@ -64,6 +64,7 @@ export const rules: Record<ModelId, ReturnType<typeof rule>> = {
   chair: rule('office', 'floor', furniture, 4, 0.58, 0, 'desk'),
   pedestal: rule('office', 'floor', furniture, 4, 0, 0, 'desk'),
   workstation: rule('office', 'tabletop', furniture, 4, 0, undefined, 'desk'),
+  tasklamp: rule('office', 'tabletop', furniture, 1, 0, undefined, 'desk'),
   phone: rule('office', 'tabletop', furniture, 1, 0, undefined, 'desk'),
   mug: rule('office', 'tabletop', furniture, 4, 0, undefined, 'desk'),
   notepad: rule('office', 'tabletop', furniture, 4, 0, undefined, 'desk'),
@@ -72,9 +73,13 @@ export const rules: Record<ModelId, ReturnType<typeof rule>> = {
   ceilingvent: rule('office', 'ceiling', ['feature', 'junction']),
   panel: rule('office', 'ceiling', indoor, 4),
   cabinet: rule('office', 'floor', furniture, 2, 0.68),
+  archivebox: { ...rule('office', 'cabinet', furniture, 1, 0, undefined, 'cabinet'), anchor: 'base' },
   plant: rule('office', 'floor', furniture, 3),
   plant_b: rule('office', 'floor', furniture, 3),
   sidedoor: rule('office', 'wall', furniture, 1, 0.76, 0),
+  cooler: rule('office', 'floor', ['junction'], 1, 0.7, 0),
+  timeclock: rule('office', 'wall', furniture, 1, 0.68, 1.16, 'sidedoor'),
+  coatrack: rule('office', 'wall', furniture, 1, 0.64, 0.85, 'sidedoor'),
   wallclock: rule('office', 'wall', furniture, 1, 0, 2.26),
   tray: rule('office', 'wall', furniture, 1, 0, 1.43),
   pinboard: rule('office', 'wall', ['junction', 'passage'], 1, 0.75, 1.52),
@@ -82,8 +87,11 @@ export const rules: Record<ModelId, ReturnType<typeof rule>> = {
   vent: rule('office', 'roof', canopy),
   chargebench: rule('airport', 'floor', furniture, 1, 0.76),
   bench: rule('airport', 'floor', furniture, 5, 0.76),
+  suitcase: { ...rule('airport', 'cart', ['junction', 'passage'], 1, 0, undefined, 'cart'), anchor: 'base' },
+  lockers: rule('airport', 'wall', ['junction', 'passage'], 1, 1.2, 1.245),
   kiosk: rule('airport', 'wall', ['junction', 'passage'], 1, 0.8, 1.725),
   speaker: rule('airport', 'wall', ['start', 'junction', 'passage', 'feature'], 1, 0, 5.1),
+  flipclock: rule('airport', 'ceiling', ['junction', 'passage']),
   counter: rule('airport', 'floor', ['feature'], 1, 1),
   sizer: rule('airport', 'floor', furniture, 1, 0.75),
   cart: rule('airport', 'floor', furniture, 4, 0.44),
@@ -92,13 +100,17 @@ export const rules: Record<ModelId, ReturnType<typeof rule>> = {
   departure: rule('airport', 'wall', furniture, 1, 0, 2.91),
   sign: rule('airport', 'ceiling', classic),
   lightstrip: { ...rule('airport', 'ceiling', indoor, 4), anchor: 'mountL' },
+  gatemic: { ...rule('airport', 'counter', ['feature'], 1, 0, undefined, 'counter'), anchor: 'base' },
+  airstairs: rule('airport', 'apron', apron),
   tug: rule('airport', 'apron', apron),
   trailer: rule('airport', 'apron', apron, 1, 0, undefined, 'tug'),
   tower: rule('airport', 'apron', apron),
   beacon: rule('airport', 'apron', apron),
   pump: rule('tunnels', 'floor', furniture, 2, 0.78),
+  hoist: rule('tunnels', 'ceiling', ['feature'], 1, 0, undefined, 'pump'),
   valve: rule('tunnels', 'pump', furniture, 2, 0, undefined, 'pump'),
   cage: rule('tunnels', 'wall', indoor, 3, 0, 2.11),
+  cablereel: { ...rule('tunnels', 'crate', furniture, 1, 0, undefined, 'crate'), anchor: 'base' },
   crate: rule('tunnels', 'floor', furniture, 3, 0.35),
   junctionbox: rule('tunnels', 'wall', ['passage', 'junction', 'alcove'], 1, 0.5, 1.55),
   grille: rule('tunnels', 'wall', ['passage', 'junction', 'alcove'], 1, 0.3, 1.95),
@@ -106,7 +118,10 @@ export const rules: Record<ModelId, ReturnType<typeof rule>> = {
   drain: rule('tunnels', 'floor', classic),
   condensate: { ...rule('tunnels', 'ceiling', classic), anchor: 'inlet' },
   shaft: rule('tunnels', 'wall', classic),
+  bellows: { ...rule('tunnels', 'overheadPipe', ['passage'], 1, 0, undefined, 'traverse'), anchor: 'axis', orientation: '+Z' },
   traverse: rule('tunnels', 'ceiling', indoor),
+  ladder: rule('tunnels', 'wall', ['junction', 'passage'], 1, 0.75, 0.42, 'cage'),
+  pumpsign: rule('tunnels', 'lintel', indoor, 4),
   pipesleeve: rule('tunnels', 'lintel', ['start', 'junction', 'passage'], 2),
   pipeclamp: rule('tunnels', 'pipe', furniture, 2, 0, 1.245, 'hosefeed'),
   upperclamp: rule('tunnels', 'wall', classic, 1, 0, 2.54),
@@ -198,7 +213,7 @@ export function inspectModel(id: ModelId, bytes: Buffer) {
 }
 
 function scan() {
-  const version = 7
+  const version = 12
   const verifySet = (actual: string[], label: string) => {
     if (JSON.stringify(actual.sort()) !== JSON.stringify(ids)) throw Error('Regelkatalog weicht ab von ' + label)
   }

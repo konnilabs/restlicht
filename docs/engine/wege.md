@@ -2,12 +2,16 @@
 
 [Prüfskript](../../tools/engine/routes.mjs) · [Ausgangsstand](wege/vorher/routes.json)
 
+## Referenz für Aurora Borealis
+
+Die [neue Referenz](wege/aurora/routes.json) stammt aus dem Produktionsbuild mit [Wasserspendern](../ausbau10/README.md). Die drei neuen Hindernisse ändern ausschließlich die Bestzeitenschlüssel der Office-Kampagne. Die zwölf Ergebniszeiten, Zahlen der Eingabebilder, Seeds, Start- und Zielpositionen sowie die übrigen neun Schlüssel stimmen mit dem ursprünglichen Vergleich überein. Alle drei älteren Office-Zeiten bleiben unter ihren bisherigen Schlüsseln gespeichert. Die unten dokumentierte Messung der Engine-Migration bleibt als historischer Vergleich erhalten.
+
 ## Wiederholen
 
 Im Projektstamm nach dem lokalen Produktionsbuild mit installiertem Playwright-Chromium `npm run test:routes` ausführen. Für einen abweichenden Ausgabeort das Skript direkt aufrufen. Das zweite Argument muss ein neuer Ordner sein. Das optionale dritte Argument aktiviert den direkten Vergleich.
 
 ```sh
-node tools/engine/routes.mjs dist .tmp/wege-01 docs/engine/wege/vorher/routes.json
+node tools/engine/routes.mjs dist .tmp/wege-01 docs/engine/wege/aurora/routes.json
 ```
 
 Der Test startet den gewählten Build auf einem freien Loopback-Port mit Vite Preview und eigenem Browserprofil. Chromium 161.0.8219.4, 640 × 420 CSS-Pixel, DPR 1, Service Worker gesperrt. Grafik „Sparsam“ und Ton aus werden über das Menü gesetzt.

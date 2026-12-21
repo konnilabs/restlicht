@@ -508,6 +508,21 @@ MODELS = {
     'shredder': None,
     'upperclamp': None,
     'speaker': None,
+    'archivebox': None,
+    'flipclock': None,
+    'hoist': None,
+    'coatrack': None,
+    'lockers': None,
+    'pumpsign': None,
+    'tasklamp': None,
+    'suitcase': None,
+    'ladder': None,
+    'timeclock': None,
+    'airstairs': None,
+    'cablereel': None,
+    'cooler': None,
+    'gatemic': None,
+    'bellows': None,
 }
 
 
@@ -582,6 +597,13 @@ def frame_source(key):
     hi = Vector([max(row) for row in zip(*corners)])
     for screen in bpy.data.screens:
         for area in screen.areas:
+            for space in area.spaces:
+                if space.type == 'FILE_BROWSER' and space.params:
+                    # Blender persists the whole directory buffer, including bytes
+                    # after a shorter replacement. Clear the home path before
+                    # pointing the browser at the directory of the shared .blend.
+                    space.params.directory = b'/' * len(space.params.directory)
+                    space.params.directory = b'//'
             if area.type != 'VIEW_3D':
                 continue
             space = area.spaces.active
@@ -621,7 +643,9 @@ def export(key, spec, src_dir, out_dir):
                        'notepad', 'lightstrip', 'cornerguard', 'mug', 'tug', 'condensate', 'desk', 'hosefeed',
                        'kiosk', 'pinboard', 'pipesleeve', 'trailer', 'phone', 'grille',
                        'chargebench', 'ceilingvent', 'junctionbox', 'beacon', 'shredder', 'upperclamp',
-                       'speaker')
+                       'speaker', 'archivebox', 'flipclock', 'hoist', 'coatrack', 'lockers', 'pumpsign',
+                       'tasklamp', 'suitcase', 'ladder', 'timeclock', 'airstairs', 'cablereel',
+                       'cooler', 'gatemic', 'bellows')
     if contacts:
         bake_contacts()
     coords = [(v.co.x, v.co.z, -v.co.y) for ob in bpy.context.scene.objects

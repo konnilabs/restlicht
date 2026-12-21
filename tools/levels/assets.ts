@@ -1,3 +1,6 @@
+import { airstairsMount } from '../../src/airstairsMount'
+import { archiveMount } from '../../src/archiveMount'
+import { gatemicMount } from '../../src/gatemicMount'
 import { canopy } from '../../src/canopy'
 import type { CampaignLevel, Instance, LightAnchor, ModelId, Point, Portal, Room, Wall } from '../../src/campaign'
 import type { Prop, Rect } from '../../src/types'
@@ -24,6 +27,15 @@ function offset(p: Point & { yaw: number }, u: number, v: number) {
   const c = Math.round(Math.cos(p.yaw)),
     s = Math.round(Math.sin(p.yaw))
   return { x: p.x + c * u + s * v, z: p.z - s * u + c * v }
+}
+
+// Leave the same service gap behind the cooler as behind a cabinet.
+const coolerAt = (e: Face) => offset(e, 0, 0.13 - models.cooler.min[2])
+
+function bellowsAt(traverse: Instance) {
+  // On the fourth pipe, clear of the hanger and both end collars.
+  const [x, y, z] = models.traverse.anchors.pipe4
+  return { ...offset(traverse, x, z - 1.1), y: traverse.y + y }
 }
 
 // Campaign transforms are multiples of 90°, so a transformed box remains
@@ -145,6 +157,21 @@ function sleeveSupport(level: CampaignLevel, room: Room, p: Portal) {
   }
 }
 
+// Anchor on the corridor side of each lintel. Allow 30 mm above the trim.
+function pumpSignAt(level: CampaignLevel, room: Room, p: Portal) {
+  const target = level.campaign.rooms[p.a === room.id ? p.b : p.a]
+  if (!target.landmark || p.height === undefined || p.height >= level.ceiling) return
+  const side = p.w < p.d
+  const yaw = side ? Math.sign(room.x - p.x) * half : room.z > p.z ? 0 : Math.PI
+  return {
+    ...offset({ ...p, yaw }, 0, Math.min(p.w, p.d) / 2),
+    y: p.height + 0.09 + 0.03 - models.pumpsign.min[1],
+    yaw,
+    mount: 'lintel/' + p.a + '/' + p.b,
+    variant: String(target.id + 1).padStart(2, '0'),
+  }
+}
+
 function issue(level: CampaignLevel, room: Room, ctx: Context, space: Space, existing: Space[]) {
   const { bounds, use, collider, item } = space
   const { model, mount } = item
@@ -173,6 +200,9 @@ function issue(level: CampaignLevel, room: Room, ctx: Context, space: Space, exi
     )
   )
     return 'Wandkontakt / Normale'
+  if (model === 'cooler' && !ctx.edges.some((e) =>
+    e.span >= models.cooler.dimensions[0] && eq(item.yaw, e.yaw) && same(item, coolerAt(e))))
+    return 'Wasserspender / Wandabstand oder Ausrichtung'
   if (model === 'speaker') {
     // Keep the speaker centred on an unbroken internal wall. The two
     // reveals beside a portal can disappear when the hall is opened up.
@@ -183,6 +213,21 @@ function issue(level: CampaignLevel, room: Room, ctx: Context, space: Space, exi
       !eq(Math.max(w.w, w.d), w.w > w.d ? room.w : room.d) ||
       !same(item, face) || bounds.bottom < 4.8
     ) return 'Lautsprecherzeile / durchgehende Innenwand'
+  }
+  if (model === 'lockers') {
+    const face = ctx.edges.find((e) => e.wall.id === mount)!
+    if (!eq(face.wall.x, 0) || !eq(face.wall.d, room.d) || !same(item, face) ||
+      !eq(item.yaw, half) || bounds.bottom < 0.15 - tolerance)
+      return 'Schließfächer / durchgehende Westwand'
+  }
+  if (model === 'pumpsign') {
+    const p = ctx.exits.find((p) => mount === 'lintel/' + p.a + '/' + p.b)
+    const target = p && pumpSignAt(level, room, p)
+    // The four longitudinal pipes have their axes 29 cm below the ceiling.
+    if (!p || !target || !same(item, target) || !eq(item.y, target.y) || !eq(item.yaw, target.yaw) ||
+      item.variant !== target.variant || models.pumpsign.dimensions[0] > Math.max(p.w, p.d) ||
+      bounds.top > level.ceiling - 0.29 - 0.125 - 0.035 + tolerance)
+      return 'Pumpenraumschild / Sturz, Rohrabstand oder Raumnummer'
   }
   if (model === 'pipesleeve') {
     const support = ctx.exits.map((p) => sleeveSupport(level, room, p)).find((v) => v?.mount === mount)
@@ -197,6 +242,22 @@ function issue(level: CampaignLevel, room: Room, ctx: Context, space: Space, exi
     ) return 'Rohrdurchführung / Sturz oder Rohrachse'
   }
   for (const other of existing) {
+    if ((model === 'cooler' && other.item.model === 'pinboard') ||
+      (model === 'pinboard' && other.item.model === 'cooler')) return 'Wasserspender im Pinnwandbereich'
+    if (
+      ((model === 'archivebox' && other.item.model === 'wallclock') ||
+        (model === 'wallclock' && other.item.model === 'archivebox')) &&
+      Math.hypot(item.x - other.item.x, item.z - other.item.z) < 1.17
+    ) return 'Sichtabstand zwischen Kartons und Wanduhr'
+    // A clear lid also keeps the sockets from obscuring gauges directly behind a crate.
+    if (((model === 'cablereel' && rules[other.item.model].surface === 'wall') ||
+      (other.item.model === 'cablereel' && rule.surface === 'wall')) && intersects(bounds, other.bounds, 0.8))
+      return 'Kabeltrommel / Abstand zu Wandeinbauten'
+    if (((model === 'timeclock' && other.item.model === 'coatrack') ||
+      (model === 'coatrack' && other.item.model === 'timeclock')) && item.parent === other.item.parent)
+      return 'Stechuhr und Garderobe an derselben Tür'
+    if ((model === 'lockers' && other.item.model === 'kiosk') ||
+      (model === 'kiosk' && other.item.model === 'lockers')) return 'Kiosk und Schließfächer im selben Raum'
     // Keep a clear front approach to the shop sign and loudspeaker array.
     const fitting = model === 'kiosk' || model === 'speaker' ? space :
       other.item.model === 'kiosk' || other.item.model === 'speaker' ? other : null
@@ -228,7 +289,8 @@ function issue(level: CampaignLevel, room: Room, ctx: Context, space: Space, exi
     const child = item.parent === other.item.id ? item : other.item.parent === item.id ? other.item : null
     if (
       child &&
-      ['pedestal', 'valve', 'workstation', 'phone', 'mug', 'notepad', 'pipeclamp', 'hosereel'].includes(child.model)
+      ['pedestal', 'valve', 'workstation', 'phone', 'tasklamp', 'suitcase', 'mug', 'notepad',
+        'pipeclamp', 'hosereel', 'cablereel', 'gatemic'].includes(child.model)
     )
       continue
     if (collides(use, other.bounds) || collides(bounds, other.use)) return 'Kollision mit ' + other.item.id
@@ -281,17 +343,18 @@ function hasCanopy(level: CampaignLevel, room: Room) {
   )
 }
 
-function apron(level: CampaignLevel, id: 'tower' | 'tug') {
-  const tower = id === 'tower'
+function apron(level: CampaignLevel, id: 'tower' | 'tug' | 'airstairs') {
   const {
     width,
     depth,
     campaign: { rooms },
   } = level
-  const z = depth / 2 + (tower ? -22 : 6)
-  const room = rooms.find((r) => eq(r.x + r.w / 2, width) && Math.abs(r.z - z) <= r.d / 2)!
-  // Match the stair footprint and the seat shadow projected by airfield / tug.
-  return { x: width + (tower ? 39 : 9.5), y: -0.7, z, yaw: 0, room: room.id }
+  // Match the ground projections on the apron, including the classic terminal.
+  const p = id === 'airstairs' ? airstairsMount(width, depth) :
+    id === 'tower' ? { x: width + 39, y: -0.7, z: depth / 2 - 22 } :
+      { x: width + 9.5, y: -0.7, z: depth / 2 + 6 }
+  const room = rooms.find((r) => eq(r.x + r.w / 2, width) && Math.abs(r.z - p.z) <= r.d / 2)!
+  return { ...p, yaw: 0, room: room.id }
 }
 
 // Divide the facade into evenly spaced groups of bays. Offset the mast by
@@ -307,6 +370,19 @@ function beaconAt(level: CampaignLevel, room: Room) {
       return { x: level.width + 0.49, y: -0.7, z: room.z + (i % 2 ? -1.25 : 1.25) }
   }
 }
+
+// The suitcase mesh already follows the slope of the trolley deck.
+const luggageDeck = { z: 0.145, y: 0.262975 }
+const tasklampAt = (desk: Instance) => offset(desk, 0, -0.215)
+const ladderAt = (light: Instance) => ({ x: light.x, z: light.z - 1.36 })
+
+// The folded lid ribs sit below the corner stacking pads (anchor 'lid').
+const crateRibHeight = 1.0985
+// Keep 18 cm of wall between the frame and the clock/card rack.
+const clockOffset = (models.sidedoor.dimensions[0] + models.timeclock.dimensions[0]) / 2 + 0.18
+
+// Leave 20 cm between the edge of the rail and the door frame.
+const rackOffset = (models.sidedoor.dimensions[0] + models.coatrack.dimensions[0]) / 2 + 0.2
 
 // Keep the service sides parallel. A unit is optional when both sides of
 // the copier are occupied, even at the smallest allowed separation.
@@ -347,6 +423,11 @@ export function furnish(
   const vents: typeof accents = []
   const boxes: typeof accents = []
   const speakers: typeof accents = []
+  const decor: typeof accents = []
+  const wallDecor: typeof accents = []
+  const fittings: typeof accents = []
+  const accessories: typeof accents = []
+  const utilities: typeof accents = []
   const benches: { seat: Instance; score: number }[] = []
   const centre = [...hall].reduce((point, id) => ({
     x: point.x + c.rooms[id].x / hall.size,
@@ -407,7 +488,7 @@ export function furnish(
     if (level.id === 'airport') {
       const marker = beaconAt(level, room)
       if (marker) accept([make('beacon', 'beacon', marker, marker.y, 0, 'apron')])
-      for (const model of ['tower', 'tug'] as const) {
+      for (const model of ['tower', 'tug', 'airstairs'] as const) {
         const p = apron(level, model)
         if (p.room !== id) continue
         const base = make(model, model, p, p.y, p.yaw, 'apron')
@@ -495,8 +576,10 @@ export function furnish(
               const prop = chance(side) > 0.5 ? 'notepad' : 'mug'
               group.push(make(side + '/' + prop, prop, offset(i, x + 0.51 * s, 0.15), y, yaw, i.id, i.id))
             }
-          if (model === 'counter')
+          if (model === 'counter') {
+            const mic = gatemicMount(i)
             group.push(
+              make(key + '/mic', 'gatemic', mic, mic.y, yaw, i.id, i.id),
               make(
                 key + '/gate',
                 'gateplate',
@@ -508,6 +591,7 @@ export function furnish(
                 'B' + (2 + c.rooms.filter((r) => r.id < id && r.landmark).length)
               )
             )
+          }
           if (accept(group)) return i
         }
       }
@@ -570,6 +654,13 @@ export function furnish(
     } else {
       if (!accept([make('traverse', 'traverse', room, ceiling, 0, roof)]))
         throw failure(level, 'Rohrtraverse', room)
+      for (const p of ctx.exits) {
+        const sign = pumpSignAt(level, room, p)
+        if (!sign) continue
+        const plate = make('pumpsign/' + sign.variant, 'pumpsign', sign, sign.y, sign.yaw,
+          sign.mount, undefined, sign.variant)
+        if (!accept([plate])) throw failure(level, 'Pumpenraumschild', plate)
+      }
       if (landmark) fit('pump', 'pump', true)
       const feed =
         zone !== 'exit' && (zone === 'start' || landmark || chance('feed') < 0.14) ? fit('hosefeed') : undefined
@@ -660,6 +751,105 @@ export function furnish(
         }
       }
     }
+    // Use existing supports. Rank these last so that a new decoration can
+    // never move a seat, fixture, cabinet or optional wall fitting.
+    const distance = Math.hypot(room.x - level.start.x, room.z - level.start.z) / room.w
+    if (level.id === 'airport' && rules.lockers.zones.includes(zone)) {
+      const wall = ctx.edges.find((e) => eq(e.wall.x, 0) && eq(e.wall.d, room.d))
+      if (wall) {
+        const bank = make('lockers', 'lockers', wall, rules.lockers.height!, wall.yaw, wall.wall.id)
+        wallDecor.push({ room, items: [bank], score: -distance })
+      }
+    }
+    if (level.id === 'office' && zone === 'junction') {
+      // Prefer quiet junctions on the approach from spawn and short wall
+      // sections next to a doorway. Rank before choosing one per floor.
+      const nearStart = ctx.exits.some((p) => p.a === c.spawn || p.b === c.spawn)
+      const furniture = placed.filter(({ item }) => !item.parent && ['floor', 'wall'].includes(rules[item.model].surface))
+      const weight = (nearStart ? 6 : 0) - 2 * furniture.length -
+        (furniture.some(({ item }) => item.model === 'wallclock') ? 3 : 0)
+      for (const e of ctx.edges) {
+        const p = coolerAt(e)
+        const cooler = make('cooler', 'cooler', p, 0, e.yaw, floor)
+        const space = Math.min(room.w, ...furniture.map(({ item }) => Math.hypot(item.x - p.x, item.z - p.z)))
+        const approach = Math.hypot(level.start.x - p.x, level.start.z - p.z)
+        const score = weight + Number(e.span < room.w / 2) + (space - approach * 0.1) / room.w
+        utilities.push({ room, items: [cooler], score })
+      }
+    }
+    for (const { item } of placed) {
+      if (item.model === 'traverse' && zone === 'passage') {
+        const p = bellowsAt(item)
+        const joint = make('bellows', 'bellows', p, p.y, item.yaw, item.id + '/pipe4', item.id)
+        // Side lighting brings out the convolutions in an otherwise bare passage.
+        const lights = placed.filter((s) => s.item.model === 'cage')
+        const lit = lights.filter(({ item }) => Math.hypot(item.x - p.x, item.z - p.z) < 2.4)
+        const straight = ctx.exits.length === 2 && ctx.exits.every((exit) => eq(exit.x, room.x))
+        const rim = lights.some(({ item }) => item.x > p.x && item.z > room.z)
+        const weight = lights.length + lit.length + (straight ? 2 : 0) + (rim ? 2 : 0) -
+          (placed.length - lights.length - 1)
+        utilities.push({ room, items: [joint], score: weight + chance('bellows') })
+      } else if (item.model === 'desk') {
+        const y = item.y + models.desk.anchors.tabletop[1]
+        const light = make('tasklamp', 'tasklamp', tasklampAt(item), y, item.yaw, item.id, item.id)
+        const window = level.walls.some((w) => w.surface === 'window' && intersects(w, room))
+        fittings.push({ room, items: [light], score: (window ? 6 : 0) - distance + chance('tasklamp') })
+      } else if (item.model === 'cart' && hall.has(id)) {
+        const luggage = make('suitcase', 'suitcase', offset(item, 0, luggageDeck.z),
+          item.y + luggageDeck.y, item.yaw, item.id, item.id)
+        // Prefer visible junctions on the apron side of the seating islands.
+        fittings.push({ room, items: [luggage], score: Number(zone === 'junction') + item.x / level.width })
+      } else if (item.model === 'cage' && eq(item.z, room.z)) {
+        const ladder = make('ladder', 'ladder', ladderAt(item), rules.ladder.height!, item.yaw, item.mount, item.id)
+        const lamps = placed.filter((p) => p.item.model === 'cage').length
+        fittings.push({ room, items: [ladder], score: ctx.exits.length + lamps })
+      } else if (item.model === 'sidedoor') {
+        // Prefer a quiet window bay near the start, on the side nearer the glazing.
+        const window = level.walls.some((w) => w.surface === 'window' && intersects(w, room))
+        for (const side of [-1, 1]) {
+          const pos = offset(item, side * rackOffset, 0)
+          const rack = make('coatrack', 'coatrack', pos, rules.coatrack.height!, item.yaw, item.mount, item.id)
+          const weight = (window ? 6 : 0) + (zone === 'alcove' ? 3 : 0) - distance - pos.x / level.width
+          wallDecor.push({ room, items: [rack], score: weight })
+          // Prefer the side opposite the handle and an alcove near the entrance.
+          const clock = make('timeclock', 'timeclock', offset(item, side * clockOffset, 0),
+            rules.timeclock.height!, item.yaw, item.mount, item.id)
+          accessories.push({ room, items: [clock], score: (zone === 'alcove' ? 4 : 0) - distance + side * 0.25 })
+        }
+      } else if (item.model === 'crate') {
+        const reel = make('cablereel', 'cablereel', item, item.y + crateRibHeight, item.yaw, item.id, item.id)
+        // Break up repeated corridor bends with an isolated, side-lit reel.
+        const bend = zone === 'passage' && ctx.exits.some((p) => eq(p.x, room.x)) &&
+          ctx.exits.some((p) => eq(p.z, room.z))
+        const quiet = neighbours.every((r) => r.zone === 'passage') &&
+          placed.every((p) => ['traverse', 'cage', 'crate', 'controller'].includes(p.item.model))
+        const lamps = placed.filter((p) => p.item.model === 'cage')
+        const lit = lamps.some(({ item: light }) => {
+          const dx = light.x - item.x, dz = light.z - item.z
+          const side = dx * Math.cos(item.yaw) - dz * Math.sin(item.yaw)
+          const distance = Math.hypot(dx, dz)
+          return Math.abs(side) > 0.8 && distance > 1.6 && distance < 3.75
+        })
+        const weight = (bend ? 4 : 0) + (quiet ? 2 : 0) + (lit ? 2 : 0) + Number(lamps.length === 1)
+        accessories.push({ room, items: [reel], score: weight + chance('cablereel') })
+      } else if (item.model === 'cabinet') {
+        const box = make('archivebox', 'archivebox', archiveMount(item), occupied(item).bounds.top,
+          item.yaw, item.id, item.id)
+        decor.push({ room, items: [box], score: (landmark ? 12 : score) + chance('archivebox') })
+      } else if (item.id === id + '/island' && room.x < centre.x && room.z < centre.z) {
+        const clock = make('flipclock', 'flipclock', { x: item.x, z: room.z }, ceiling, 0, roof)
+        decor.push({ room, items: [clock], score: 0 })
+      } else if (item.model === 'pump' && landmark && item.id === id + '/pump') {
+        const hoist = make('hoist', 'hoist', item, ceiling, item.yaw, roof, item.id)
+        // For a head-on view, prefer a motor with a nearby lamp. For
+        // oblique views down a straight passage keep the silhouette clear.
+        const opposite = ctx.exits.some((p) => eq(p.z, room.z) && (p.x - room.x) * (item.x - room.x) < 0)
+        const single = !placed.some((s) => s.item.model === 'pump' && s.item !== item)
+        const lit = placed.some(({ item: light }) =>
+          light.model === 'cage' && Math.hypot(light.x - item.x, light.z - item.z) < room.w / 2)
+        decor.push({ room, items: [hoist], score: (opposite ? 2 + Number(lit) : Number(single)) + chance('hoist') })
+      }
+    }
     for (const { item, collider } of placed) {
       c.instances.push(item)
       if (collider) level.obstacles.push(collider)
@@ -687,6 +877,44 @@ export function furnish(
   for (const { seat } of benches.sort((a, b) => b.score - a.score).slice(0, 2 * c.slot + 4)) {
     seat.model = 'chargebench'
     seat.lods = [seat.model]
+  }
+  if (decor.length || wallDecor.length || fittings.length || accessories.length || utilities.length) {
+    const index = new Map(c.instances.map((i) => [i.id, i]))
+    const byRoom = c.rooms.map(() => [] as Instance[])
+    for (const i of c.instances) byRoom[i.room].push(i)
+    const free = ({ room, items: [item] }: (typeof decor)[number]) => {
+      // Preserve bare stretches of wall for the ladder, including the space around its hatch.
+      if (item.model === 'ladder' && byRoom[room.id].some((i) => i.model !== 'cage' && i.model !== 'traverse'))
+        return false
+      const s = occupied(item)
+      return !checkMount(level, room, s, index) &&
+        !issue(level, room, context(level, room), s, byRoom[room.id].map(occupied))
+    }
+    const finish = (pool: typeof decor, budget: number) => {
+      const start = c.instances.length
+      distribute(pool.filter(free), budget)
+      for (const i of c.instances.slice(start)) {
+        byRoom[i.room].push(i)
+        index.set(i.id, i)
+        const { collider } = occupied(i)
+        if (collider) level.obstacles.push(collider)
+      }
+    }
+    finish(decor, level.id === 'office' ? c.slot + 2 : 1)
+    finish(wallDecor, 1)
+    finish(fittings, level.id === 'office' ? c.slot + 1 : 1)
+    if (level.id === 'tunnels') {
+      // The room on the other side of a bend may have been furnished later.
+      // Prefer maintenance work near a pump without crowding the pump itself.
+      const pumps = new Set(c.instances.filter((i) => i.model === 'pump').map((i) => i.room))
+      for (const candidate of accessories) {
+        const { id } = candidate.room
+        if (c.portals.some((p) => (p.a === id && pumps.has(p.b)) || (p.b === id && pumps.has(p.a))))
+          candidate.score += 1
+      }
+    }
+    finish(accessories, level.id === 'office' ? 1 : Math.min(3, c.slot + 1))
+    finish(utilities, level.id === 'tunnels' ? c.slot + 1 : 1)
   }
 }
 
@@ -722,7 +950,7 @@ function checkMount(level: CampaignLevel, room: Room, s: Space, index: Map<strin
     if (!parent || mount !== 'apron' || !eq(bounds.bottom, -0.7)) return 'Vorfeld'
     const p = coupledTrailer(parent)
     if (!same(i, p) || !eq(i.y, p.y) || !eq(yaw, parent.yaw)) return 'Anhängerkupplung'
-  } else if (model === 'tower' || model === 'tug') {
+  } else if (model === 'tower' || model === 'tug' || model === 'airstairs') {
     const p = apron(level, model)
     if (mount !== 'apron' || !same(i, p) || !eq(i.y, p.y) || !eq(yaw, p.yaw) || i.room !== p.room) return 'Vorfeld'
   }
@@ -738,7 +966,14 @@ function checkMount(level: CampaignLevel, room: Room, s: Space, index: Map<strin
     }
   }
   if (rule.surface === 'ceiling') {
-    if (mount !== 'ceiling/' + i.room || !eq(bounds.top, level.ceiling) || !eq(yaw, 0)) return 'Deckenkontakt'
+    if (mount !== 'ceiling/' + i.room || !eq(bounds.top, level.ceiling) || (model !== 'hoist' && !eq(yaw, 0)))
+      return 'Deckenkontakt'
+    if (model === 'flipclock') {
+      const seat = index.get(room.id + '/island')
+      if (!seat || seat.role !== 'bench' || seat.room !== i.room || seat.x <= room.x || seat.z <= room.z ||
+        !eq(i.x, seat.x) || !eq(i.z, room.z) || bounds.bottom < 3.64 - tolerance)
+        return 'Fallblattuhr / nordwestliche Sitzinsel'
+    }
     const dx = Math.abs(i.x - room.x),
       dz = Math.abs(i.z - room.z)
     if (
@@ -782,6 +1017,48 @@ function checkMount(level: CampaignLevel, room: Room, s: Space, index: Map<strin
       return 'Ausgangsportal'
   }
   if (!parent) return
+  if (model === 'gatemic') {
+    const p = gatemicMount(parent)
+    if (mount !== parent.id || !same(i, p) || !eq(yaw, parent.yaw) || !eq(bounds.bottom, p.y) ||
+      !within(bounds, occupied(parent).bounds, 0.015)) return 'Durchsagemikrofon / Thekenplatte'
+  }
+  if (model === 'bellows') {
+    const p = bellowsAt(parent)
+    if (mount !== parent.id + '/pipe4' || !same(i, p) || !eq(i.y, p.y) ||
+      !eq(yaw, 0)) return 'Faltenbalg / Achse des Deckenrohrs'
+  }
+  if (model === 'suitcase' && (!index.has(room.id + '/island') || mount !== parent.id ||
+    !eq(yaw, parent.yaw) || !eq(i.y, parent.y + luggageDeck.y) ||
+    !same(i, offset(parent, 0, luggageDeck.z)) || !within(bounds, occupied(parent).bounds, 0.015)))
+    return 'Kabinenkoffer / Wagenablage in der Abflughalle'
+  if (model === 'ladder') {
+    const wall = level.walls.find((w) => w.id === mount)
+    if (!wall || !eq(wall.d, room.d) || mount !== parent.mount || !eq(parent.z, room.z) ||
+      !eq(yaw, parent.yaw) || !same(i, ladderAt(parent)) || !eq(bounds.top, level.ceiling) ||
+      Math.abs(bounds.x - room.x) - bounds.w / 2 < models.traverse.dimensions[0] / 2 + 0.025)
+      return 'Steigleiter / Wand, Deckenanschluss oder Rohrfreiraum'
+  }
+  if (model === 'cablereel' && (mount !== parent.id || !same(i, parent) || !eq(yaw, parent.yaw) ||
+    !eq(bounds.bottom, parent.y + crateRibHeight) || !within(bounds, occupied(parent).bounds, 0.015)))
+    return 'Kabeltrommel / Auflage auf den Deckelsicken'
+  if (model === 'timeclock' && (mount !== parent.mount || !eq(yaw, parent.yaw) ||
+    ![-clockOffset, clockOffset].some((dx) => same(i, offset(parent, dx, 0)))))
+    return 'Stechuhr / Abstand zur Nebentür'
+  if (model === 'coatrack' && (mount !== parent.mount || !eq(yaw, parent.yaw) ||
+    ![-rackOffset, rackOffset].some((dx) => same(i, offset(parent, dx, 0)))))
+    return 'Garderobe / Abstand zur Nebentür'
+  if (model === 'archivebox') {
+    const top = occupied(parent).bounds
+    if (mount !== parent.id || !eq(bounds.bottom, top.top) || !within(bounds, top, 0.015) ||
+      !same(i, archiveMount(parent)) || !eq(yaw, parent.yaw)) return 'Archivkartons / Schrankdeckplatte'
+  }
+  if (model === 'hoist') {
+    // The four continuous ceiling pipes follow the Z axis inside the traverse span.
+    if (!same(i, parent) || !eq(yaw, parent.yaw) || !eq(Math.abs(Math.sin(yaw)), 1) ||
+      Math.abs(bounds.x - room.x) - bounds.w / 2 < models.traverse.dimensions[0] / 2 + 0.025 ||
+      bounds.bottom < 2.18 - tolerance || bounds.bottom < occupied(parent).bounds.top + 0.34 - tolerance)
+      return 'Kettenzug / Pumpenachse und Rohrfreiraum'
+  }
   if (model === 'shredder' &&
     (!eq(yaw, parent.yaw) || !shredderOffsets.some((dx) => same(i, offset(parent, dx, 0)))))
     return 'Aktenvernichter am Kopierer'
@@ -808,6 +1085,7 @@ function checkMount(level: CampaignLevel, room: Room, s: Space, index: Map<strin
       !eq(yaw, parent.yaw)
     )
       return 'Tischkontakt'
+    if (model === 'tasklamp' && !same(i, tasklampAt(parent))) return 'Gelenkleuchte am Doppeltisch'
     if (model === 'phone' && !same(i, offset(parent, 0, 0.12))) return 'Telefonplatz'
     if (
       model === 'workstation' &&
@@ -886,7 +1164,14 @@ export function validateAssets(level: CampaignLevel) {
       if (!count(model)) throw failure(level, 'Pflichtobjekt ' + model, room)
     }
     requireRole(fixture)
-    if (level.id === 'tunnels') requireRole('traverse')
+    if (level.id === 'tunnels') {
+      requireRole('traverse')
+      for (const portal of ctx.exits) {
+        const sign = pumpSignAt(level, room, portal)
+        if (sign && objects.filter((i) => i.model === 'pumpsign' && i.mount === sign.mount).length !== 1)
+          throw failure(level, 'Pumpenraumschild je Zugang', room)
+      }
+    }
     if (room.id === c.goal) requireRole('exit')
     if (hasCanopy(level, room)) requireRole('vent')
     if (beaconAt(level, room)) requireRole('beacon')
@@ -904,6 +1189,7 @@ export function validateAssets(level: CampaignLevel) {
       )) throw failure(level, 'Unvollständige Rohrdurchführung', i)
       if (i.model === 'desk' && ['chair', 'workstation', 'pedestal'].some((k) => count(k, i.id) !== 2))
         throw failure(level, 'Unvollständiger Doppelarbeitsplatz', i)
+      if (i.model === 'counter' && count('gatemic', i.id) !== 1) throw failure(level, 'Durchsagemikrofon fehlt', i)
       if (i.model === 'pump' && count('valve', i.id) !== 1) throw failure(level, 'Ventil fehlt', i)
       if (
         i.model === 'hosefeed' &&
@@ -932,7 +1218,7 @@ export function validateAssets(level: CampaignLevel) {
     }
   }
   if (level.id === 'airport')
-    for (const kind of ['tower', 'tug', 'trailer']) {
+    for (const kind of ['tower', 'tug', 'trailer', 'airstairs']) {
       if (c.instances.filter((i) => i.model === kind).length !== 1) throw Error(c.id + ' / Vorfeld / ' + kind)
     }
   if (lights.size) {

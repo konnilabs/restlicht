@@ -199,7 +199,8 @@ export function renderCampaign(level: CampaignLevel) {
     }
     box(0, h - 0.048, span, 0.096, 0.228, steel)
     box(0, head + 0.045, span + 0.168, 0.09, 0.248, trim)
-    if (feature) {
+    // Pump-room numbers are printed on the enamel GLBs in the instance list.
+    if (feature && !basement) {
       const yaw = vertical ? (feature.x > x ? -half : half) : feature.z > z ? Math.PI : 0
       k.label(
         feature.landmark!.toUpperCase() + '   /   ' + String(feature.id + 1).padStart(2, '0'),
@@ -209,7 +210,7 @@ export function renderCampaign(level: CampaignLevel) {
         air ? 2.94 : 1.66,
         air ? 0.53 : 0.278,
         yaw,
-        air ? '#122739' : basement ? '#713f26' : '#54402f',
+        air ? '#122739' : '#54402f',
         air ? '#ffcd76' : '#fff2dc',
         0.95
       )

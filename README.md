@@ -106,6 +106,36 @@ Der [Bildvergleich](docs/office-druck/README.md) zeigt den Tassenaufdruck und di
 
 ## Blender-Ergänzungen für Kampagne und Klassiker
 
+| [Wasserspender mit Restfüllung](docs/Blender-Kandidaten.html#office/wasserspender-mit-restfuellung) | [Durchsagemikrofon am Gate](docs/Blender-Kandidaten.html#airport/durchsagemikrofon-am-gate) | [Faltenbalg am Deckenrohr](docs/Blender-Kandidaten.html#tunnels/faltenbalg-am-deckenrohr) |
+| --- | --- | --- |
+| [![Wasserspender mit Wasserlinie in der Flasche](docs/ausbau10/office-face.jpg)](docs/ausbau10/office-face.jpg) | [![Mikrofon von der Personalseite aus](docs/ausbau10/airport-staff.jpg)](docs/ausbau10/airport-staff.jpg) | [![Faltenbalg unter der Betondecke](docs/ausbau10/tunnels-near.jpg)](docs/ausbau10/tunnels-near.jpg) |
+
+Der [aktuelle Bildvergleich](docs/ausbau10/README.md) zeigt drei Wasserspender, zehn Durchsagemikrofone und zehn Faltenbälge. Die Wasserspender ändern die Kollisionsflächen der drei Office-Kampagnenkarten. Frühere Bestzeiten bleiben unter ihren alten Kartenversionen gespeichert. Alle neun berechneten Hauptrouten sind unverändert.
+
+| [Stechuhr mit Kartenfach](docs/Blender-Kandidaten.html#office/stechuhr-mit-kartenfach) | [Mobile Fluggasttreppe](docs/Blender-Kandidaten.html#airport/mobile-fluggasttreppe) | [Kabeltrommel auf der Wartungskiste](docs/Blender-Kandidaten.html#tunnels/kabeltrommel-auf-der-wartungskiste) |
+| --- | --- | --- |
+| [![Stechuhr mit zwei Zeitkarten](docs/ausbau9/office-face.jpg)](docs/ausbau9/office-face.jpg) | [![Fluggasttreppe zwischen Tower und Schlepper](docs/ausbau9/airport-03.jpg)](docs/ausbau9/airport-03.jpg) | [![Orange Kabeltrommel vor der Pumpe](docs/ausbau9/tunnels-coil.jpg)](docs/ausbau9/tunnels-coil.jpg) |
+
+Der [vorige Bildvergleich](docs/ausbau9/README.md) zeigt vier Stechuhren, vier mobile Fluggasttreppen und acht Kabeltrommeln. Beim Gehen an der Glasfront lässt sich beobachten, wie sich die Treppe vor dem weiter entfernten Tower verschiebt.
+
+| [Gelenkleuchte am Doppeltisch](docs/Blender-Kandidaten.html#office/gelenkleuchte-am-doppeltisch) | [Vergessener Kabinenkoffer](docs/Blender-Kandidaten.html#airport/vergessener-kabinenkoffer) | [Gesperrte Steigleiter mit Deckenluke](docs/Blender-Kandidaten.html#tunnels/gesperrte-steigleiter-mit-deckenluke) |
+| --- | --- | --- |
+| [![Gelenkleuchte unter dem eingeschalteten Deckenpanel](docs/ausbau8/office-on.jpg)](docs/ausbau8/office-on.jpg) | [![Hartschalenkoffer mit Gepäckanhänger](docs/ausbau8/airport-tag.jpg)](docs/ausbau8/airport-tag.jpg) | [![Verriegelte Leiter unter der geschlossenen Luke](docs/ausbau8/tunnels-main.jpg)](docs/ausbau8/tunnels-main.jpg) |
+
+Der [Bildvergleich zur dritten Modellrunde](docs/ausbau8/README.md) zeigt zwölf Gelenkleuchten, drei Kabinenkoffer und drei gesperrte Aufstiege. Am Fensterplatz in „Spätschicht“ lässt sich im Entwicklermodus mit **L** das Deckenpanel umschalten. Dabei verändert sich der Schatten des Gelenkarms auf Tisch und Wand.
+
+| [Wandgarderobe mit Schal](docs/Blender-Kandidaten.html#office/wandgarderobe-mit-vergessenem-schal) | [Gepäckschließfächer](docs/Blender-Kandidaten.html#airport/gepaeckschliessfaecher) | [Pumpenraumschild](docs/Blender-Kandidaten.html#tunnels/emailliertes-pumpenraumschild) |
+| --- | --- | --- |
+| [![Schal neben der Tür](docs/ausbau7/office-main.jpg)](docs/ausbau7/office-main.jpg) | [![20 Schließfächer im Westflügel](docs/ausbau7/airport-detail.jpg)](docs/ausbau7/airport-detail.jpg) | [![Emailletafel über Raum 68](docs/ausbau7/tunnels-detail.jpg)](docs/ausbau7/tunnels-detail.jpg) |
+
+Der [Bildvergleich zur zweiten Modellrunde](docs/ausbau7/README.md) zeigt vier Garderoben, drei Schließfachanlagen und 21 Emailletafeln. Die neuen Schilder schließen an allen 19 Zugängen der Kampagne sauber zwischen Zarge und Deckenrohren ab. In den integrierten Klassikern gibt es eine Garderobe und zwei der Schilder.
+
+| [Archivkartons](docs/Blender-Kandidaten.html#office/archivkartons-mit-griffschlitzen) | [Fallblattuhr](docs/Blender-Kandidaten.html#airport/doppelseitige-fallblattuhr) | [Kettenzug](docs/Blender-Kandidaten.html#tunnels/geparkter-kettenzug-ueber-der-pumpe) |
+| --- | --- | --- |
+| [![Zwei Archivkartons](docs/ausbau6/office-detail.jpg)](docs/ausbau6/office-detail.jpg) | [![05:42 Uhr am Fenster](docs/ausbau6/airport-window.jpg)](docs/ausbau6/airport-window.jpg) | [![Kettenzug über dem Motor](docs/ausbau6/tunnels-near.jpg)](docs/ausbau6/tunnels-near.jpg) |
+
+Der [Bildvergleich zur ersten Modellrunde nach Aurora Borealis](docs/ausbau6/README.md) zeigt 13 Kartonpaare im Office, drei Uhren in den Abflughallen und drei Kettenzüge über den Pumpen. Die neun Kampagnenkarten und der Office-Klassiker behalten ihre Laufwege und Bestzeiten.
+
 [![Lautsprecherzeile, Wartungsklappe und Gate B4](docs/ausbau5/ueberblick.jpg)](docs/ausbau5/README.md)
 
 Die [Lautsprecherzeile](art/blender/generated/speaker.blend) ergänzt die Gates B2 bis B4 und den Transferflügel des Airport-Klassikers. In den drei Kampagnenkarten hängen neun weitere Geräte, davon je eines in der großen Abflughalle. Die Lautsprecher bleiben stumm. Der [Bildvergleich](docs/ausgestaltung/index.html#airport/7) zeigt zwei Einbauorte.
@@ -144,7 +174,9 @@ Das [Vorfeld](src/airfield.ts) ist eine horizontale Fläche von 45 × 140 Metern
 
 Der [Kontrollturm](docs/tower-vergleich.jpg) steht am gegenüberliegenden Rand des Vorfelds. Seine Achse ist 39 m von der Glasfront entfernt. Als Maßstab dient die 2 m hohe Eingangstür. Mit Mast und Hindernisfeuer erreicht der Turm 29,38 m. Der [Seitwärtsschritt am Fenster](docs/tower-step.jpg) zeigt die Tiefenstaffelung zwischen Bodenleuchten, Turm und Hangars.
 
-### Vorschläge für den weiteren Ausbau
+### Ausgestaltung der Themenwelten
+
+Alle 15 Vorschläge aus der [Bestandsaufnahme zu Aurora Borealis](docs/ausgestaltung/aurora/README.md) sind umgesetzt. Den Abschluss bilden der [Wasserspender mit Restfüllung](docs/Blender-Kandidaten.html#office/wasserspender-mit-restfuellung), das [Durchsagemikrofon am Gate](docs/Blender-Kandidaten.html#airport/durchsagemikrofon-am-gate) und der [Faltenbalg am Deckenrohr](docs/Blender-Kandidaten.html#tunnels/faltenbalg-am-deckenrohr). Die [Standortdaten](docs/ausgestaltung/aurora/kandidaten.json) enthalten Kamerapositionen und Montagepunkte.
 
 Die [offenen Abflughallen](docs/airport-hallen/index.html) verbinden in jeder der drei Airport-Karten vier Module zu einer 20 × 20 m großen Halle. Alle 37 grün markierten Durchgänge sind verbreitert. Der [Prüfbericht](docs/airport-hallen/README.md) zeigt die neuen Wege und den Vergleich zur ursprünglichen Studie.
 
@@ -152,7 +184,7 @@ Der [Bildvergleich zur Ausgestaltung](docs/ausgestaltung/index.html) zeigt den S
 
 ### Eingebaute Blender-Modelle
 
-Die [interaktive Asset-Übersicht](docs/Blender-Kandidaten.html) enthält alle 42 umgesetzten Vorschläge und 280 verschiedene Spielansichten. Sie funktioniert offline. Ein Klick öffnet die Großansicht. Die Pfeiltasten wechseln das Bild.
+Die [interaktive Asset-Übersicht](docs/Blender-Kandidaten.html) enthält 57 umgesetzte Modelleinträge in insgesamt 364 Ansichten. Sie funktioniert offline. Ein Klick öffnet die Großansicht. Die Pfeiltasten wechseln das Bild.
 
 [Lautsprecherzeile](docs/Blender-Kandidaten.html#airport/lautsprecherzeile) · [Markierungsleuchten](docs/Blender-Kandidaten.html#airport/markierungsleuchten-am-fenster) · [Aktenvernichter](docs/Blender-Kandidaten.html#office/aktenvernichter) · [Obere Rohrschellen](docs/Blender-Kandidaten.html#tunnels/obere-rohrschellen)
 
@@ -226,7 +258,7 @@ In Ultra ist das Spiegelbild 1.280 Pixel breit, in [Hoch](docs/puddle.jpg) 768 P
 
 Für die Entwicklung stehen die [Blender-Skripte](tools/blender/), die [editierbaren Modelle](art/blender/generated/) und die [fertigen GLBs](public/assets/models/) bereit. Blender kann beim Speichern den absoluten Dateipfad in den Metadaten hinterlegen. Vor der Weitergabe geänderter Quelldateien diese Angaben prüfen.
 
-- `npm run assets:build` erzeugt die 54 [Blender-Quellen](art/blender/generated) und [GLBs mit Manifest](public/assets/models/manifest.json) neu. Getestet mit Blender 5.3.1 über die CLI. Bei Bedarf `BLENDER_BIN` auf die ausführbare Datei setzen. Nur der Neubau benötigt Blender. Für einzelne Modelle etwa `node tools/blender/build.mjs --model counter` aufrufen. Beide Pflanzenvarianten `plant` und `plant_b` verwenden dieselbe [Quelldatei](tools/blender/plant.py).
+- `npm run assets:build` erzeugt die 69 [Blender-Quellen](art/blender/generated) und [GLBs mit Manifest](public/assets/models/manifest.json) neu. Getestet mit Blender 5.3.1 über die CLI. Bei Bedarf `BLENDER_BIN` auf die ausführbare Datei setzen. Nur der Neubau benötigt Blender. Für einzelne Modelle etwa `node tools/blender/build.mjs --model counter` aufrufen. Beide Pflanzenvarianten `plant` und `plant_b` verwenden dieselbe [Quelldatei](tools/blender/plant.py).
 - `node tools/blender/build.mjs --model copier` baut gezielt den [Kopierer](art/blender/generated/copier.blend) und aktualisiert seinen Eintrag im vorhandenen Manifest. Danach prüft `npm run assets:check` alle Modelle. Die Bauteile bleiben in Blender einzeln editierbar. Der Export fasst sie pro Material zusammen und speichert die Kontaktabschattung als Vertexfarben. Das [Display](docs/copier-display.jpg) erhält seine Beschriftung und die Uhrzeit des Levels in THREE.js.
 - `node tools/blender/build.mjs --model panel` erzeugt die [Rasterleuchte](docs/panel.jpg) mit zwei Röhren, Fassungen und Reflektoren. Vier Abtastpunkte je aktiver Leuchte berechnen beim Laden den Lichtfall auf die Raumflächen. Im Betrieb folgt die Helligkeit des zuschaltbaren Deckenfelds demselben Regler wie die Emission der Röhren und die Reflexe im Gehäuse.
 - [Audioquellen und Bearbeitung](docs/AUDIO.md) dokumentieren die fünf lokal eingebundenen CC0-Aufnahmen. Der Ton startet erst nach einer Interaktion.

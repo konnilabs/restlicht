@@ -56,6 +56,21 @@ const expected = {
   shredder: [0.43, 0.68, 0.39],
   upperclamp: [0.104, 0.407, 0.232],
   speaker: [1.86, 0.36, 0.2],
+  archivebox: [0.91, 0.325, 0.44],
+  flipclock: [2.4, 3.61, 0.34],
+  hoist: [2, 1.17, 0.372],
+  coatrack: [1.04, 1.08, 0.165],
+  lockers: [3.8, 2.19, 0.09],
+  pumpsign: [1.66, 0.24, 0.036],
+  tasklamp: [0.4261, 0.51996, 0.2541],
+  suitcase: [0.275, 0.23431, 0.43911],
+  ladder: [0.88, 2.93, 1.05],
+  timeclock: [0.59, 0.66, 0.16],
+  airstairs: [2, 3.68, 5.4],
+  cablereel: [0.4, 0.44, 0.3],
+  cooler: [0.45, 1.435, 0.48],
+  gatemic: [0.16, 0.37, 0.22],
+  bellows: [0.33, 0.33, 0.48],
   phone: [0.22, 0.11, 0.235],
   trailer: [1.44, 1.2, 3.66],
   grille: [1.1, 0.5, 0.09],
@@ -67,8 +82,9 @@ const light = {
   workstation: 'StationLED', tower: 'TowerLight', lightstrip: 'StripDiffuser', beacon: 'BeaconLens',
 }
 const contacts = new Set([
-  'beacon', 'shredder', 'upperclamp', 'speaker',
-  'chargebench', 'ceilingvent', 'junctionbox',
+  'beacon', 'shredder', 'upperclamp', 'speaker', 'archivebox', 'flipclock', 'hoist',
+  'chargebench', 'ceilingvent', 'junctionbox', 'coatrack', 'lockers', 'pumpsign',
+  'tasklamp', 'suitcase', 'ladder', 'timeclock', 'airstairs', 'cablereel', 'cooler', 'gatemic', 'bellows',
   'kiosk', 'pinboard', 'pipesleeve', 'phone', 'trailer', 'grille',
   'exit', 'copier', 'desk', 'hosefeed', 'workstation', 'departure', 'pump', 'vent', 'plant', 'plant_b', 'counter', 'crate',
   'cabinet', 'controller', 'tower', 'pedestal', 'cart', 'drain', 'tray', 'shaft',
@@ -80,6 +96,21 @@ const requiredAnchors = {
   shredder: ['floor', 'window', 'control', 'feed', 'frontL', 'frontR', 'rearL', 'rearR'],
   upperclamp: ['wall', 'large', 'small', 'top', 'bottom'],
   speaker: ['wall', 'grille', 'hatch', 'vent'],
+  archivebox: ['base', 'leftGrip', 'rightGrip', 'leftLabel', 'rightLabel'],
+  flipclock: ['ceiling', 'mountL', 'mountR', 'front', 'back'],
+  hoist: ['ceiling', 'mountL', 'mountR', 'trolley', 'chain', 'hook', 'badge'],
+  coatrack: ['wall', 'rail', 'hook1', 'hook2', 'hook3', 'hook4', 'scarf', 'hem'],
+  lockers: ['wall', 'fascia', 'display', 'keypad'],
+  pumpsign: ['wall', 'mountL', 'mountR', 'print'],
+  tasklamp: ['tabletop', 'base', 'elbow', 'head', 'shade', 'bulb'],
+  suitcase: ['base', 'handle', 'zipper', 'tag', 'wheelL', 'wheelR'],
+  ladder: ['wall', 'ceiling', 'mountL', 'mountR', 'guard', 'lock'],
+  timeclock: ['wall', 'dial', 'slot', 'lever', 'rack', 'card1', 'card2'],
+  airstairs: ['floor', 'frontL', 'frontR', 'rearL', 'rearR', 'footFL', 'footFR', 'footRL', 'footRR', 'platform', 'handrail'],
+  cooler: ['floor', 'bottle', 'waterline', 'tapL', 'tapR', 'tray', 'frontL', 'frontR', 'rearL', 'rearR'],
+  gatemic: ['base', 'capsule', 'button', 'neck'],
+  bellows: ['axis', 'inlet', 'outlet', 'flangeA', 'flangeB', 'crest'],
+  cablereel: ['base', 'footFL', 'footFR', 'footRL', 'footRR', 'handle', 'front', 'plug'],
   kiosk: ['wall', 'print', 'status', 'lock'],
   pinboard: ['wall', 'felt', 'left', 'right'],
   chargebench: ['floor', 'tray', 'socketL', 'socketR'],
@@ -178,8 +209,27 @@ for (const [name, dimensions] of Object.entries(expected)) {
     const { position, normal, uv, color } = geometry.attributes
     assert.ok(position.count > 2 && normal.count === position.count, name)
     assert.ok(normal.array.every(Number.isFinite) && position.array.every(Number.isFinite), name)
+    if (['CoatrackAsh', 'CoatrackWool', 'LockerPrint', 'PumpSignEnamel', 'SuitcaseTrim',
+      'LadderGuard', 'TimeclockPrint', 'CableReelFace', 'CoolerTrim'].includes(material.name)) {
+      assert.equal(uv?.count, position.count, material.name + ' · UV')
+      assert.ok(uv.array.every(Number.isFinite))
+    }
     slots.push(material.name)
     triangles += (geometry.index?.count ?? position.count) / 3
+    if (name === 'ladder') {
+      // Only the overhead hatch can protrude beyond the wall clearance.
+      for (let i = 0; i < position.count; i++) {
+        const y = position.getY(i), z = position.getZ(i)
+        if (y < 2.85 - 1e-5) assert.ok(z <= 0.18 + 1e-5, 'Leiter · Tiefe')
+        if (y > 2.83) assert.ok(z >= 0.17 - 1e-5, 'Luke · Abstand zur Deckenleiste')
+      }
+    }
+    if (name === 'suitcase' && material.name === 'SuitcaseShell') {
+      // The bottom face rests on the inclined plane of the cart crossbars.
+      const heights = Array.from({ length: position.count }, (_, i) => position.getY(i) + 0.145 * position.getZ(i))
+      assert.ok(Math.abs(Math.min(...heights)) < 1e-5, 'Koffer · Auflage')
+      assert.ok(heights.filter((h) => Math.abs(h) < 1e-5).length >= 4, 'Koffer · Standfläche')
+    }
     if (name === 'pillar') {
       // Only the flared capital is wider than the floor footprint.
       const radius = entry.collision[0].size[0] / 2
@@ -246,7 +296,7 @@ for (const [name, dimensions] of Object.entries(expected)) {
       assert.ok(color.array.every(Number.isFinite))
     }
   })
-  assert.ok(slots.length >= (['ceilingvent', 'beacon', 'speaker'].includes(name) ? 2 : 3))
+  assert.ok(slots.length >= (['ceilingvent', 'beacon', 'speaker', 'pumpsign', 'bellows'].includes(name) ? 2 : 3))
   assert.deepEqual(slots.sort(), entry.materials)
   if (name in light) assert.ok(slots.includes(light[name]))
   if (name === 'sign') assert.ok(slots.includes('GateDisplay'))
@@ -256,6 +306,152 @@ for (const [name, dimensions] of Object.entries(expected)) {
     for (const slot of ['PlantLeaf', 'PlantPot', 'PlantSoil', 'PlantShoot', 'PlantVein']) assert.ok(slots.includes(slot))
   }
   if (name === 'controller') assert.ok(slots.includes('ControllerPrint'))
+  if (name === 'archivebox' || name === 'flipclock' || name === 'hoist') {
+    assert.deepEqual(entry.collision, [])
+    const budget = { archivebox: 1500, flipclock: 2800, hoist: 5000 }
+    assert.ok(triangles <= budget[name], name + ' · Dreiecksbudget')
+    assert.equal(slots.length, 3)
+    const { anchors } = entry
+    near(new Vector3(...anchors[name === 'archivebox' ? 'base' : 'ceiling']), [0, 0, 0], name)
+    if (name === 'archivebox') {
+      assert.deepEqual(slots, ['ArchiveBlue', 'ArchiveKraft', 'ArchivePrint'])
+      for (const side of ['left', 'right']) {
+        const grip = anchors[side + 'Grip'], label = anchors[side + 'Label']
+        assert.ok(grip[1] > label[1] && label[2] > grip[2] && label[2] > 0)
+      }
+    } else {
+      assert.ok(Math.abs(bounds.max.y) < 0.00001)
+      const dx = name === 'hoist' ? 0.78 : 0.86
+      near(new Vector3(...anchors.mountL), [-dx, 0, 0], name)
+      near(new Vector3(...anchors.mountR), [dx, 0, 0], name)
+      if (name === 'flipclock') {
+        near(new Vector3(...anchors.front), [0, -3.13, 0.17], name)
+        near(new Vector3(...anchors.back), [0, -3.13, -0.17], name)
+      } else {
+        assert.deepEqual(slots, ['HoistCoat', 'HoistIron', 'HoistSteel'])
+        assert.ok(Math.abs(anchors.hook[1] - bounds.min.y) < 0.00001)
+        assert.ok(anchors.trolley[0] === -0.44 && anchors.chain[0] === anchors.trolley[0])
+      }
+    }
+  }
+  if (name === 'cooler' || name === 'gatemic' || name === 'bellows') {
+    const { anchors } = entry
+    assert.ok(triangles <= { cooler: 3600, gatemic: 1100, bellows: 1500 }[name], name + ' · Dreiecksbudget')
+    near(new Vector3(...(anchors.floor ?? anchors.base ?? anchors.axis)), [0, 0, 0], name)
+    if (name === 'cooler') {
+      assert.deepEqual(slots, ['CoolerBottle', 'CoolerIvory', 'CoolerTrim'])
+      assert.deepEqual(entry.collision, [{ type: 'box', center: [0, 0.7175, 0], size: dimensions }])
+      assert.ok(anchors.tray[1] < anchors.tapL[1] && anchors.tapL[1] === anchors.tapR[1])
+      assert.ok(anchors.tapL[1] < anchors.waterline[1] && anchors.waterline[1] < anchors.bottle[1])
+      for (const id of ['frontL', 'frontR', 'rearL', 'rearR']) {
+        const [x, y, z] = anchors[id]
+        const ray = new Raycaster(new Vector3(x, -0.1, z), new Vector3(0, 1, 0))
+        const [hit] = ray.intersectObject(scene, true)
+        assert.ok(y === 0 && hit && Math.abs(hit.point.y) < 1e-5, name + '/' + id)
+      }
+    } else if (name === 'gatemic') {
+      assert.deepEqual(slots, ['GateMicBody', 'GateMicGrille', 'GateMicSteel'])
+      assert.deepEqual(entry.collision, [])
+      assert.ok(anchors.capsule[2] < anchors.button[2] && anchors.button[2] < anchors.neck[2])
+      assert.ok(anchors.capsule[1] > anchors.neck[1] && anchors.neck[1] > anchors.button[1])
+    } else {
+      assert.deepEqual(slots, ['BellowsIron', 'BellowsSteel'])
+      assert.deepEqual(entry.collision, [])
+      near(new Vector3(...anchors.inlet), [0, 0, -0.24], 'Einlauf')
+      near(new Vector3(...anchors.outlet), [0, 0, 0.24], 'Auslauf')
+      // A 250 mm supply pipe must pass through both flanges and all six folds.
+      for (let n = 0; n < 24; n++) {
+        const a = n * Math.PI / 12
+        const origin = new Vector3(0.1249 * Math.sin(a), 0.1249 * Math.cos(a), -0.3)
+        const ray = new Raycaster(origin, new Vector3(0, 0, 1))
+        assert.equal(ray.intersectObject(scene, true).length, 0, 'Rohrdurchlass')
+      }
+    }
+  }
+  if (name === 'timeclock' || name === 'airstairs' || name === 'cablereel') {
+    const { anchors } = entry
+    assert.deepEqual(entry.collision, [])
+    assert.ok(triangles <= { timeclock: 2000, airstairs: 5500, cablereel: 2200 }[name], name + ' · Dreiecksbudget')
+    near(new Vector3(...(anchors.wall ?? anchors.floor ?? anchors.base)), [0, 0, 0], name)
+    if (name === 'timeclock') {
+      assert.deepEqual(slots, ['TimeclockCase', 'TimeclockPrint', 'TimeclockSteel'])
+      assert.ok(Math.abs(bounds.min.z) < 1e-5)
+      // The visible halves of both cards must clear the lips of the steel pockets.
+      for (const id of ['dial', 'card1', 'card2']) {
+        const [x, y, z] = anchors[id]
+        const ray = new Raycaster(new Vector3(x, id === 'dial' ? y - 0.05 : y, 1), new Vector3(0, 0, -1))
+        const [hit] = ray.intersectObject(scene, true)
+        assert.equal(hit?.object.material.name, 'TimeclockPrint', name + '/' + id)
+        assert.ok(Math.abs(hit.point.z - z) < 0.0001)
+      }
+    } else {
+      const contacts = ['footFL', 'footFR', 'footRL', 'footRR']
+      if (name === 'airstairs') {
+        assert.deepEqual(slots, ['StairsAlloy', 'StairsPaint', 'StairsRail', 'StairsRubber'])
+        contacts.push('frontL', 'frontR', 'rearL', 'rearR')
+        assert.ok(anchors.handrail[1] > anchors.platform[1])
+      } else {
+        assert.deepEqual(slots, ['CableReelFace', 'CableReelFrame', 'CableReelLead'])
+        assert.ok(anchors.handle[1] > anchors.front[1])
+      }
+      for (const id of contacts) {
+        const [x, y, z] = anchors[id]
+        assert.equal(y, 0)
+        const ray = new Raycaster(new Vector3(x, -0.05, z), new Vector3(0, 1, 0))
+        const [hit] = ray.intersectObject(scene, true)
+        assert.ok(hit && Math.abs(hit.point.y) < 1e-5, name + '/' + id + ' · Bodenkontakt')
+      }
+    }
+  }
+  if (name === 'tasklamp' || name === 'suitcase' || name === 'ladder') {
+    assert.deepEqual(entry.collision, [])
+    assert.ok(triangles <= { tasklamp: 2300, suitcase: 3200, ladder: 2500 }[name], name + ' · Dreiecksbudget')
+    const { anchors } = entry
+    near(new Vector3(...(anchors.tabletop ?? anchors.base ?? anchors.wall)), [0, 0, 0], name)
+    if (name === 'tasklamp') {
+      assert.deepEqual(slots, ['TasklampEnamel', 'TasklampIvory', 'TasklampSteel'])
+      assert.ok(anchors.elbow[1] > anchors.base[1] && anchors.head[1] > anchors.elbow[1])
+    } else if (name === 'suitcase') {
+      assert.deepEqual(slots, ['SuitcaseRubber', 'SuitcaseShell', 'SuitcaseTrim'])
+      assert.equal(anchors.wheelL[1], anchors.wheelR[1])
+    } else {
+      assert.deepEqual(slots, ['LadderGuard', 'LadderIron', 'LadderZinc'])
+      near(new Vector3(...anchors.ceiling), [0, bounds.max.y, 0.61], name)
+      assert.equal(anchors.mountL[2], 0)
+      assert.equal(anchors.mountR[2], 0)
+    }
+  }
+  if (name === 'coatrack' || name === 'lockers' || name === 'pumpsign') {
+    assert.deepEqual(entry.collision, [])
+    near(new Vector3(...entry.anchors.wall), [0, 0, 0], name)
+    assert.ok(Math.abs(bounds.min.z) < 0.00001)
+    assert.ok(triangles <= { coatrack: 2600, lockers: 3200, pumpsign: 650 }[name], name + ' · Dreiecksbudget')
+    if (name === 'coatrack') {
+      assert.deepEqual(slots, ['CoatrackAsh', 'CoatrackSteel', 'CoatrackWool'])
+      assert.equal(entry.anchors.hook3[0], entry.anchors.scarf[0])
+      assert.ok(entry.anchors.hem[1] < entry.anchors.rail[1])
+    } else {
+      const bank = name === 'lockers'
+      assert.deepEqual(slots, bank ? ['LockerAlloy', 'LockerFrame', 'LockerPrint'] : ['PumpSignEnamel', 'PumpSignSteel'])
+      // The textured surfaces must be visible in front of the metal backing.
+      for (const id of bank ? ['fascia', 'display'] : ['print']) {
+        const [x, y, z] = entry.anchors[id]
+        const ray = new Raycaster(new Vector3(x, y, 1), new Vector3(0, 0, -1))
+        const [hit] = ray.intersectObject(scene, true)
+        assert.equal(hit?.object.material.name, bank ? 'LockerPrint' : 'PumpSignEnamel', name + '/' + id)
+        assert.ok(Math.abs(hit.point.z - z) < 0.0001)
+      }
+      if (bank) {
+        // The keypad anchor is on the backing plate between the two middle rows.
+        // Test the printed tops of the twelve individual keys instead.
+        const [x, y] = entry.anchors.keypad
+        for (const row of [-1.5, -0.5, 0.5, 1.5]) for (const column of [-1, 0, 1]) {
+          const ray = new Raycaster(new Vector3(x + column * 0.067, y + row * 0.055, 1), new Vector3(0, 0, -1))
+          assert.equal(ray.intersectObject(scene, true)[0]?.object.material.name, 'LockerPrint')
+        }
+      }
+    }
+  }
   if (name === 'speaker') {
     assert.deepEqual(entry.collision, [])
     assert.deepEqual(slots, ['SpeakerFrame', 'SpeakerGrille'])
@@ -787,7 +983,7 @@ for (const [name, dimensions] of Object.entries(expected)) {
     near(bounds.getCenter(new Vector3()), center, name)
     near(bounds.getSize(new Vector3()), size, name)
   }
-  if (contacts.has(name) && !['departure', 'controller', 'drain', 'tray', 'shaft', 'gateplate', 'traverse', 'hosereel', 'hosefeed', 'wallclock', 'pipeclamp', 'upperclamp', 'cornerguard', 'condensate', 'pinboard', 'kiosk', 'pipesleeve', 'grille', 'junctionbox', 'ceilingvent', 'speaker'].includes(name))
+  if (contacts.has(name) && !['bellows', 'departure', 'controller', 'drain', 'tray', 'shaft', 'gateplate', 'traverse', 'hosereel', 'hosefeed', 'wallclock', 'pipeclamp', 'upperclamp', 'cornerguard', 'condensate', 'pinboard', 'kiosk', 'pipesleeve', 'grille', 'junctionbox', 'ceilingvent', 'speaker', 'flipclock', 'hoist', 'lockers', 'pumpsign', 'suitcase'].includes(name))
     assert.ok(Math.abs(bounds.min.y) < 0.00001)
   if (name === 'copier') {
     const [w, , d] = entry.collision[0].size
