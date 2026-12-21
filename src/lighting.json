@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "stripLengthMeters": 2.88,
+  "shortStripLengthMeters": 1.8,
+  "hallLensHeightMeters": 6.4515,
+  "tubeLengthMeters": 1.05,
+  "tubeSpacingMeters": 0.256
+}

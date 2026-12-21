@@ -1,6 +1,8 @@
+import { qualities } from '@engine/lighting'
 import { mount, type Descriptor as Node } from '@engine/xtend'
 import { levels } from './levels'
-import { bestTime, formatTime, type Game } from './sim'
+import { formatTime, type Game } from './sim'
+import type { Preview, Progress } from './storage'
 import type { Level, Options, Pose } from './types'
 import type { CatalogEntry } from './campaign'
 import { sliders, display, type Slider } from './options'
@@ -60,6 +62,8 @@ export type Screen =
   | 'settings'
   | 'help'
 type State = {
+  transfer: { message: string; busy?: boolean; preview?: Preview; takeSettings?: boolean } | null
+  storageWarning: string
   screen: Screen
   stats: boolean
   tourHint: boolean
@@ -177,7 +181,33 @@ function menu(state: State) {
     )
   )
 }
-function settings({ options: o, inGame }: State) {
+function transfer(state: NonNullable<State['transfer']>, warning: string) {
+  const { preview, message, busy, takeSettings } = state
+  const count = (label: string, value: number) => row('option', label, span('mono', String(value)))
+  return row('scrim', row('sheet data-transfer',
+    row('sheethead', el('h2', '', preview ? 'Import prüfen' : 'Spieldaten'),
+      !busy && button('backData', 'Zurück', 'square', icon('close'))),
+    !!warning && el('p', 'storage-warning', warning),
+    !!message && h('p', { class: 'explainer', role: 'status' }, message),
+    !busy && (preview ? row('',
+      count('Neue Bestzeiten', preview.fresh),
+      count('Verbesserungen', preview.faster),
+      count('Lokal gleich oder schneller', preview.kept),
+      count('Andere Kartenversion', preview.skipped),
+      !!preview.data.settings && h('button', {
+        'data-act': 'takeSettings', class: 'option', role: 'switch', 'aria-checked': !!takeSettings,
+      }, 'Einstellungen übernehmen', span('switch')),
+      action('applyData', 'Import bestätigen', true),
+      action('cancelData', 'Abbrechen')
+    ) : row('',
+      el('p', 'explainer', 'Übertrage gespeicherte Bestzeiten und Einstellungen per Datei. Pro Kartenversion bleibt die schnellste Zeit erhalten.'),
+      action('exportData', 'Daten exportieren', true),
+      action('importData', 'Daten importieren'),
+      action('backData', 'Zurück')
+    ))
+  ))
+}
+function settings({ storageWarning, options: o, inGame }: State) {
   const select = (name: string, live: boolean) =>
     h('button', { 'data-act': 'quality' + name, class: live ? 'active' : '', 'aria-pressed': live }, name)
   function toggle(id: 'calm' | 'sound' | 'footsteps' | 'developer', name: string, hint?: Node) {
@@ -193,10 +223,11 @@ function settings({ options: o, inGame }: State) {
     row(
       'sheet settings',
       row('sheethead', el('h2', '', 'Einstellungen'), close()),
+      !!storageWarning && el('p', 'storage-warning', storageWarning),
       row(
         'option',
         'Grafik',
-        row('segments', select('Hoch', o.quality === 'Hoch'), select('Sparsam', o.quality === 'Sparsam'))
+        row('segments', ...qualities.map((q) => select(q, q === o.quality)))
       ),
       ...(Object.keys(sliders) as Slider[]).map((id) => {
         const { min, max, name, step } = sliders[id]
@@ -216,6 +247,7 @@ function settings({ options: o, inGame }: State) {
         span('dev-shortcuts', key('K'), 'Kamerafahrt', key('I'), 'Statistik')
       ),
 
+      button('data', 'Spieldaten', 'option', 'Spieldaten', span('file-action', 'Export und Import', icon('arrow'))),
       row(
         'actions',
         button('defaults', 'Zurücksetzen', 'subtle'),
@@ -247,6 +279,8 @@ function help(developer: boolean) {
           ? [
               ['Kamerafahrt', 'K'],
               ['Statistik', 'I'],
+              ['Prüflicht · Hoch und Ultra', 'F'],
+              ['Deckenpanel · Office 01', 'L'],
             ]
           : []),
       ].map(([a, b]) => row('option', a, span('mono', b))),
@@ -299,7 +333,7 @@ function screen(s: State): Node {
     case 'menu':
       return menu(s)
     case 'settings':
-      return settings(s)
+      return s.transfer ? transfer(s.transfer, s.storageWarning) : settings(s)
     case 'help':
       return help(s.options.developer)
     case 'error':
@@ -345,6 +379,7 @@ function screen(s: State): Node {
           tag,
           el('h2', '', 'Ausgang erreicht'),
           row('resulttime', formatTime(result.ms)),
+          !!s.storageWarning && el('p', 'storage-warning', s.storageWarning),
           result.record && row('record', icon('cup'), 'Neue Bestzeit'),
           stat('Bisherige Bestzeit', formatTime(result.old)),
           stat('Aktuelle Bestzeit', formatTime(result.best)),
@@ -421,9 +456,11 @@ function screen(s: State): Node {
   }
 }
 
-export function createUI(root: HTMLElement, options: Options, touchCrouch: () => boolean) {
-  const best = (entries: CatalogEntry[]) => [...levels, ...entries].map((l) => bestTime(l))
+export function createUI(root: HTMLElement, options: Options, touchCrouch: () => boolean, progress: Progress) {
+  const best = (entries: CatalogEntry[]) => [...levels, ...entries].map(progress.best)
   const initial: State = {
+    storageWarning: progress.warning,
+    transfer: null,
     screen: 'menu',
     stats: false,
     tourHint: false,

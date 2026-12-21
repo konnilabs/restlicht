@@ -4,6 +4,8 @@ import type { Command, Game } from './sim'
 export type Control =
   | 'tour'
   | 'stats'
+  | 'lamp'
+  | 'beam'
   | 'map'
   | 'pause'
   | 'resume'
@@ -98,11 +100,13 @@ export function bindInput(canvas: HTMLCanvasElement, controls: Controls) {
       if (
         controls.developer() &&
         (mode === 'play' || controls.touring()) &&
-        (e.code === 'KeyK' || e.code === 'KeyI')
+        ['KeyK', 'KeyI', 'KeyL', 'KeyF'].includes(e.code)
       ) {
         e.preventDefault()
         if (!e.repeat) {
           if (e.code === 'KeyK') controls.runtime.control('tour')
+          else if (e.code === 'KeyL') controls.runtime.control('lamp')
+          else if (e.code === 'KeyF') controls.runtime.control('beam')
           else controls.runtime.control('stats')
         }
         return

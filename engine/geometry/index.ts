@@ -1,7 +1,12 @@
-/** Ground-plane coordinates and center-based bounds in the same units as the caller's radius. */
+/** Punkt in der XZ-Ebene. Alle Abstände, Ausdehnungen und Radien verwenden dieselbe Einheit. */
 export type Point = { x: number; z: number }
+/** Achsenparalleles Rechteck mit Mittelpunkt (x, z), voller Breite w entlang X und voller Tiefe d entlang Z. */
 export type Rect = Point & { w: number; d: number }
 
+/**
+ * Prüft eine Kreisscheibe mit Mittelpunkt (x, z) und positivem Radius.
+ * Liefert true, wenn sie in kein Hindernis eindringt. Reine Berührung ist erlaubt.
+ */
 export function diskClear(solids: readonly Rect[], x: number, z: number, radius: number): boolean {
   for (const rect of solids) {
     const dx = Math.max(0, Math.abs(x - rect.x) - rect.w / 2)
@@ -11,7 +16,12 @@ export function diskClear(solids: readonly Rect[], x: number, z: number, radius:
   return true
 }
 
-// Return the first contact parameter with a rectangle or Infinity for a miss.
+/**
+ * Ermittelt den ersten Kontakt der Strecke von a nach b mit dem Rechteck r.
+ * expandX und expandZ erweitern die Halbausdehnungen in Weltkoordinaten.
+ * @returns Streckenanteil zwischen 0 und 1, bei Start im Rechteck 0,
+ * ohne Berührung Infinity.
+ */
 export function entry(a: Point, b: Point, r: Rect, expandX = 0, expandZ = 0) {
   const x = r.x - a.x,
     z = r.z - a.z,
@@ -36,8 +46,11 @@ export function entry(a: Point, b: Point, r: Rect, expandX = 0, expandZ = 0) {
   return lo <= hi ? lo : Infinity
 }
 
-// Minkowski sum of the AABB and the player disk = two strips and four
-// quarter-circles. No frame-rate-dependent sampling or square-corner bias.
+/**
+ * Liefert true, wenn eine Scheibe mit positivem Radius den gesamten Weg von
+ * a nach b ohne Eindringen zurücklegen kann. Prüft auch abgerundete Ecken und
+ * schmale Hindernisse zwischen den Endpunkten. Verändert die Positionen nicht.
+ */
 export function sweepClear(a: Point, b: Point, solids: readonly Rect[], radius: number) {
   const dx = b.x - a.x,
     dz = b.z - a.z

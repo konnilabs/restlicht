@@ -1,4 +1,14 @@
-/** One request at a time, including while paused (menus, telemetry, previews). */
+/**
+ * Erstellt das Browser-System für die Bildschleife. Als letztes System der
+ * Runtime registrieren und genau einmal starten. Der Host ruft target.frame
+ * auch in Pause mit dem Zeitstempel von requestAnimationFrame in Millisekunden auf.
+ *
+ * active ist 1 bei vorgemerktem Bild, sonst 0. afterPaint(signal) wartet zwei
+ * Bildaufrufe und gibt dem Browser damit Gelegenheit zum Zeichnen. Das Promise
+ * wird auch bei Abbruch, vor dem Start oder beim Abbau erfüllt. Anschließend den
+ * Abbruchstatus prüfen. dispose() storniert das ausstehende Bild und löst alle
+ * offenen Wartevorgänge auf.
+ */
 export function frames(target: { frame(now: number): void }) {
   const waiting = new Map<() => void, number>()
   let request: number | undefined

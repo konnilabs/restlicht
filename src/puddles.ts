@@ -1,12 +1,14 @@
+import { profiles } from '@engine/lighting'
 import * as T from 'three'
-import { random } from './levels'
+import { classicTunnelsSurface, waterFilm } from './materials'
+import { waterGrain, waterPatch, waterline } from './standingWater'
 import { dropAge, recording, type DropClock } from './drops'
 import { outlets, type FallingDrops } from './condensate'
 
 // Reflect through a fixed patch of the ground, viewed from the eye mirrored in
 // y=0. Its four corners form an off-axis near plane. Camera yaw and FOV do not
 // affect this image. The grate, pipes and off-screen lights stay in registration.
-const patch = new T.Vector4(18.14, 22.20, 4.3, 5.55)
+const patch = new T.Vector4(...waterPatch)
 const bounds = new T.Box3(
   new T.Vector3(patch.x, 0, patch.y),
   new T.Vector3(patch.x + patch.z, 0, patch.y + patch.w)
@@ -24,9 +26,7 @@ export function reflectedCamera(mirror: T.PerspectiveCamera, eye: T.Vector3) {
 }
 
 function grain() {
-  const rand = random(2308)
-  const data = Uint8Array.from({ length: 256 * 256 * 2 }, () => rand() * 256)
-  const map = new T.DataTexture(data, 256, 256, T.RGFormat)
+  const map = new T.DataTexture(waterGrain(), 256, 256, T.RGFormat)
   map.wrapS = map.wrapT = T.RepeatWrapping
   map.magFilter = map.minFilter = T.LinearFilter
   map.needsUpdate = true
@@ -37,6 +37,7 @@ export class Puddles {
   clock?: () => DropClock | undefined
   falling?: FallingDrops
   constructor(private floor: T.Material) {}
+  private lightingVersion = -1
   private target = new T.WebGLRenderTarget(1, 1)
   private mirror = new T.PerspectiveCamera()
   private frustum = new T.Frustum()
@@ -49,21 +50,21 @@ export class Puddles {
   private nextStep = 0
 
   step(x: number, z: number, elapsed: number) {
-    // Limit footfalls to the continuously flooded centre of the depression.
-    if (Math.hypot((x - 20.3) / 1.04, (z - 24.93) / 1.25) > 1) return
+    if (classicTunnelsSurface(x, z) !== waterFilm) return
     this.steps[this.nextStep].set(x, z, elapsed)
     this.nextStep = (this.nextStep + 1) % this.steps.length
   }
 
   bind(shader: T.WebGLProgramParametersWithUniforms) {
     Object.assign(shader.uniforms, {
+      uWaterRoughness: { value: waterFilm.light.roughness }, uWaterGloss: { value: waterFilm.light.reflectance },
       uPatch: { value: patch }, uGrain: { value: this.texture }, uMirror: { value: this.target.texture },
       uSteps: { value: this.steps }, uDrops: { value: this.drops }, uWaterTime: this.time, uReflection: this.distanceFade,
     })
     shader.fragmentShader = water + shader.fragmentShader
   }
 
-  update(renderer: T.WebGLRenderer, scene: T.Scene, camera: T.PerspectiveCamera, high: number, elapsed: number) {
+  update(renderer: T.WebGLRenderer, scene: T.Scene, camera: T.PerspectiveCamera, high: number, elapsed: number, lightingVersion = 0) {
     const eye = camera.position
     this.distanceFade.value = 1 - T.MathUtils.smoothstep(bounds.distanceToPoint(eye), 7, 10)
     if (this.falling) this.falling.visible = this.distanceFade.value > 0
@@ -93,8 +94,8 @@ export class Puddles {
     camera.updateMatrixWorld()
     this.projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
     if (!this.frustum.setFromProjectionMatrix(this.projection).intersectsBox(bounds)) return
-    const width = high ? 768 : 320
-    if (this.target.width === width && eye.x === this.mirror.position.x &&
+    const width = (high === 2 ? profiles.Ultra : high ? profiles.Hoch : profiles.Sparsam).reflectionSize
+    if (this.lightingVersion === lightingVersion && this.target.width === width && eye.x === this.mirror.position.x &&
         eye.z === this.mirror.position.z && eye.y === -this.mirror.position.y) return
     this.target.texture.type = high && renderer.extensions.has('EXT_color_buffer_float') ? T.HalfFloatType : T.UnsignedByteType
     this.target.setSize(width, Math.round(width * patch.w / patch.z))
@@ -106,6 +107,7 @@ export class Puddles {
     try {
       renderer.setRenderTarget(this.target)
       renderer.render(scene, this.mirror)
+      this.lightingVersion = lightingVersion
     } finally {
       renderer.setRenderTarget(previous)
       this.floor.visible = true
@@ -122,7 +124,7 @@ export class Puddles {
 const water = /* glsl */ `
 uniform vec4 uPatch;
 uniform sampler2D uGrain, uMirror;
-uniform float uWaterTime, uReflection;
+uniform float uWaterTime, uReflection, uWaterRoughness, uWaterGloss;
 uniform vec3 uDrops[2], uSteps[3];
 
 vec2 noiseAt(vec2 p) { return texture2D(uGrain, p / 256.).rg - .5; }
@@ -133,26 +135,7 @@ float lobe(vec2 p, vec2 extent) {
 vec3 wetConcrete(vec3 dry, vec2 point, vec3 viewDir) {
   vec2 uv = (point - uPatch.xy) / uPatch.zw;
   if (any(lessThan(uv,vec2(0.))) || any(greaterThan(uv,vec2(1.)))) return dry;
-  vec2 p = point - vec2(20.3,24.93);
-  // A fixed shallow depression, lobes at low spots and damp, porous margins.
-  vec2 grain = noiseAt(p * 14.);
-  vec2 grit = noiseAt(p * 76.);
-  vec2 q = p + .49*noiseAt(1.87*p) + .21*noiseAt(5.3*p) + .085*grain + .023*grit;
-  float edge = min(lobe(q, vec2(1.37,1.52)), lobe(q-vec2(.34,1.17),vec2(.65,.69)));
-  edge = min(edge,lobe(q-vec2(-.45,-1.23),vec2(.73,.65)));
-  edge = min(edge,lobe(q-vec2(1.15,-.67),vec2(.51,.42)));
-  edge = min(edge,lobe(q-vec2(-1.18,.79),vec2(.36,.3)));
-  edge = min(edge,lobe(q-vec2(-.68,1.48),vec2(.23,.14)));
-  edge = min(edge,lobe(q-vec2(.75,-1.49),vec2(.26,.17)));
-  edge = min(edge,lobe(q-vec2(-1.16,1.43),vec2(.13,.09)));
-  edge = min(edge,lobe(q-vec2(.22,1.86),vec2(.31,.19)));
-  edge = min(edge,lobe(q-vec2(.88,1.73),vec2(.18,.08)));
-  edge = min(edge,lobe(q-vec2(-.33,1.99),vec2(.12,.06)));
-  edge = min(edge,lobe(q-vec2(.97,2.14),vec2(.21,.105)));
-  // Thin, disconnected beads in the depressions of the rough concrete.
-  edge = min(edge, .245 + .52*grain.x + .21*grit.y + .46*max(0.,edge-.11));
-  float border = min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));
-  edge = max(edge,.27 - 6.*border);
+  ${waterline}
   float aa = clamp(fwidth(edge)*.65,.0025,.032);
   float film = 1. - smoothstep(-aa,aa,edge);
   float damp = 1. - smoothstep(-.018,.158,edge+.045*grit.g);
@@ -160,6 +143,7 @@ vec3 wetConcrete(vec3 dry, vec2 point, vec3 viewDir) {
   vec3 base = dry * (1.-.44*damp-.27*film);
   vec2 flow = vec2(.09,.07) * uWaterTime;
   vec2 slope = .0038*noiseAt(12.*p+flow) + .0016*noiseAt(29.*p-flow.yx) + .0009*grit;
+  slope *= .75 + 3.*uWaterRoughness;
   slope += .006*grain * smoothstep(-.16,0.,edge);
   float crest = 0.;
   for (int i=0; i<5; ++i) {
@@ -186,7 +170,7 @@ vec3 wetConcrete(vec3 dry, vec2 point, vec3 viewDir) {
   vec3 reflection = texture2D(uMirror,sampleUV).rgb;
   float fresnel = .052 + .77*pow(grazing,5.);
   float rim = (1.-smoothstep(.0,.012,abs(edge+.004))) * (.32+grain.y*.44);
-  float weight = clamp(fresnel * (film + .18*damp) + rim*.13 + .14*crest,0.,.86);
+  float weight = clamp(fresnel * (film + .18*damp) + rim*.13 + .14*crest,0.,uWaterGloss);
   return mix(base,reflection,weight*uReflection);
 }
 `

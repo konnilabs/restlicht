@@ -21,6 +21,7 @@ jobs:
           # Include root files and the build inputs, skip video and gallery archives.
           sparse-checkout: |
             arcade
+            docs/engine/api
             engine
             public
             sdk
@@ -46,11 +47,21 @@ jobs:
       - name: Engine, RESTLICHT-PWA und beide Farbflug-Varianten bauen und Bundles prüfen
         run: npm run build:all
 
+      - name: API-Dokumentation und reproduzierbare Lichtdaten prüfen
+        run: |
+          npm run docs:check
+          npm run lighting:bake -- --check
+
       - name: Chromium mit Systemabhängigkeiten installieren
         run: npx playwright install --with-deps --no-shell chromium
 
       - name: XTend-Oberflächen und Three.js-Ressourcen testen
         run: npm run test:surfaces
+
+      - name: Lichtwechsel, Schatten, Materialmasken und Grafikprofile im Browser prüfen
+        run: |
+          npm run test:lighting
+          node tests/materials-browser.mjs
 
       - name: Farbflug mit und ohne XTend-HUD im Browser testen
         run: npm run test:arcade
@@ -64,4 +75,5 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl --fail --silent --show-error --retry 20 --retry-delay 1 --retry-connrefused "$GAME_URL" -o /dev/null
           node tools/engine/smoke.mjs --tap
+          npm run test:storage
           node tools/levels/browser.mjs --no-report

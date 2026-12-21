@@ -1,3 +1,4 @@
+import { loadLightingBake } from '../src/lightingBake'
 import { renderCampaign } from '../src/renderCampaign'
 import type { CampaignLevel } from '../src/campaign'
 // Dev-only contact sheets. The game itself has no camera overrides.
@@ -16,23 +17,24 @@ const key = location.search.slice(1)
 const saved: CampaignLevel | undefined = /^(office|airport|tunnels)-[0-9]{2}$/.test(key)
   ? await (await fetch('/levels/'+key+'.json')).json() : undefined
 const level = saved ?? levels.find((l) => l.id === key)!
+await loadLightingBake(level, new AbortController().signal)
 const k = saved ? renderCampaign(saved) : { office: buildOffice, airport: buildAirport, tunnels: buildTunnels }[level.id](level)
 // A close-up can trip the copy-room sensor. Pin the requested power after
 // the sensor runs, before finish() installs the panel material updates.
-let previewPower = 0
+let previewPower = saved ? 1 : 0
 if (level.id === 'office') k.motion.push(() => { k.switch.value = previewPower })
 await k.finish()
-const options = { quality: 'Hoch' as 'Hoch' | 'Sparsam', sound: false, footsteps: false, developer: false, sensitivity: 1, bob: 0, fov: 70, calm: true }
+const options = { quality: 'Hoch' as 'Hoch' | 'Sparsam' | 'Ultra', sound: false, footsteps: false, developer: false, sensitivity: 1, bob: 0, fov: 70, calm: true }
 v.use(k, options)
 let p = level.start
 Object.assign(window, {
-  preview: ([x, z, yaw, pitch, fov = 70, quality = 'Hoch', power = 0, crouch = 0]: [
+  preview: ([x, z, yaw, pitch, fov = 70, quality = 'Hoch', power = saved ? 1 : 0, crouch = 0]: [
     number,
     number,
     number,
     number,
     number,
-    'Hoch' | 'Sparsam',
+    'Hoch' | 'Sparsam' | 'Ultra',
     number,
     number,
   ]) => {

@@ -1,24 +1,30 @@
 import { mkdtempSync, copyFileSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 import ts from 'typescript'
 
 const read = (p) => readFileSync(p, 'utf8')
 const imports = (p) => ts.preProcessFile(read(p), true, true).importedFiles.map((f) => f.fileName)
-const lib = ['core', 'browser', 'assets', 'geometry', 'three', 'xtend']
+const release = JSON.parse(read('engine/release.json'))
+const lib = release.modules
+const external = (name, spec) =>
+  (['three', 'illumination'].includes(name) && /^three(\/|$)/.test(spec)) ||
+  (name === 'xtend' && spec === '@ccslabs/xtend')
 const arg = process.argv[2]
 const tsc = resolve('node_modules/typescript/bin/tsc')
 const compile = (cwd, args) => execFileSync(process.execPath, [tsc, ...args], { cwd, stdio: 'inherit' })
 
 if (arg === 'sources') {
   for (const name of lib) {
-    for (const spec of imports('engine/' + name + '/index.ts')) {
-      assert(
-        (name === 'three' && /^three(\/|$)/.test(spec)) || (name === 'xtend' && spec === '@ccslabs/xtend'),
-        'Invalid adapter dependency ' + name + ' → ' + spec
-      )
+    const root = resolve('engine', name)
+    for (const file of readdirSync(root, { recursive: true }).filter((p) => p.endsWith('.ts'))) {
+      const path = resolve(root, file)
+      for (const spec of imports(path)) {
+        const internal = spec.startsWith('.') && !relative(root, resolve(dirname(path), spec)).startsWith('..')
+        assert(internal || external(name, spec), 'Invalid adapter dependency ' + path + ' → ' + spec)
+      }
     }
   }
   for (const dir of ['src', 'arcade']) {
@@ -74,13 +80,14 @@ if (arg === 'sources') {
   const dir = mkdtempSync(join(tmpdir(), 'rl-core-'))
   try {
     assert(!dir.startsWith(process.cwd() + '/'))
+    assert.deepEqual(JSON.parse(read('dist-engine/release.json')), release)
     for (const name of lib) {
       const base = 'dist-engine/' + name + '/index.'
       for (const ext of ['js', 'd.ts']) {
         const specs = imports(base + ext)
         for (const spec of specs)
           assert(
-            (name === 'three' && spec.startsWith('three')) || (name === 'xtend' && spec === '@ccslabs/xtend'),
+            external(name, spec) || (ext === 'd.ts' && /^\.\/[a-zA-Z0-9_./-]+$/.test(spec) && !spec.includes('..')),
             name + ' → ' + spec
           )
         if (ext === 'js' && ['three', 'xtend'].includes(name))

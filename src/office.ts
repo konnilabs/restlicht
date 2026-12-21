@@ -1,3 +1,4 @@
+import { officeLights } from './classicLamps'
 import { Mesh, MeshBasicMaterial, PlaneGeometry, SpotLight } from 'three'
 import type { Level } from './types'
 import { random } from './levels'
@@ -55,26 +56,11 @@ function paperTray(k: Kit) {
 
 export function buildOffice(level: Level) {
   const rand = random(level.seed)
-  const panels = [
-    [2, 3],
-    [6, 5.9],
-    [10.8, 3],
-    [13, 6.8],
-    [17, 3.8],
-    [18, 10.6],
-    [3.6, 10.42],
-    [5.36, 15.31],
-    [9, 17.2],
-    [12.68, 19.65],
-    [5, 22.17],
-    [9, 23.22],
-    [16.65, 15.55],
-    [16.24, 22],
-  ]
+  const { panels, lamps: fixtures } = officeLights(level)
   const H = level.ceiling
-  const lamps = panels.flatMap(([x, z]) => panelLamps(x, H, z, 0xadddff, x === 9 ? 24 : 18, 6.45))
-  lamps.push(...panelLamps(9, H, 11.64, 0xffac55, 78, 7.4), ...panelLamps(9, H, 14.67, 0xbce7ff, 30, 6.1, true))
-  for (let z = 1; z < 25; z += 5) lamps.push(lamp(0.52, 1.68, z, 0x73c2ff, 12, 5))
+  const lamps = fixtures.flatMap(({ x, y, z, color, power, range, recessed, switchable }) =>
+    recessed ? panelLamps(x, H, z, color, power, range, switchable) : [lamp(x, y, z, color, power, range)]
+  )
   const k = base(level, lamps)
   windowReflections(k, panels)
   for (const [x, z] of panels) k.model('panel', x, H, z)

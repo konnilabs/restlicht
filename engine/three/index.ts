@@ -3,10 +3,10 @@ import {
   type Camera, type Object3D, type WebGLRendererParameters,
 } from 'three'
 
-/** CSS viewport -> desired drawing-buffer scale. Keep camera rules with the game. */
+/** Erhält Fenstermaße in CSS-Pixeln und die Geräte-Pixeldichte. Liefert den gewünschten positiven Skalierungsfaktor. */
 export type Resolution = (width: number, height: number, dpr: number) => number
 
-/** One application owns one WebGL surface. It has no frame loop or simulation state. */
+/** WebGL-Ausgabe einer Anwendung. Bildschleife, Kamera und Szenenverwaltung gehören dem Aufrufer. */
 export class ThreeSurface {
   readonly renderer: WebGLRenderer
   private resolution: Resolution = (_w, _h, dpr) => dpr
@@ -14,11 +14,22 @@ export class ThreeSurface {
   private readonly onResize = () => this.resize()
   private disposed = false
 
+  /**
+   * Erstellt den Renderer auf der übergebenen Canvas und registriert einen
+   * Resize-Listener am Fenster. Fehler beim Erzeugen des WebGL-Kontexts
+   * werden weitergereicht. Für die initiale Größe einmal resize() aufrufen.
+   */
   constructor(canvas: HTMLCanvasElement, options: Omit<WebGLRendererParameters, 'canvas'> = {}) {
     this.renderer = new WebGLRenderer({ ...options, canvas })
     window.addEventListener('resize', this.onResize)
   }
 
+  /**
+   * Passt den Zeichenpuffer an das Fenster an und behält beide Rückrufe
+   * für spätere Größenänderungen bei. Die CSS-Größe bleibt unverändert.
+   * @param resolution Berechnet die Skalierung, standardmäßig die Geräte-Pixeldichte.
+   * @param afterResize Erhält die gerundeten Pixelmaße des Puffers, etwa für Renderpässe.
+   */
   resize(resolution = this.resolution, afterResize = this.afterResize) {
     if (this.disposed) return
     this.resolution = resolution
@@ -32,12 +43,20 @@ export class ThreeSurface {
     afterResize?.(w, h)
   }
 
+  /**
+   * Zeichnet die Szene mit der Kamera. Bei gesetztem postprocess übernimmt
+   * dieser Rückruf die gesamte Ausgabe einschließlich des Szenenpasses.
+   */
   render(scene: Object3D, camera: Camera, postprocess?: () => void) {
     if (this.disposed) return
     if (postprocess) postprocess()
     else this.renderer.render(scene, camera)
   }
 
+  /**
+   * Entfernt den Listener und gibt den Renderer einmal frei. resize() und render()
+   * bleiben anschließend wirkungslos. Szenen und eigene Renderpässe separat freigeben.
+   */
   dispose() {
     if (this.disposed) return
     this.disposed = true
@@ -47,9 +66,15 @@ export class ThreeSurface {
   }
 }
 
+/** Freigabevertrag für eine Ressource, etwa eine Geometrie, Textur oder ein Material. */
 export type Resource = { dispose(): void }
 
-/** Also used to mark borrowed objects (e.g. geometry and maps of a leased glTF). */
+/**
+ * Sammelt Geometrien, Materialien, direkt referenzierte Texturen und Instanzpuffer
+ * von Meshes, Linien und Punkten. Erfasst auch einzelne Texturen in Shader-Uniforms.
+ * @returns Die ergänzte Zielmenge oder eine neue Menge. Zum Schutz geliehener
+ * Ressourcen das Ergebnis für das Quellmodell an disposeTree() übergeben.
+ */
 export function collectResources(root: Object3D, target = new Set<Resource>()) {
   root.traverse((node) => {
     if (!(node instanceof Mesh || node instanceof Line || node instanceof Points)) return
@@ -67,7 +92,12 @@ export function collectResources(root: Object3D, target = new Set<Resource>()) {
   return target
 }
 
-/** Dispose only scene-owned objects, including resources created before a failed mount. */
+/**
+ * Entfernt alle Kinder von root und gibt jede erfasste eigene Ressource
+ * pro Aufruf einmal frei. Eine Freigabe mit Fehler unterbricht den Durchlauf.
+ * @param borrowed Geteilte Ressourcen, deren Eigentümer sie später selbst freigibt.
+ * @param pending Bereits angelegte Ressourcen, die noch nicht am Szenenbaum hängen.
+ */
 export function disposeTree(root: Object3D, borrowed?: ReadonlySet<Resource>, pending?: Iterable<Resource>) {
   const owned = collectResources(root)
   if (pending) for (const resource of pending) owned.add(resource)

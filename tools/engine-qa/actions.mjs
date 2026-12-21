@@ -1,3 +1,4 @@
+import { observeStorage } from '../engine/storage-observer.mjs'
 import { writeFile, mkdir } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { readJSON, reference, mode, dest, click, sel, url, run, page } from './env.mjs'
@@ -32,6 +33,7 @@ const save = {
 }
 async function controls(browser) {
   const p = await page(browser, {}, { save, prefs: { fov: 81, bob: 31, sound: true } })
+  await p.addInitScript(observeStorage)
   const audio = new Set()
   p.on('response', (r) => {
     if (r.url().includes('/audio/') && r.ok()) audio.add(new URL(r.url()).pathname)
@@ -202,7 +204,7 @@ async function controls(browser) {
   await click(p, 'pause')
   await click(p, 'menu')
   await p.waitForSelector(sel('office-01'))
-  exact.storage = await p.evaluate(() =>
+  exact.storage = mode !== 'vorher' ? await p.evaluate(() => window.readStorage()) : await p.evaluate(() =>
     Object.fromEntries(
       Object.keys(localStorage)
         .filter((k) => k.startsWith('restlicht:'))

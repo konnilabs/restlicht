@@ -150,3 +150,41 @@ describe('Eigene Schritte', () => {
     expect(sources.every((s) => s.stop.mock.calls.length === 1)).toBe(true)
   })
 })
+
+it('wechselt beim selben Lauf die realen Schrittsamples an Pfütze und Ablaufrost', () => {
+  const { ctx, graph, sources, output } = rig()
+  const level = levels.find(l => l.id === 'tunnels')!
+  const steps = createFootsteps(ctx, level, output)
+  expect(graph.createBuffer).toHaveBeenCalledTimes(15)
+  const profiles = [
+    { x: 19.95, z: 30.28 }, // Concrete
+    { x: 20.3, z: 24.93 }, // Water
+    { x: 20.7, z: 26.9 }, // Grate
+  ]
+  for (const point of profiles) {
+    steps.play(0, point)
+    steps.reset() // Compare identical sample indices.
+  }
+  expect(graph.createBuffer).toHaveBeenCalledTimes(15)
+  const [stone, water, steel] = sources.map(s => s.buffer!.getChannelData(0))
+  function energy(pcm: Float32Array, hz: number) {
+    let a = 0, b = 0
+    for (let i = 0; i < pcm.length; i++) {
+      const phase = 2 * Math.PI * hz * i / sources[0].buffer!.sampleRate
+      a += pcm[i] * Math.sin(phase)
+      b += pcm[i] * Math.cos(phase)
+    }
+    return a * a + b * b
+  }
+  // Standing water adds a band of spray. Metal rings around 430 Hz.
+  expect(energy(steel, 434)).toBeGreaterThan(10 * energy(stone, 434))
+  const brightness = (pcm: Float32Array) => {
+    let change = 0, power = 0
+    for (let i = 1; i < pcm.length; i++) {
+      change += (pcm[i] - pcm[i - 1]) ** 2
+      power += pcm[i] ** 2
+    }
+    return change / power
+  }
+  expect(brightness(water)).toBeGreaterThan(brightness(stone))
+})

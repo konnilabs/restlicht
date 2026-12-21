@@ -5,6 +5,7 @@ import '@fontsource/barlow-condensed/latin-600.css'
 import '@fontsource/barlow-condensed/latin-700.css'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import './style.css'
+import { loadLightingBake } from './lightingBake'
 import { View } from './view'
 import { CameraTour } from './tour'
 import { Monitor } from './monitor'
@@ -18,7 +19,9 @@ import { Game, type Command } from './sim'
 import { bindInput, sample, type GameRuntime, type Control } from './input'
 import { Soundscape } from './audio'
 import { createUI } from './ui'
-import { defaults, preferences, display, settingsKey, type Slider } from './options'
+import { defaults, display, type Slider } from './options'
+import { Progress } from './storage'
+import { transferActions } from './storageUI'
 import type { Options, Pose } from './types'
 
 const runtime: GameRuntime = new Runtime()
@@ -28,7 +31,8 @@ const lifetime = new AbortController()
 const listeners = { signal: lifetime.signal }
 const root = document.querySelector<HTMLElement>('#ui')!
 const canvas = document.querySelector<HTMLCanvasElement>('#world')!
-const options = preferences()
+const progress = new Progress()
+const [options] = await Promise.all([progress.initialize(), progress.levels(levels)])
 const sound = new Soundscape()
 const monitor = new Monitor()
 let tour: CameraTour | null = null
@@ -50,7 +54,11 @@ async function catalog() {
   const timeout = window.setTimeout(() => controller.abort(), 10000)
   try {
     const entries = await loadCatalog(controller.signal)
-    if (!lifetime.signal.aborted) ui.catalog(entries)
+    if (!lifetime.signal.aborted) await progress.levels(entries)
+    if (!lifetime.signal.aborted) {
+      ui.catalog(entries)
+      ui.set({ storageWarning: progress.warning })
+    }
   } catch (error) {
     if (!lifetime.signal.aborted) ui.set({ catalogError: (error as Error).message })
   } finally {
@@ -78,6 +86,8 @@ function control(command: Control) {
   if (typeof command === 'object') return void start(command.select)
   const handlers = {
     stats: toggleStats,
+    lamp: () => { if (options.developer) view?.world?.togglePanel() },
+    beam: () => { if (options.developer && view?.world) view.world.beam = !view.world.beam },
     tour: toggleTour,
     map: toggleMap,
     pause,
@@ -127,6 +137,8 @@ function toggleMap() {
   ui.game(game)
 }
 function pause() {
+  // Native file pickers can transiently steal focus while already paused.
+  if (game?.mode === 'pause' && screen() === 'settings') return
   if (!game || game.mode === 'result') return
   if (tour) {
     tour = null
@@ -183,6 +195,8 @@ async function start(index: number) {
     ])
     if (signal.aborted) return
     const level = selected ?? levels[index]
+    await loadLightingBake(level, signal)
+    if (signal.aborted) return
     if (options.sound) sound.enable(level)
     view ??= new View(canvas)
     world = selected ? renderCampaign(selected) : [buildOffice, buildAirport, buildTunnels][index](level)
@@ -192,7 +206,7 @@ async function start(index: number) {
     if (signal.aborted) return world.dispose()
     view.use(world, options)
     view.render(level.start, performance.now())
-    game = new Game(level)
+    game = new Game(level, progress.session)
     runtime.resume()
     if (document.hidden || !document.hasFocus()) runtime.control('pause')
     else ui.game(game)
@@ -212,13 +226,11 @@ async function start(index: number) {
     if (!signal.aborted) loading = null
   }
 }
-function change(settings: Partial<Options>, slider?: Slider) {
+function change(settings: Partial<Options>, slider?: Slider, persist = true) {
   Object.assign(options, settings)
-  try {
-    localStorage.setItem(settingsKey, JSON.stringify(options))
-  } catch {
-    /* settings remain in memory */
-  }
+  if (persist) void progress.patch(settings).then(() => {
+    if (progress.warning) ui.set({ storageWarning: progress.warning })
+  })
   view?.configure(options)
   if (!options.sound) sound.silence()
   ui.set({ options: { ...options }, stats: options.developer && ui.get().stats }, !slider)
@@ -262,7 +274,9 @@ function connectUI() {
     },
     listeners
   )
+  const transfer = transferActions(ui, progress, opts => change(opts, undefined, false), lifetime.signal)
   ui.listen((a) => {
+    if (screen() === 'settings' && transfer(a)) return
     if (!a || ((loading || screen() === 'loading') && a !== 'menu')) return
     if (screen() === 'menu') {
       if (/^level[012]$/.test(a)) return runtime.control({ select: Number(a.at(-1)) })
@@ -313,9 +327,10 @@ function connectUI() {
       case 'calm':
         change({ [a]: !options[a] })
         break
+      case 'qualityUltra':
       case 'qualityHoch':
       case 'qualitySparsam':
-        change({ quality: a === 'qualityHoch' ? 'Hoch' : 'Sparsam' })
+        change({ quality: a === 'qualityUltra' ? 'Ultra' : a === 'qualityHoch' ? 'Hoch' : 'Sparsam' })
         break
       case 'close':
         closeSheet()
@@ -328,7 +343,7 @@ function connectUI() {
       if (e.code !== 'Escape') return
       if (screen() === 'settings' || screen() === 'help') {
         e.preventDefault()
-        if (!e.repeat) closeSheet()
+        if (!e.repeat && !transfer('backData')) closeSheet()
       } else if (screen() === 'menu' && ui.get().theme !== null) {
         e.preventDefault()
         ui.set({ theme: null })
@@ -431,8 +446,13 @@ function draw({ now: t }: Frame) {
         input.reset()
         sound.silence()
         monitor.reset()
-        ui.game(game)
-      } else if (contact && options.sound && options.footsteps) sound.footstep(game.pose.crouch)
+        const finished = game
+        void progress.finish(finished).then(() => {
+          if (game !== finished || lifetime.signal.aborted) return
+          ui.set({ storageWarning: progress.warning })
+          ui.game(finished)
+        })
+      } else if (contact && options.sound && options.footsteps) sound.footstep(game.pose.crouch, game.pose)
     }
     if (options.developer && ui.get().stats) monitor.update(t, view)
   } else if (game.mode === 'pause' && root.dataset.screen === 'settings') {
@@ -446,12 +466,13 @@ function draw({ now: t }: Frame) {
 runtime.add({
   id: 'shell',
   start() {
-    ui = createUI(root, options, () => touchCrouch)
+    ui = createUI(root, options, () => touchCrouch, progress)
     connectUI()
   },
   dispose() {
     lifetime.abort()
     ui?.dispose()
+    progress.close()
   },
 })
 runtime.add({

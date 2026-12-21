@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { effectiveQuality, profiles, renderScale } from '@engine/lighting'
 import { ThreeSurface } from '@engine/three'
 import { createModels } from './modelAssets'
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
@@ -41,7 +42,11 @@ export class View {
     this.configure(options)
   }
   configure(options: Options) {
-    const { quality, calm } = options
+    const { calm } = options
+    const quality = effectiveQuality(options.quality, this.hdr, this.renderer.capabilities.maxTextureSize)
+    const profile = profiles[quality]
+    if (this.world && (!options.developer || !profile.shadowSize)) this.world.beam = false
+    if (this.world && !options.developer && this.world.level.campaign) this.world.switch.value = 1
     this.calm = calm
     this.bob = options.bob / 100
     this.fov = options.fov
@@ -50,20 +55,20 @@ export class View {
     if (!this.world || quality === this.quality) return
     this.releasePasses()
     this.quality = quality
-    this.world.high.value = +(quality === 'Hoch')
-    if (this.hdr && quality === 'Hoch') {
+    this.world.high.value = quality === 'Ultra' ? 2 : +(quality === 'Hoch')
+    if (this.hdr && profile.bloom) {
       const target = new T.WebGLRenderTarget(1, 1, { type: T.HalfFloatType })
-      target.samples = 2
+      target.samples = Math.min(this.renderer.capabilities.maxSamples, profile.samples)
       this.composer = new EffectComposer(this.renderer, target)
       this.composer.addPass(new RenderPass(this.world.scene, this.camera))
-      this.composer.addPass(new UnrealBloomPass(new T.Vector2(1, 1), 0.29, 0.54, 0.97))
+      this.composer.addPass(new UnrealBloomPass(new T.Vector2(1, 1), profile.bloom, 0.54, 0.97))
       this.composer.addPass(new OutputPass())
     }
     this.surface.resize(
       (w, h, dpr) => {
         this.camera.aspect = w / h
         this.camera.updateProjectionMatrix()
-        return Math.min(dpr, Math.sqrt(2350000 / (w * h)), 1.6) * (this.quality === 'Hoch' ? 1 : 0.73)
+        return renderScale(quality, w, h, dpr)
       },
       (width, height) => this.composer?.setSize(width, height)
     )
@@ -92,7 +97,9 @@ export class View {
     )
     this.camera.rotation.set(p.pitch + bounce * 0.008, p.yaw, sway * 0.017, 'YXZ')
     this.renderer.info.reset()
-    world.puddles?.update(this.renderer, world.scene, this.camera, world.high.value, world.elapsed.value)
+    this.camera.updateMatrixWorld()
+    world.updateLight(this.renderer, this.camera)
+    world.puddles?.update(this.renderer, world.scene, this.camera, world.high.value, world.elapsed.value, world.local.generation)
     const composer = this.composer
     this.surface.render(world.scene, this.camera, composer ? () => composer.render(dt) : undefined)
     this.frame++
@@ -105,6 +112,8 @@ export class View {
       height: c.height,
       quality: this.quality,
       hdr: !!this.composer,
+      probes: !!this.world?.lights.probes,
+      shadows: this.world?.local.generation ?? 0,
       eyeHeight: this.camera.position.y,
       frame: this.frame,
       calls: info.render.calls,

@@ -1,6 +1,8 @@
+import { floorFinish } from './materials'
 import { exitSurround } from './portal'
 import { DoubleSide, Mesh, MeshBasicMaterial, PlaneGeometry } from 'three'
 import { Kit } from './kit'
+import { switchablePanel } from './lightingBake'
 import { campaignLamps } from './light'
 import { city } from './city'
 import { closedSign } from './airport'
@@ -32,7 +34,7 @@ export function renderCampaign(level: CampaignLevel) {
       0,
       -half,
       office ? 0x757f92 : air ? 0xc1bcb3 : 0x666464,
-      office ? 'carpet' : air ? 'terrazzo' : 'wet',
+      floorFinish(id),
       office ? 0.98 : air ? r.w / 6 : 1.75,
       air ? 0.19 : 0.165
     )
@@ -231,9 +233,9 @@ export function renderCampaign(level: CampaignLevel) {
     if (office)
       for (let y = 2.24; y < 2.89; y += 0.085) k.box(0.127, y, depth / 2, 0.082, 0.016, depth, 0x848991, 0, 0, -0.5)
   }
-  for (const { model, x, y, z, yaw, variant, scale } of c.instances) {
+  for (const { id: mount, model, x, y, z, yaw, variant, scale } of c.instances) {
     if (model === 'sizer') baggageSizer(k, x, z, yaw)
-    else k.model(model, x, y, z, yaw, variant, scale)
+    else k.model(model, x, y, z, yaw, switchablePanel(c.id, mount) ? 'auto' : variant, scale)
     if (model === 'counter')
       k.picture(closedSign(), x + Math.sin(yaw) * 0.48, 0.581, z + Math.cos(yaw) * 0.48, 1.28, 0.32, yaw, 0.87)
     if (model === 'gateplate')

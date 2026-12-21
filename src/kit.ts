@@ -1,3 +1,7 @@
+import { LocalIllumination } from '@engine/illumination'
+import { profiles, qualities } from '@engine/lighting'
+import { finishProfile, modelProfile } from './materials'
+import { lightGradients, shadeInstance } from './incident'
 import { Visibility } from './visibility'
 import type { CampaignLevel, ModelId } from './campaign'
 import * as T from 'three'
@@ -6,7 +10,7 @@ import type { Lease } from '@engine/assets'
 import { collectResources, disposeTree, type Resource } from '@engine/three'
 import { createModels } from './modelAssets'
 import { doorProjection, sunProjection } from './projection'
-import { Lighting, type Lamp } from './light'
+import { Lighting, taskLight, type Lamp } from './light'
 import { paint, texture, type Finish } from './textures'
 import { controllerPrint } from './controllerPrint'
 import { copierDisplay } from './copierDisplay'
@@ -51,6 +55,10 @@ export class Kit {
   private visibility?: Visibility
   scene = new T.Scene()
   lights: Lighting
+  readonly local = new LocalIllumination()
+  private active?: Lamp
+  private panel?: Lamp
+  beam = false
   puddles?: Puddles
   switch = { value: 0 }
   elapsed = { value: 0 }
@@ -71,6 +79,8 @@ export class Kit {
   ) {
     this.lights = new Lighting(level, lamps)
     if (level.campaign) {
+      this.panel = lamps.find(l => l.switchable)
+      this.switch.value = 1
       this.visibility = new Visibility(level as CampaignLevel)
       this.motion.push((x, z) => this.visibility!.update(x, z))
     }
@@ -81,6 +91,16 @@ export class Kit {
     const fog = level.id === 'airport' ? 0x909db2 : level.id === 'tunnels' ? 0x203138 : 0x263346
     this.scene.background = new T.Color(fog)
     this.scene.fog = new T.FogExp2(fog, level.id === 'tunnels' ? 0.039 : 0.021)
+  }
+  togglePanel() {
+    if (this.panel) this.switch.value = 1 - this.switch.value
+  }
+  updateLight(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
+    const size = profiles[qualities[this.high.value]].shadowSize
+    if (size && !this.beam) this.active = this.lights.nearest(camera.position, this.active)
+    const power = this.active?.switchable && !this.beam ? this.switch.value : 1
+    this.local.update(renderer, this.scene, size, this.active, this.beam ? camera : undefined,
+      this.visibility?.revision ?? 0, power)
   }
   private surface(kind: Finish | 'plain') {
     const map = kind === 'plain' ? null : texture(kind)
@@ -108,6 +128,15 @@ export class Kit {
         if (kind === 'wet') this.puddles?.bind(shader)
         shader.fragmentShader = 'varying vec3 vSurface;\n' + shader.fragmentShader
         const airport = kind === 'terrazzo'
+        if (airport && this.level.campaign) {
+          shader.uniforms.uDawn = { value: this.images.get('/assets/airfield/dawn.jpg') }
+          shader.uniforms.uGlazing = { value: new T.Vector3(this.level.width, this.level.ceiling, this.level.depth) }
+          shader.uniforms.uDetail = this.high
+          shader.vertexShader = 'attribute float glazing; varying float vGlazing;\n' + shader.vertexShader.replace(
+            '#include <begin_vertex>', '#include <begin_vertex>\n vGlazing = glazing;'
+          )
+          shader.fragmentShader = 'varying float vGlazing; uniform sampler2D uDawn; uniform vec3 uGlazing; uniform float uDetail;\n' + shader.fragmentShader
+        }
         shader.fragmentShader = shader.fragmentShader.replace(
           '#include <opaque_fragment>',
           `
@@ -118,7 +147,23 @@ export class Kit {
           ${
             this.level.campaign
               ? airport
-                ? 'outgoingLight += vec3(.12,.17,.22) * gloss * (.4 + detail);'
+                ? `
+                outgoingLight += vec3(.055,.078,.115) * gloss;
+                // Project the specular ray into the actual glass frontage. Only
+                // receivers with an unblocked sky sample can reflect the dawn.
+                if (uDetail>.5 && vGlazing>0. && R.x>.01) {
+                  vec3 at = vSurface + R*((uGlazing.x-vSurface.x)/R.x);
+                  float rib = abs(mod(at.z+1.25,2.5)-1.25);
+                  float blur = mix(.29,.13,uDetail-1.);
+                  float pane = smoothstep(.08,.08+blur,rib) * smoothstep(.08,.08+blur,abs(at.y-3.68));
+                  pane *= smoothstep(.08,.35,at.y) * (1.-smoothstep(uGlazing.y-.3,uGlazing.y,at.y));
+                  pane *= step(0.,at.z)*step(at.z,uGlazing.z);
+                  float a = atan(R.z,R.x);
+                  float centre = 1.-.405285*a*a;
+                  vec2 skyUv = vec2(.5+a*(.399-.034*a*a)-.116*centre*centre,.385+1.16*R.y);
+                  vec3 sky = texture2D(uDawn,skyUv,3.-uDetail).rgb;
+                  outgoingLight += sky*vGlazing*pane*gloss*1.35;
+                }`
                 : 'outgoingLight += (0.25+1.2*detail*detail)*outgoingLight*gloss*1.6;'
               : airport
                 ? `
@@ -139,6 +184,7 @@ export class Kit {
         )
       }
     }
+    this.local.bind(mat, finishProfile(kind).light)
     return mat
   }
   private add(geo: T.BufferGeometry, color: number, kind: Finish | 'plain' = 'plain', glow = 0) {
@@ -147,6 +193,7 @@ export class Kit {
     const base = new T.Color(color)
     const col = new Float32Array(p.count * 3),
       extra = new Float32Array(p.count * 3)
+    const glazing = kind === 'terrazzo' && this.level.campaign ? new Float32Array(p.count) : null
     const spatial = geo.boundingBox ?? (geo.computeBoundingBox(), geo.boundingBox!)
     const center = spatial.getCenter(new T.Vector3())
     const key = [kind, Math.floor(center.x / 12), Math.floor(center.z / 12)].join('/')
@@ -161,9 +208,11 @@ export class Kit {
         continue
       }
       const c = this.lights.sample(p.getX(i), p.getY(i), p.getZ(i), n.getX(i), n.getY(i), n.getZ(i))
+      if (glazing) glazing[i] = this.lights.glazing
       c.multiply(base).toArray(col, 3 * i)
       this.lights.extra.multiply(base).toArray(extra, 3 * i)
     }
+    if (glazing) geo.setAttribute('glazing', new T.BufferAttribute(glazing, 1))
     geo.setAttribute('color', new T.BufferAttribute(col, 3))
     geo.setAttribute('extra', new T.BufferAttribute(extra, 3))
     this.batches.get(key)!.push(geo)
@@ -297,7 +346,7 @@ export class Kit {
     if (scale !== 1)
       matrix.scale(typeof scale === 'number' ? new T.Vector3().setScalar(scale) : new T.Vector3(...scale))
     const tint = this.lights.sample(x, Math.max(0.6, y - 0.18), z).clone()
-    tint.addScalar(0.19)
+    tint.addScalar(this.lights.probes ? 0.125 : 0.19)
     if (name === 'vent') tint.setRGB(0.34, 0.41, 0.51)
     if (name === 'beacon') tint.setScalar(1) // The beacon sits outside the terminal lighting grid.
     if (name === 'pillar') tint.setScalar(1) // The pillar shader samples the sun across its full height.
@@ -352,6 +401,7 @@ export class Kit {
         geom.computeBoundingBox()
         this.visibility.batch(mesh, geom.boundingBox!)
       }
+      this.local.cast(mesh)
       this.scene.add(mesh)
       geos.forEach((g) => g.dispose())
     }
@@ -396,11 +446,20 @@ export class Kit {
         name === 'sizer'
       )
         this.scene.add(contactShadows(name, source, items))
+      const exterior = ['beacon','vent','tower','trailer','tug'].includes(name)
+      const fixture = ['panel','lightstrip','cage','exit'].includes(name)
+      const gradient = exterior || fixture || name === 'traverse' || name === 'pillar'
+        ? undefined : lightGradients(items, this.lights)
+      if (gradient) {
+        this.cache.set('irradiance/' + key, gradient)
+        visibility?.lighting(gradient, rooms)
+      }
       source.traverse((o) => {
         if (!(o instanceof T.Mesh)) return
         const mat = o.material.clone() as T.MeshStandardMaterial
         if (mat.name === 'PanelLight' || mat.name === 'PanelFrame') {
           const update = panelEmission(mat, variant, this.switch)
+          if (this.panel && variant === 'auto') mat.emissive.setHex(taskLight)
           if (variant === 'auto') this.motion.push(update)
         }
         if (mat.name === 'ControllerPrint') {
@@ -409,7 +468,7 @@ export class Kit {
           mat.map.wrapS = mat.map.wrapT = T.ClampToEdgeWrapping
           mat.color.setScalar(1.45)
         }
-        if (mat.name.startsWith('Cabinet')) {
+        if (!this.lights.probes && mat.name.startsWith('Cabinet')) {
           // Local fill from the window or the copy-room panel, without extra scene lights.
           mat.customProgramCacheKey = () => 'cabinet-fill'
           mat.onBeforeCompile = (shader) => {
@@ -529,6 +588,18 @@ export class Kit {
           mesh.setColorAt(i, tint)
         })
         if (name === 'traverse') traverseFinish(mesh, this.lights)
+        const profile = modelProfile(mat.name)?.light
+        if (profile) {
+          mat.roughness = profile.roughness
+          mat.metalness = profile.metalness
+        }
+        if (gradient) shadeInstance(mat, gradient, this.switch)
+        if (!exterior && !fixture) {
+          this.local.bind(mat, profile ?? {
+            roughness: mat.roughness, metalness: mat.metalness, reflectance: .18 + .52*mat.metalness,
+          }, true)
+          if (!mat.transparent) this.local.cast(mesh)
+        }
         mesh.name = 'blender/' + key
         mesh.userData.source = 'blender'
         mesh.userData.model = name
@@ -540,6 +611,7 @@ export class Kit {
   dispose() {
     if (this.lifetime.signal.aborted) return
     this.lifetime.abort()
+    this.local.dispose()
     this.puddles?.dispose()
     const pending = [...this.mats.values(), ...this.cache.values(), ...Array.from(this.batches.values()).flat()]
     disposeTree(this.scene, this.borrowed, pending)

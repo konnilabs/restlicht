@@ -1,3 +1,4 @@
+import { observeStorage } from '../engine/storage-observer.mjs'
 import { writeFile, mkdir } from 'node:fs/promises'
 import { build } from 'esbuild'
 import { resolve } from 'node:path'
@@ -61,6 +62,7 @@ function observer(dt) {
 await run(async (browser, system) => {
   data.system = system
   const p = await page(browser, {}, { prefs: { quality: 'Sparsam' } })
+  if (mode !== 'vorher') await p.addInitScript(observeStorage)
   await p.addInitScript(observer, data.stepMs)
   await p.addInitScript({ content: script.outputFiles[0].text })
   await p.goto(url.base)
@@ -82,16 +84,16 @@ await run(async (browser, system) => {
     await p.evaluate(() => window.startDrive())
     await p.waitForSelector('.resulttime', { timeout: 45000 })
     await p.waitForTimeout(100)
-    const result = await p.evaluate((key) => {
+    const result = await p.evaluate(async (key) => {
       window.plan = null
       return {
         display: document.querySelector('.resulttime').textContent,
         record: !!document.querySelector('.record'),
         info: Array.from(document.querySelectorAll('.sheet .option .mono'), (el) => el.textContent),
-        stored: localStorage.getItem(key),
+        stored: window.readStorage ? (await window.readStorage())[key] : localStorage.getItem(key),
         commands: window.commands,
         entries: window.entries,
-        writes: window.writes,
+        writes: window.records?.map(r => [r.key, r.value]) ?? window.writes,
         pose: last.pose,
       }
     }, key)
@@ -119,7 +121,7 @@ await run(async (browser, system) => {
   await click(p, 'classics')
   await p.waitForSelector(sel('level0'))
   assert((await p.textContent(sel('level0'))).includes(data.runs[0].display))
-  assert.equal(await p.evaluate((k) => localStorage.getItem(k), key), data.runs[0].stored)
+  assert.equal(await p.evaluate(async (k) => window.readStorage ? (await window.readStorage())[k] : localStorage.getItem(k), key), data.runs[0].stored)
   assert.deepEqual(p.errors, [])
   data.next = 'airport'
   data.reload = true
