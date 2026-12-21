@@ -7,6 +7,7 @@
     "types": ["node", "vite/client"],
     "strict": true,
     "isolatedModules": true,
+    "resolveJsonModule": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": false,
     "allowJs": true,
@@ -18,5 +19,5 @@
       "@ccslabs/xtend-rmt-kernel": ["./.sdk/xtend/rmt-kernel/dist/scheduler.d.ts"]
     }
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts", "sdk/**/*.ts", "vite*.config.ts", "engine/**/*.ts", "tools/engine/*.ts", "tools/scene.ts", "tools/levels/**/*.ts"]
+  "include": ["src/**/*.ts", "tests/**/*.ts", "sdk/**/*.ts", "vite*.config.ts", "engine/**/*.ts", "tools/engine/*.ts", "tools/scene.ts", "tools/levels/**/*.ts", "tools/lighting/**/*.ts"]
 }

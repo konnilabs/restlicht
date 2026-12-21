@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "profiles": {
+    "carpet": {
+      "light": { "albedo": 0.18, "roughness": 0.94, "metalness": 0, "reflectance": 0.03 },
+      "step": { "attackMs": 9, "grain": 0.21, "brush": 0.62, "peak": 0.58, "ringHz": 0, "splash": 0 },
+      "physics": { "friction": 0.8, "restitution": 0.1 }
+    },
+    "terrazzo": {
+      "light": { "albedo": 0.46, "roughness": 0.31, "metalness": 0, "reflectance": 0.68 },
+      "step": { "attackMs": 3, "grain": 0.94, "brush": 0.13, "peak": 0.74, "ringHz": 0, "splash": 0 },
+      "physics": { "friction": 0.56, "restitution": 0.3 }
+    },
+    "wet": {
+      "light": { "albedo": 0.13, "roughness": 0.59, "metalness": 0, "reflectance": 0.35 },
+      "step": { "attackMs": 3, "grain": 0.59, "brush": 0.48, "peak": 0.74, "ringHz": 0, "splash": 0 },
+      "physics": { "friction": 0.65, "restitution": 0.22 }
+    },
+    "waterFilm": {
+      "light": { "albedo": 0.05, "roughness": 0.085, "metalness": 0, "reflectance": 0.86 },
+      "step": { "attackMs": 3, "grain": 0.49, "brush": 0.32, "peak": 0.72, "ringHz": 0, "splash": 0.85 },
+      "physics": { "friction": 0.33, "restitution": 0.13 }
+    },
+    "drain": {
+      "light": { "albedo": 0.12, "roughness": 0.5, "metalness": 0.42, "reflectance": 0.58 },
+      "step": { "attackMs": 1.8, "grain": 0.88, "brush": 0.15, "peak": 0.76, "ringHz": 434, "splash": 0 },
+      "physics": { "friction": 0.52, "restitution": 0.38 }
+    },
+    "plain": { "light": { "albedo": 0.24, "roughness": 0.68, "metalness": 0, "reflectance": 0.18 } },
+    "concrete": { "light": { "albedo": 0.29, "roughness": 0.86, "metalness": 0, "reflectance": 0.09 } },
+    "plaster": { "light": { "albedo": 0.53, "roughness": 0.9, "metalness": 0, "reflectance": 0.05 } },
+    "ceiling": { "light": { "albedo": 0.62, "roughness": 0.91, "metalness": 0, "reflectance": 0.08 } },
+    "fabric": { "light": { "albedo": 0.21, "roughness": 0.88, "metalness": 0, "reflectance": 0.04 } },
+    "metal": { "light": { "albedo": 0.36, "roughness": 0.37, "metalness": 0.61, "reflectance": 0.79 } },
+    "ceramic": { "light": { "albedo": 0.74, "roughness": 0.235, "metalness": 0, "reflectance": 0.7 } },
+    "laminate": { "light": { "albedo": 0.37, "roughness": 0.48, "metalness": 0.03, "reflectance": 0.29 } },
+    "screen": { "light": { "albedo": 0.035, "roughness": 0.33, "metalness": 0.07, "reflectance": 0.69 } },
+    "vinyl": { "light": { "albedo": 0.11, "roughness": 0.57, "metalness": 0.04, "reflectance": 0.34 } },
+    "brass": { "light": { "albedo": 0.25, "roughness": 0.36, "metalness": 0.63, "reflectance": 0.7 } }
+  }
+}

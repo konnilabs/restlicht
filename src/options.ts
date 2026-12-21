@@ -27,7 +27,7 @@ export function preferences() {
     const saved = JSON.parse(localStorage.getItem(settingsKey) || '{}')
     for (const key of ['sound', 'footsteps', 'developer', 'calm'] as const)
       if (typeof saved[key] === 'boolean') o[key] = saved[key]
-    if (saved.quality === 'Hoch' || saved.quality === 'Sparsam') o.quality = saved.quality
+    if (saved.quality === 'Hoch' || saved.quality === 'Sparsam' || saved.quality === 'Ultra') o.quality = saved.quality
     for (const key of Object.keys(sliders) as Slider[]) {
       const { min, max } = sliders[key]
       if (Number.isFinite(saved[key])) o[key] = Math.max(min, Math.min(max, saved[key]))

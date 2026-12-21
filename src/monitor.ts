@@ -52,6 +52,8 @@ export class Monitor {
       if (this.history.length > 48) this.history.shift()
     }
     const latest = this.history.at(-1)
+    const mode = panel.querySelector('.metric:last-child')
+    if (mode?.firstChild?.nodeType === Node.TEXT_NODE) mode.firstChild.nodeValue = stats.quality
     const fields = [
       latest ? whole.format(latest.fps) : '–',
       latest ? decimal.format(latest.ms) : '–',

@@ -1,0 +1,9 @@
+{
+  "name": "RESTLICHT",
+  "version": "0.2.0",
+  "codename": "Aurora Borealis",
+  "platform": "web",
+  "language": "TypeScript",
+  "modules": ["core", "browser", "assets", "geometry", "three", "xtend", "lighting", "materials", "storage", "illumination"],
+  "bare": ["core", "browser", "three"]
+}

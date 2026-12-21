@@ -2,10 +2,12 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { normalizePath, type Plugin } from 'vite'
 import { relative, resolve } from 'node:path'
 
+import release from '../../engine/release.json'
+
 type App = 'restlicht' | 'arcade' | 'bare'
 
 export const engineAlias = (build: boolean, bare = false) => ({
-  find: /^@engine\/(core|browser|assets|geometry|three|xtend)$/,
+  find: new RegExp('^@engine/(' + release.modules.join('|') + ')$'),
   replacement: normalizePath(
     resolve(build ? (bare ? 'dist-engine-bare' : 'dist-engine') + '/$1/index.js' : 'engine/$1/index.ts')
   ),
@@ -48,7 +50,7 @@ export function graph(app: App): Plugin {
         'browser',
         'three',
         ...(!bare ? ['xtend'] : []),
-        ...(!arcade ? ['assets', 'geometry'] : []),
+        ...(!arcade ? ['assets', 'geometry', 'lighting', 'materials', 'storage', 'illumination'] : []),
       ]
       for (const id of required)
         if (!seen.has(prefix + id + '/index.js')) this.error('Engine entry missing: ' + id)

@@ -1,3 +1,4 @@
+import { tunnelLights, wallMounts } from './classicLamps'
 import * as T from 'three'
 import { base } from './architecture'
 import { pipes } from './pipes'
@@ -6,15 +7,10 @@ import { hoseShadow } from './hosereel'
 import { lamp } from './light'
 import { random } from './levels'
 import type { Kit } from './kit'
-import type { Level, Rect } from './types'
+import type { Level } from './types'
+import { drains } from './materials'
 
-// Floor openings. A 10 mm lip on drain.glb overlaps the concrete on every side.
-const puddleDrain = { x: 20.7, z: 26.9, w: 0.94, d: 0.54 }
-export const drains: Rect[] = [
-  puddleDrain,
-  { ...puddleDrain, x: 16.32, z: 19.9 },
-  { ...puddleDrain, x: 2.3, z: 20 },
-]
+export { drains }
 
 function shaft(k: Kit) {
   // The head of the light well sees the sky. Light falls off towards
@@ -90,34 +86,6 @@ function shaft(k: Kit) {
 }
 
 const half = Math.PI / 2
-// Wall centerline and outward yaw. The cage's local origin is the back of its plate.
-const anchors = [
-  [18, 28.28, half],
-  [18, 23.3, half],
-  [19.6, 13, 0],
-  [22, 18.91, -half],
-  [16.4, 22, Math.PI],
-  [13, 13, 0],
-  [8.6, 19, 0],
-  [9, 26, Math.PI],
-  [3.7, 16, 0],
-  [0, 22.58, half],
-  [2.7, 32, Math.PI],
-  [10.78, 32, Math.PI],
-  [12, 16.93, -half],
-  [6.68, 16, Math.PI],
-  [0, 11.38, half],
-  [13.17, 10, 0],
-  [21, 9.16, -half],
-  [7.38, 7, 0],
-  [3.2, 5.69, -half],
-  [8.29, 0, 0],
-  [12, 2.2, half],
-  [18.89, 0, 0],
-  [24, 7.25, -half],
-  [14.5, 7, Math.PI],
-]
-
 const exhausts = [
   [18, 24.98, half],
   [8.4, 16, 0],
@@ -132,34 +100,11 @@ const junctions = [
   [17.66, 0, 0],
 ]
 
-// Lamp plates, grille gaskets and conduit seals sit flush on the wall.
-// Skip a mount if a new opening leaves any of its width unsupported.
-function wallMounts(level: Level, locations: number[][], halfWidth: number) {
-  const fixtures: [number, number, number][] = []
-  for (const [x, z, yaw] of locations) {
-    const vertical = Math.abs(yaw) === half
-    const wall = level.walls.find((w) =>
-      vertical
-        ? w.w < w.d && w.x === x && Math.abs(z - w.z) + halfWidth <= w.d / 2
-        : w.d < w.w && w.z === z && Math.abs(x - w.x) + halfWidth <= w.w / 2
-    )
-    if (!wall) continue
-    const offset = (vertical ? wall.w : wall.d) / 2
-    fixtures.push([x + Math.sin(yaw) * offset, z + Math.cos(yaw) * offset, yaw])
-  }
-  return fixtures
-}
-
-export function tunnelFixtures(level: Level) {
-  return wallMounts(level, anchors, 0.11)
-}
+export { tunnelFixtures } from './classicLamps'
 
 export function buildTunnels(level: Level) {
-  const fixtures = tunnelFixtures(level)
-  const lamps = fixtures.map(([x, z, a]) =>
-    lamp(x + Math.sin(a) * 0.34, 2.09, z + Math.cos(a) * 0.34, 0xff983d, 25, 5.89)
-  )
-  lamps.push(lamp(22.84, 2.31, 24.53, 0x8acfff, 35, 7.55), lamp(20.25, 1.88, 24.9, 0x66c8ff, 11, 4.6))
+  const { fixtures, lamps: sources } = tunnelLights(level)
+  const lamps = sources.map(({ x, y, z, color, power, range }) => lamp(x, y, z, color, power, range))
   const k = base(level, lamps, drains)
   for (const { x, z } of drains) k.model('drain', x, 0, z)
   for (const [x, z, a] of fixtures) k.model('cage', x, 2.11, z, a)

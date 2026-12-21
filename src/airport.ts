@@ -1,4 +1,5 @@
-import { hallLights, hallLensY, shortRatio } from './lightstrip'
+import { hallLights } from './lightstrip'
+import { airportLights } from './classicLamps'
 import { parkedTug } from './tug'
 import { terminalArt } from './wayfinding'
 import { gateplates } from './gateplates'
@@ -28,32 +29,10 @@ export function closedSign() {
 }
 
 export function buildAirport(level: Level) {
-  const transfer = []
-  const transferScale = 2.68 / 2.98
-  for (const z of [3, 9, 16, 20, 26, 32, 36])
-    for (const x of [3, 7.5, 12]) {
-      // Clear the partition and the suspended A4 sign in the low wing.
-      const lx = x === 7.5 && z === 32 ? 8.75 : x
-      const lz = x === 3 && z === 9 ? 8 : z
-      transfer.push({ ...lamp(lx, 3.82 - 0.0915, lz, 0xbcdeff, 24, 9), stripHalf: 1.44 * transferScale })
-    }
-  // Bake illumination at the exact GLB positions, including the four
-  // shortened profiles on the bearing rows. No extra WebGL lights.
-  const beams = [], strips = [], shortStrips = []
-  for (let row = 0; row < 13; row++) {
-    const bearing = row === 4 || row === 9
-    const z = 1.6 + 2.8 * row + (bearing ? 0.2 : 0)
-    const spans = bearing ? [[15.96, 25.39], [26.01, 30.05]] : [[14.95, 30.05]]
-    for (const [left, right] of spans) beams.push({ left, right, z })
-    // The window-side end cap stops 7 cm short of the mullion.
-    for (const x of bearing ? [20.8, 28.25] : [16.8, 20.8, 24.8, 28.25]) strips.push([x, z])
-    if (bearing) for (const x of [17.34, 24.26]) shortStrips.push([x, z])
-  }
-  const overhead = (length: number) => ([x, z]: number[]) => ({
-    ...lamp(x, hallLensY, z, 0xbcdeff, 10 * length, 10),
-    stripHalf: 1.44 * length,
-  })
-  const k = base(level, [...transfer, ...strips.map(overhead(1)), ...shortStrips.map(overhead(shortRatio))])
+  const { lamps, transfer, transferScale, strips, shortStrips, beams } = airportLights()
+  const k = base(level, lamps.map(({ x, y, z, color, power, range, stripHalf }) =>
+    ({ ...lamp(x, y, z, color, power, range), stripHalf })
+  ))
   parkedTug(k)
   for (const { x, z, kind, yaw } of level.obstacles) {
     if (kind === 'bench') {

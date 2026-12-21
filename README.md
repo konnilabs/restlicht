@@ -2,7 +2,7 @@
 
 [![RESTLICHT CI](https://github.com/konnilabs/restlicht/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/konnilabs/restlicht/actions/workflows/ci.yml)
 
-Die **RESTLICHT Engine** ist eine modulare TypeScript-Laufzeit für Browserspiele mit [Three.js](https://threejs.org/) und optionaler [XTend](https://github.com/konnilabs/xtend)-Oberfläche. Dieses Repository enthält die [sechs Engine-Module](engine/), das [Referenzspiel RESTLICHT](src/), das eigenständige Arcade-Beispiel [Farbflug](arcade/README.md) und die Werkzeuge zum Erstellen von Leveln und Modellen.
+Die **RESTLICHT Engine** ist eine modulare TypeScript-Laufzeit für Browserspiele mit [Three.js](https://threejs.org/) und optionaler [XTend](https://github.com/konnilabs/xtend)-Oberfläche. Dieses Repository enthält die [zehn Engine-Module](docs/engine/api/README.md), das [Referenzspiel RESTLICHT](src/), das eigenständige Arcade-Beispiel [Farbflug](arcade/README.md) und die Werkzeuge zum Erstellen von Leveln und Modellen.
 
 [Entwicklung einrichten](#lokale-entwicklung) · [Engine einbinden](docs/engine/README.md) · [Mit Docker starten](#start-mit-docker) · [Tests](#materialien-und-prüfungen) · [Lizenz](LICENSE)
 
@@ -20,6 +20,8 @@ Die Kartenwerkzeuge liegen in `tools/levels` und laufen auf dem Entwicklungsrech
 
 ## RESTLICHT Engine
 
+[0.2 „Aurora Borealis“](docs/engine/aurora-borealis.md) erweitert die TypeScript-Engine für das Web um [Lichtproben und Qualitätsprofile](docs/engine/lighting.md), [lokale Schatten](docs/engine/api/illumination.md), [gemeinsame Materialien für Licht und Ton](docs/engine/materials.md) und [Spielstände](docs/engine/storage.md). Der [API-Index](docs/engine/api/README.md) enthält alle öffentlichen Einstiegspunkte mit typgeprüften Beispielen. Das Referenzspiel behält die Versionsnummer 1.0.0.
+
 [Integration, Builds und Tests](docs/engine/README.md) · [Migrationsprotokoll](docs/engine/Migration.md) · [Vorher und nachher](docs/engine/vergleich/README.md) · [Alle zwölf Ziele](docs/engine/wege.md)
 
 `npm run build` erzeugt die Engine und die RESTLICHT-PWA. `npm run build:all` baut zusätzlich [Farbflug](arcade/README.md) mit und ohne XTend-HUD. Die beiden Arcade-Ausgaben liegen außerhalb von `dist` und des Spielcontainers.
@@ -34,7 +36,7 @@ docker compose up -d --build --wait
 
 [Spiel öffnen](http://127.0.0.1:8082/) · [Gebündelte XTend-Module](http://127.0.0.1:8082/xtend.json)
 
-Für den Erstbau ist Internetzugriff nötig. Das Image enthält nur nginx und die fertige Web-App. Die Voreinstellung bindet Port 8082 an den lokalen Rechner. Mit `PORT=8090 docker compose up -d --wait` lässt sich der Port wechseln. Weitere Befehle sind `docker compose ps` für den Status, `docker compose up -d --wait` für den normalen Start und `docker compose down` zum Beenden. Nach Änderungen den Build-Befehl wiederholen.
+Für den Erstbau ist Internetzugriff nötig. Das Image `restlicht:aurora-0.2` enthält nur nginx und die fertige Web-App. Die Voreinstellung bindet Port 8082 an den lokalen Rechner. Mit `PORT=8090 docker compose up -d --wait` lässt sich der Port wechseln. Weitere Befehle sind `docker compose ps` für den Status, `docker compose up -d --wait` für den normalen Start und `docker compose down` zum Beenden. Nach Änderungen den Build-Befehl wiederholen.
 
 Für andere Geräte einen HTTPS-Reverse-Proxy auf die App legen und am Stamm einer eigenen Domain ausliefern. Für die PWA genügen lokal Loopback oder localhost. Nach dem ersten vollständigen Laden kann man die App über das Browsermenü installieren und offline starten.
 
@@ -55,6 +57,8 @@ Der [Build](tools/precache.mjs) erzeugt die Cache-Version aus den SHA-256-Prüfs
 | Pause | Esc oder Fokusverlust | Pausentaste |
 | Kamerafahrt im Entwicklermodus | K | K antippen |
 | Statistik im Entwicklermodus | I | I antippen |
+| Prüflicht im Entwicklermodus bei Hoch und Ultra | F | Tastatur |
+| Deckenpanel in Office 01, Raum 28, im Entwicklermodus | L | Tastatur |
 
 Ab der ersten Bewegung oder dem ersten Kartenaufruf läuft die Uhr. Auf der Karte bleibt die Spielfigur stehen. Die Uhr läuft weiter. Die Karte zeigt die Blickrichtung in Gelb und das Ziel in Türkis. Bei einer Pause steht auch die Uhr. Das Überqueren der Schwelle vor den 15 Lichtlamellen löst das Ergebnis aus. Der Durchgang ist 2,42 m breit.
 
@@ -63,6 +67,10 @@ Beim Ducken sinkt die Augenhöhe in 230 ms von 1,62 auf 1,02 m. Die Gehgeschwind
 Alle zwölf Karten bleiben im Stehen lösbar. Für spätere Grundrisse nimmt `level.lowCeilings` Rechtecke mit `x` und `z` als Mittelpunkt, `w` und `d` für Breite und Tiefe sowie `clearance` für die lichte Höhe in Metern auf. Kamera, Kollision, Deckenunterseite und gestrichelter Umriss auf der Karte verwenden diese Angaben. Die Figur benötigt stehend 1,80 m und vollständig geduckt 1,20 m Platz. Ein [Testkorridor](tests/crouch.test.ts) prüft beide Grenzwerte.
 
 **Einstellungen** sind im Menü und in der Pause verfügbar. Das vertikale Sichtfeld reicht von 50° bis 110°. Standard sind 70° im Querformat und 82° im Hochformat. Die Schrittbewegung reicht von Aus bis 100 % und folgt der tatsächlich gelaufenen Strecke. Beim Einstellen in der Pause sieht man kurz eine Vorschau. Die Optionen für Blickempfindlichkeit, Ton, ruhiges Licht und Grafik werden ebenfalls gespeichert. Die Einstellung „Sparsam“ reduziert die Auflösung und verzichtet auf HDR, Bloom und Staub. Auf Touchgeräten ist sie voreingestellt.
+
+**Grafik** lässt sich während einer Pause auf Sparsam, Hoch oder Ultra stellen. Hoch und Ultra berechnen lokale Schatten. Ultra verfeinert die Schatten und Spiegelungen und ergänzt Lichtstreuung. Die Statistik zeigt die wirksame Stufe.
+
+**Einstellungen → Spieldaten** exportiert Bestzeiten und Einstellungen als `restlicht.json`. Zum Umzug die Datei in der zweiten Installation importieren, die Vorschau prüfen und die Übernahme bestätigen. Einstellungen sind optional. Je Kartenversion bleibt die schnellste Zeit erhalten. Beim ersten Start nach dem Update übernimmt die App im selben Browserprofil unter derselben Adresse die bisherigen Daten in IndexedDB.
 
 **Eigene Schritte** sind standardmäßig eingeschaltet. Bei voller Gehgeschwindigkeit hörst du etwa 101 Schritte pro Minute. Die Kamera bewegt sich im selben Takt auf und ab. Du kannst sie unabhängig vom Bobbing und von den fernen Schritten in Tunnels abschalten. Der Schalter **Ton** gilt für alle Geräusche. [Hörprobe der drei Böden](docs/entwicklermodus/Schritte.wav)
 
@@ -212,7 +220,7 @@ Die [Kamerafahrt mit Spielton](docs/tunnels-wasser.mp4) zeigt die [Pfütze](docs
 
 Die fünf stärksten [Tropfen der Aufnahme](docs/AUDIO.md) lösen kleine Wellen aus. Ohne FLAC dienen die synthetischen Tropfen als Taktgeber. Bei ausgeschaltetem Ton läuft die Animation mit der Spielzeit weiter. Wer durch die Mitte der Pfütze geht, erzeugt breitere Wellen. „Ruhiges Licht“ hält Tropfen und Wellen an. Die Spiegelung folgt weiterhin der Kamera.
 
-In [Hoch](docs/puddle.jpg) ist das Spiegelbild 768 Pixel breit, in [Sparsam](docs/puddle-low.jpg) 320 Pixel. Außerhalb des Sichtfelds oder in großer Entfernung entfällt der zusätzliche Renderdurchgang. Bei fester Augenposition genügt das gespeicherte Spiegelbild auch für einen Schwenk. Die Videos und Vergleichsbilder gehören zum Projektarchiv und werden vom Spiel nicht geladen.
+In Ultra ist das Spiegelbild 1.280 Pixel breit, in [Hoch](docs/puddle.jpg) 768 Pixel und in [Sparsam](docs/puddle-low.jpg) 320 Pixel. Außerhalb des Sichtfelds oder in großer Entfernung entfällt der zusätzliche Renderdurchgang. Bei fester Augenposition genügt das gespeicherte Spiegelbild auch für einen Schwenk. Die Videos und Vergleichsbilder gehören zum Projektarchiv und werden vom Spiel nicht geladen.
 
 ## Materialien und Prüfungen
 

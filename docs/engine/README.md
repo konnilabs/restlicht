@@ -1,5 +1,7 @@
 # RESTLICHT Engine
 
+[0.2 „Aurora Borealis“](aurora-borealis.md) · [API-Verzeichnis](api/README.md) · [Licht](lighting.md) · [Materialien](materials.md) · [Speichern](storage.md) · [MCP-Ausblick](stdio-mcp.md)
+
 [ADR-001](ADR-001-RESTLICHT-Engine.md) · [Auftrag](RESTLICHT-Codex-Engine-Extraktion.md) · [Migrationsprotokoll](Migration.md) · [Browservergleich](vergleich/README.md) · [Zwölf Zielwege](wege.md) · [Ressourcen](ressourcen.md)
 
 RESTLICHT und das Arcade-Spiel [Farbflug](../../arcade/README.md) nutzen denselben TypeScript-Kern und dieselbe Three.js-Anbindung. Das Hauptspiel behält seine zwölf Karten, seinen Spielstand und die PWA. Die Beispiele werden getrennt gebaut. Die englischen Importnamen bezeichnen private Einstiegspunkte im Workspace.
@@ -16,12 +18,12 @@ npm run build:all
 
 | Ziel | Einzelner Build | Start nach dem Build |
 | --- | --- | --- |
-| Engine mit sechs ESM-Einstiegen und Deklarationen | `npm run build:engine` | `dist-engine/<Modul>/index.js` und `index.d.ts` |
+| Engine mit zehn ESM-Einstiegen und Deklarationen | `npm run build:engine` | `dist-engine/<Modul>/index.js` und `index.d.ts` |
 | RESTLICHT | `npm run build` | `npm run preview` auf [4173](http://127.0.0.1:4173) |
 | Farbflug mit Punkten und Pausenmenü | `npm run build:arcade` | `npm run preview:arcade` auf [4174](http://127.0.0.1:4174) |
 | Farbflug ohne HUD | `npm run build:bare` | `npm run preview:bare` auf [4175](http://127.0.0.1:4175) |
 
-`npm start` öffnet die RESTLICHT-Entwicklung auf dem von Vite gemeldeten Port. Bei Änderungen an zustandsbehaftetem TypeScript oder JSON lädt Vite das Dokument vollständig neu. Für die HUD-freie Variante genügt nach `npm ci` direkt `npm run build:bare`. Ein [kontrollierter Lauf ohne SDK](belege/bare-no-sdk.log) prüft diese Unabhängigkeit. Der [Dockerfile](../../Dockerfile) liefert ausschließlich die RESTLICHT-PWA aus. Das lokale Prüfimage heißt `restlicht:engine-adr001`.
+`npm start` öffnet die RESTLICHT-Entwicklung auf dem von Vite gemeldeten Port. Bei Änderungen an zustandsbehaftetem TypeScript oder JSON lädt Vite das Dokument vollständig neu. Für die HUD-freie Variante genügt nach `npm ci` direkt `npm run build:bare`. Ein [kontrollierter Lauf ohne SDK](belege/bare-no-sdk.log) prüft diese Unabhängigkeit. Der [Dockerfile](../../Dockerfile) liefert ausschließlich die RESTLICHT-PWA aus. Ein lokales Prüfimage entsteht mit `docker build -t restlicht:aurora-0.2 .`.
 
 ![Farbflug mit XTend-HUD](arcade/dist-arcade-start.png)
 
@@ -43,7 +45,7 @@ Bei jedem Push auf einen Branch oder Tag läuft [RESTLICHT CI](https://github.co
 
 Auf Ubuntu mit Node.js 24 lädt der Workflow den festgelegten XTend-Commit. `npm test` prüft das SDK, die Importgrenzen, die Engine, das Spiel und die GLBs. `npm run build:all` baut die Engine mit Typdeklarationen, die RESTLICHT-PWA sowie Farbflug mit und ohne HUD. Die Bundleprüfung kontrolliert unter anderem, dass die Variante ohne HUD frei von XTend und RESTLICHT-Inhalten bleibt.
 
-Chromium prüft die Adapter, beide Farbflug-Builds und die RESTLICHT-Steuerung. Der Kampagnentest startet die PWA offline neu und öffnet alle neun Kampagnenkarten und die drei Klassiker. Die vollständigen Zielläufe und der Bildvergleich mit den macOS-Referenzen bleiben Teil der separaten Abnahme. Der Workflow veröffentlicht keine Builds und führt kein Deployment durch.
+Die CI vergleicht den Build mit der Markdown-Referenz und prüft die reproduzierbare Lichtberechnung. Chromium prüft die Adapter, beide Farbflug-Builds, die RESTLICHT-Steuerung, die Lichtwechsel am Bürofenster, die Materialmasken und den Datenaustausch. Der Kampagnentest startet die PWA offline neu und öffnet alle neun Kampagnenkarten und die drei Klassiker. Die vollständigen Zielläufe und der Bildvergleich mit den macOS-Referenzen bleiben Teil der separaten Abnahme. Der Workflow veröffentlicht keine Builds und führt kein Deployment durch.
 
 ## Wiederholbare Abnahme
 
@@ -54,10 +56,12 @@ npm test
 npm run build:all
 npm run test:surfaces
 npm run test:arcade
-npm run test:vergleich
+npm run docs:check
+npm run test:lighting
+npm run test:storage
 npm run test:routes
 ```
 
-Die beiden letzten Befehle verwenden isolierte lokale Server und neue Ergebnisverzeichnisse in `.tmp`. Referenzen bleiben unter [vergleich/vorher](vergleich/vorher) und [wege/vorher](wege/vorher). Die [Prüfung der Modulgrenzen](../../tools/engine/verify.mjs) ist in Test und Build integriert. `npm run check:apps` vergleicht nach den drei Builds die Ausgaben auf der Festplatte und die statischen und dynamischen Modulgraphen unter `.tmp/engine-graphs`. Der [isolierte Kerntest](../../tools/engine/verify.mjs) kopiert nur die gebaute JS-Datei und ihre Deklaration in ein temporäres Verzeichnis außerhalb des Projekts. TypeScript prüft mit ES2022, ohne DOM und globale Typen sowie mit vollständiger Deklarationsprüfung. Node führt das Beispiel dort aus.
+Der Lichttest und die Zielläufe legen ihre Ergebnisse unter `.tmp` ab. Der historische Bildvergleich `npm run test:vergleich` bezieht sich auf die Engine-Extraktion vor Aurora. Die Beleuchtung hat sich seitdem gezielt verändert. Referenzen bleiben unter [vergleich/vorher](vergleich/vorher) und [wege/vorher](wege/vorher). Die [Prüfung der Modulgrenzen](../../tools/engine/verify.mjs) ist in Test und Build integriert. `npm run check:apps` vergleicht nach den drei Builds die Ausgaben auf der Festplatte und die statischen und dynamischen Modulgraphen unter `.tmp/engine-graphs`. Der [isolierte Kerntest](../../tools/engine/verify.mjs) kopiert nur die gebaute JS-Datei und ihre Deklaration in ein temporäres Verzeichnis außerhalb des Projekts. TypeScript prüft mit ES2022, ohne DOM und globale Typen sowie mit vollständiger Deklarationsprüfung. Node führt das Beispiel dort aus.
 
 Für die etablierten Browserprüfungen nach `npm run preview` den angezeigten Port einsetzen. `GAME_URL=http://127.0.0.1:4173/ npm run test:campaign -- --no-report` prüft auch den Offline-Neustart. Die älteren Befehle `test:browser`, `test:developer`, `test:lod` und `test:visual` liefen während der Abnahme in einer Kopie, weil einzelne Skripte Screenshots oder Titelbilder im Arbeitsverzeichnis schreiben. Für eigene Wiederholungen diese Ausgaben ebenfalls isolieren.

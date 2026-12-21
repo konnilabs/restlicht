@@ -1,3 +1,4 @@
+import { observeStorage } from '../engine/storage-observer.mjs'
 // Dev-only acceptance checks. Use GAME_URL=http://127.0.0.1:8082/ for a release build.
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
@@ -24,8 +25,8 @@ const screen = (p, mode) => p.waitForSelector('#ui[data-screen="' + mode + '"]')
 const capture = (p, name) => p.screenshot({ path: output + '/' + name + '.jpg', quality: 94 })
 const stats = (p, enabled) => p.waitForSelector('#dev-stats', { state: enabled ? 'visible' : 'hidden' })
 const frame = p => p.evaluate(() => window.latest)
-const bestKeys = p => p.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('restlicht:best:')))
-const prefs = p => p.evaluate(() => JSON.parse(localStorage.getItem('restlicht:settings:v1')))
+const bestKeys = p => p.evaluate(async () => Object.keys(await window.readStorage()).filter(k => k.startsWith('restlicht:best:')))
+const prefs = p => p.evaluate(async () => (await window.readStorage())['restlicht:settings:v1'])
 const waitPlay = (p, id, after = -1) => p.waitForFunction(([expected, n]) =>
   window.latest?.id === expected && !window.latest.tour && window.latest.stats.frame > n &&
   !!document.querySelector('[data-screen=play] .run #timer'), [id, after])
@@ -45,6 +46,7 @@ async function makePage(mobile = false) {
   p.setDefaultTimeout(15000)
   p.on('pageerror', e => errors.push(e.message))
   p.on('console', m => { if (m.type() === 'error') errors.push(m.text().slice(0, 400)) })
+  await p.addInitScript(observeStorage)
   await p.addInitScript(() => {
     // Only the approach to the exit uses the existing real-input test driver.
     window.restlichtFrame = sample => {

@@ -1,3 +1,5 @@
+import { floorFinish } from './materials'
+import { exitLight } from './classicLamps'
 import { exitSurround } from './portal'
 import { Kit } from './kit'
 import type { Level, Rect } from './types'
@@ -10,7 +12,8 @@ export function base(level: Level, lamps: Lamp[], openings: readonly Rect[] = []
   const off = id === 'office',
     air = id === 'airport',
     tun = id === 'tunnels'
-  lamps.push(lamp(e.x, 1.3, e.z + 0.27, 0x68fff4, 10, 5))
+  const exit = exitLight(level)
+  lamps.push(lamp(exit.x, exit.y, exit.z, exit.color, exit.power, exit.range))
   const k = new Kit(level, lamps)
   k.plane(
     w / 2,
@@ -21,7 +24,7 @@ export function base(level: Level, lamps: Lamp[], openings: readonly Rect[] = []
     0,
     -Math.PI / 2,
     off ? 0x757f92 : air ? 0xc1bcb3 : 0x666464,
-    off ? 'carpet' : air ? 'terrazzo' : 'wet',
+    floorFinish(id),
     off ? 0.98 : 1.75,
     air ? 0.094 : 0.105,
     openings

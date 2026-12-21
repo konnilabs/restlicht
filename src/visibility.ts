@@ -1,10 +1,11 @@
 import type { Rect as RectLike } from './types'
 import type { CampaignLevel } from './campaign'
-import type { Box3, InstancedMesh, Mesh } from 'three'
+import type { Box3, DataTexture, InstancedMesh, Mesh } from 'three'
 
 // Clip the view fan through the *actual* openings. Enlarging by 12 cm covers
 // eye sway and wall reveals. Occlusion, never distance or quality, decides.
 export class Visibility {
+  revision = 0
   private size: number
   private cols: number
   private windows: (RectLike & { to: number })[][]
@@ -56,6 +57,7 @@ export class Visibility {
     for (const dx of [-0.08, 0.08]) for (const dz of [-0.08, 0.08]) origins.add(this.room(x + dx, z + dz))
     for (const id of origins) if (id !== -1) visit(id, -2 * Math.PI, 2 * Math.PI)
     if (next.size === this.visible.size && [...next].every((i) => this.visible.has(i))) return
+    this.revision++
     this.visible = next
     for (const update of this.updates) update(next)
   }
@@ -74,8 +76,21 @@ export class Visibility {
         mesh.visible = ids.some((i) => visible.has(i))
       })
   }
+  /** Keep lighting rows in the same order as instanceMatrix across every submesh. */
+  lighting(map: DataTexture, ids: number[]) {
+    const data = map.image.data
+    if (!(data instanceof Float32Array) || data.length !== ids.length * 16) throw Error('Ungültige Lichtdaten der Instanzen.')
+    const source = data.slice()
+    this.updates.push(visible => {
+      let row = 0
+      for (let i = 0; i < ids.length; ++i) {
+        if (visible.has(ids[i])) data.set(source.subarray(i * 16, i * 16 + 16), row++ * 16)
+      }
+      map.needsUpdate = true
+    })
+  }
   instances(mesh: InstancedMesh, ids: number[]) {
-    const attrs = [mesh.instanceMatrix, mesh.instanceColor!, mesh.geometry.getAttribute('lightSlope')].filter(Boolean)
+    const attrs = [mesh.instanceMatrix, mesh.instanceColor!, ...Object.values(mesh.geometry.attributes).filter((a) => 'isInstancedBufferAttribute' in a)].filter(Boolean)
     const source = attrs.map((a) => a.array.slice())
     mesh.computeBoundingSphere()
     this.updates.push((visible) => {

@@ -13,3 +13,5 @@ __pycache__/
 *.pyc
 *.blend[0-9]*
 coverage/
+
+/public/lighting/

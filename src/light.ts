@@ -1,6 +1,11 @@
+import { stripHalfLength, tubeHalfLength, tubeOffset } from './classicLamps'
+import { lightingBake, switchablePanel } from './lightingBake'
 import { Color } from 'three'
 import type { Campaign, Portal } from './campaign'
 import type { Level, Rect } from './types'
+
+// A neutral task light next to the cooler window. The same tint drives the GLB and incident light.
+export const taskLight = 0xffe6c6
 
 export type Lamp = {
   x: number
@@ -31,8 +36,10 @@ export function campaignLamps(c: Campaign): Lamp[] {
   const fixtures = new Map(c.instances.map((i) => [i.id, i]))
   return c.lights.map((l) => {
     const source = lamp(l.x, l.y, l.z, l.color, l.power, l.range)
+    source.switchable = switchablePanel(c.id, l.mount)
+    if (source.switchable) source.color.setHex(taskLight)
     const fixture = fixtures.get(l.mount)
-    if (fixture?.model === 'lightstrip') source.stripHalf = 1.44 * fixture.scale
+    if (fixture?.model === 'lightstrip') source.stripHalf = stripHalfLength * fixture.scale
     source.recessed = l.recessed
     return source
   })
@@ -49,10 +56,10 @@ export function panelLamps(
   range: number,
   switchable = false
 ): Lamp[] {
-  const offset = 0.525 / Math.sqrt(3)
+  const offset = tubeHalfLength / Math.sqrt(3)
   const sources: Lamp[] = []
   for (const dx of [-offset, offset])
-    for (const dz of [-0.128, 0.128])
+    for (const dz of [-tubeOffset, tubeOffset])
       sources.push({ ...lamp(x + dx, ceiling - 0.076, z + dz, color, power / 4, range, switchable), recessed: true })
   return sources
 }
@@ -89,7 +96,10 @@ function blockedByLintel(lintels: Lintel[], x: number, y: number, z: number, dx:
 }
 const clamp = (n: number) => Math.min(1, Math.max(0, n))
 export class Lighting {
+  readonly probes: ReturnType<typeof lightingBake>
+  private indirect = new Color()
   readonly ambient: Color
+  glazing = 0
   readonly direct = new Color()
   readonly extra = new Color()
   // Keep the vertex bake local even for hundreds of rooms. Shadow tests
@@ -134,14 +144,40 @@ export class Lighting {
     public level: Level,
     public lamps: Lamp[]
   ) {
+    this.probes = lightingBake(level)
     this.ambient = new Color(level.id === 'office' ? 0x566981 : level.id === 'airport' ? 0x929eab : 0x394857)
   }
+  /** Select the closest unobstructed key light. Hysteresis keeps the
+   * shadow projection stable when walking along the seam of two pools. */
+  nearest(eye: {x:number; y:number; z:number}, current?: Lamp) {
+    const {x,y,z} = eye
+    const tile = this.level.campaign ? this.tile(x,z) : undefined
+    let best: Lamp | undefined
+    let score = Infinity
+    for (const l of tile?.lamps ?? this.lamps) {
+      if (l.y < 1.8) continue
+      const dx=l.x-x, dz=l.z-z, dy=l.y-y
+      const distance2 = dx*dx + dz*dz + dy*dy
+      if (distance2 > l.range*l.range) continue
+      const rank = distance2 * (current === l ? .84 : 1) * (l.switchable ? .72 : 1)
+      if (rank >= score || blocked(tile?.opaque ?? this.level.walls,x,z,l.x,l.z)) continue
+      if (tile && blockedByLintel(tile.lintels,x,y,z,dx,dy,dz)) continue
+      score = rank
+      best = l
+    }
+    return best
+  }
   sample(x: number, y: number, z: number, nx = 0, ny = 0, nz = 0) {
+    this.glazing = 0
     const { id, ceiling, campaign } = this.level
     const tile = campaign ? this.tile(x, z) : undefined
     const walls = tile?.walls ?? this.level.walls,
       obstacles = tile?.props ?? this.level.obstacles
     const out = this.direct.copy(this.ambient).multiplyScalar(ny < 0 ? 0.68 : 1)
+    if (this.probes) {
+      // A residual sky term survives occlusion. Replace part of the uniform fill with local bounce.
+      if (this.probes.sample(x, y, z, this.indirect)) out.multiplyScalar(.65).add(this.indirect)
+    }
     this.extra.setRGB(0, 0, 0)
     const flat = nx === 0 && ny === 0 && nz === 0
     for (const l of tile?.lamps ?? this.lamps) {
@@ -211,6 +247,7 @@ export class Lighting {
         const pane = edge + (airport ? -0.14 : 0.14)
         const sky = blocked(tile.opaque, x, z, pane, z) ? 0 : k
         if (airport) {
+          this.glazing = sky
           const u = z - distance * 0.65,
             h = y + distance * 0.345
           const rib = clamp((Math.abs(u / 2.5 - Math.round(u / 2.5)) * 2.5 - 0.065) / (0.1 + distance * 0.025))

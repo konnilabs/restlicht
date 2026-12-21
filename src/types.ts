@@ -37,7 +37,7 @@ export type Level = {
   lowCeilings?: (Rect & { clearance: number })[]
 }
 export type Options = {
-  quality: 'Hoch' | 'Sparsam'
+  quality: import('@engine/lighting').Quality
   sound: boolean
   footsteps: boolean
   developer: boolean

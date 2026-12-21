@@ -546,6 +546,10 @@ input[type='range'] {
   border-radius: 6px;
   color: #aab5bc;
 }
+@media (max-width: 430px) {
+  .settings .segments button { padding: 8px; font-size: 12px; }
+  .settings .segments { display: flex; flex-wrap: nowrap; }
+}
 .segments .active {
   color: #0c1012;
   background: var(--amber);
@@ -1144,7 +1148,7 @@ input[type='range'] {
 @keyframes tour-hide {
   to { opacity: 0 }
 }
-@media (max-height: 740px), (max-width: 670px) {
+@media (max-height: 800px), (max-width: 670px) {
   .settings .range {
     gap: 4px;
     padding: 8px 0;
@@ -1179,4 +1183,27 @@ input[type='range'] {
   .tour-notice {
     animation: tour-hide 0s step-end 3s forwards !important;
   }
+}
+
+/* The transfer preview occupies its own sheet, including on narrow screens. */
+.file-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.file-action .icon {
+  width: 16px;
+  height: 16px;
+}
+.storage-warning,
+.data-transfer .explainer {
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+.storage-warning,
+.data-transfer [role='status'] {
+  color: var(--amber);
 }

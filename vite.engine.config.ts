@@ -1,11 +1,18 @@
 import { defineConfig } from 'vite'
+import release from './engine/release.json'
 import { resolve } from 'node:path'
 
 export default defineConfig(({ mode }) => {
   const bare = mode === 'bare'
-  const modules = bare ? ['core', 'browser', 'three'] : ['core', 'browser', 'assets', 'geometry', 'three', 'xtend']
+  const modules = bare ? release.bare : release.modules
   return {
     publicDir: false,
+    plugins: [{
+      name: 'engine-release',
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'release.json', source: JSON.stringify({ ...release, modules }, null, 2) + '\n' })
+      },
+    }],
     build: {
       target: 'es2022',
       outDir: bare ? 'dist-engine-bare' : 'dist-engine',

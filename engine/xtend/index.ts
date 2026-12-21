@@ -1,11 +1,15 @@
 import { createStore, render, schedule, type XTendDescriptor } from '@ccslabs/xtend'
+/** Initialisiert den XTend-Host. Vor dem ersten mount() auf die erfolgreiche Auflösung warten. */
 export { readyXTend } from '@ccslabs/xtend'
+/** Deklarativer XTend-Baum, den die Ansicht aus ihrem Anzeigestand ableitet. */
 export type Descriptor = XTendDescriptor
 
 type Options<S> = {
+  /** Kennung für die geplanten XTend-Aufträge dieser Ansicht. */
   name: string
+  /** Läuft nach einem vollständigen Aufbau mit dessen Anzeigestand. */
   afterPaint?: (state: S) => void
-  /** Optional fast text binding, e.g. a score or timer. */
+  /** Optionaler CSS-Selektor innerhalb von root für einzelne Textänderungen. */
   textTarget?: string
 }
 
@@ -28,7 +32,20 @@ function cancelTask(task: unknown) {
   else if (task && typeof task === 'object' && 'cancel' in task && typeof task.cancel === 'function') task.cancel()
 }
 
-/** One store and one subscription per mount. Scheduling and DOM commits stay with XTend. */
+/**
+ * Bindet einen XTend-Store an root und plant die erste Ausgabe. initial und
+ * spätere Änderungen enthalten einfache, unveränderliche Anzeigedaten ohne
+ * Zyklen. descriptor übersetzt den Stand für einen vollständigen Neuaufbau.
+ *
+ * get() liefert den zuletzt eingereichten Stand, auch vor der DOM-Aktualisierung.
+ * set(patch, draw) ersetzt geänderte Felder der obersten Ebene. Mit draw=false
+ * fordert die Änderung keinen neuen Gesamtaufbau an. text(label) aktualisiert
+ * bei gesetztem textTarget den Text. Gleiche Werte lösen keine Publikation aus.
+ *
+ * listen(dispatch) delegiert Klicks über data-act und gibt eine Abmeldefunktion
+ * zurück. stats() zählt aktive Store-Abos und Modell- oder Textpublikationen.
+ * dispose() beendet Listener, Abonnement und offene Aufträge und leert root.
+ */
 export function mount<S extends object>(
   root: HTMLElement,
   initial: S,

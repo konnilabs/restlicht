@@ -72,7 +72,7 @@ function createMix(ctx: AudioContext, level: Level) {
   const master = ctx.createGain()
   master.gain.value = 0
   master.connect(ctx.destination)
-  const footsteps = createFootsteps(ctx, level.id, master)
+  const footsteps = createFootsteps(ctx, level, master)
   const pan = ctx.createStereoPanner()
   const gain = ctx.createGain()
   const filter = ctx.createBiquadFilter()
@@ -252,8 +252,8 @@ export class Soundscape {
     }, 200)
   }
 
-  footstep(crouch: number) {
-    if (this.active && this.ctx?.state === 'running') this.mix?.footsteps.play(crouch)
+  footstep(crouch: number, at?: Pick<Pose, 'x' | 'z'>) {
+    if (this.active && this.ctx?.state === 'running') this.mix?.footsteps.play(crouch, at)
   }
 
   update(pose: Pose) {

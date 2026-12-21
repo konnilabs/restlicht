@@ -1,3 +1,4 @@
+import { observeStorage } from './storage-observer.mjs'
 // Production-browser test. Only regular movement commands cross the application boundary.
 import assert from 'node:assert/strict'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
@@ -65,12 +66,6 @@ function install() {
     }
   }
   request(pump)
-  const original = Storage.prototype.setItem
-  window.writes = []
-  Storage.prototype.setItem = function (key, value) {
-    original.call(this, key, value)
-    if (this === localStorage && key.startsWith('restlicht:best:')) window.writes.push({ key, value })
-  }
   window.begin = (points) => {
     window.progress = active = { points, warm: true, i: 1, frames: 0, distance: 0, longest: 0 }
   }
@@ -124,6 +119,7 @@ try {
   p.on('console', (e) => {
     if (e.type() === 'error') errors.push(e.text().slice(0, 250))
   })
+  await p.addInitScript(observeStorage)
   await p.addInitScript(install)
   await p.goto('http://127.0.0.1:' + server.httpServer.address().port + '/')
   const click = (action) =>
@@ -143,7 +139,7 @@ try {
         waypoint: i,
         waypoints: points?.length,
         last: window.last,
-        writes: window.writes,
+        writes: window.records,
       }
     })
   async function ready(index, id, start) {
@@ -173,7 +169,7 @@ try {
     const path = campaign ? (await read('docs/kampagne/' + id + '.json')).report.route : route(level)
     if (campaign) path.push({ x: path.at(-1).x, z: exit.z - 0.18 })
     const last = await ready(index, id, start)
-    assert.equal(await p.evaluate((key) => localStorage.getItem(key), key), null)
+    assert.equal(await p.evaluate(async (key) => (await window.readStorage())[key] ?? null, key), null)
     console.log(id, 'start')
     await p.evaluate((path) => window.begin(path), path)
     await p.waitForSelector('.resulttime', { timeout: 180000 })
@@ -185,7 +181,7 @@ try {
     assert.equal(run.writes.length, index + 1)
     const write = run.writes.at(-1)
     assert.equal(write.key, key)
-    assert.equal(await p.evaluate((key) => localStorage.getItem(key), key), write.value)
+    assert.equal(await p.evaluate(async (key) => (await window.readStorage())[key] ?? null, key), write.value)
     const ms = Number(write.value)
     assert.ok(ms > 0 && Number.isFinite(ms))
     assert.ok(Math.abs(ms - ((run.frames - 1) * 1000) / 12) < 0.01)
@@ -253,7 +249,7 @@ try {
   }
   await click('classics')
   for (let i = 0; i < 3; i++) assert.equal(await best('level' + i), results[i].score)
-  assert.deepEqual(await p.evaluate(() => window.writes), [])
+  assert.deepEqual(await p.evaluate(() => window.records), [])
   assert.deepEqual(errors, [])
   await save('routes.json', {
     browser: browser.version(),
@@ -297,7 +293,7 @@ try {
         .evaluate(() => ({
           last: window.last,
           screen: document.querySelector('#ui')?.dataset.screen,
-          writes: window.writes,
+          writes: window.records,
           body: document.body.innerText,
           frames: window.progress?.frames,
           waypoint: window.progress?.i,

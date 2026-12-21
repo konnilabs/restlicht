@@ -19,35 +19,20 @@ export const IDLE: Command = { forward: 0, right: 0, turn: 0, lookX: 0, lookY: 0
 
 type Store = Pick<Storage, 'getItem' | 'setItem'> | null
 const temporary = new Map<string, string>()
-const fallback: Store = {
-  getItem(key) {
-    if (temporary.has(key)) return temporary.get(key)!
-    try {
-      return globalThis.localStorage.getItem(key)
-    } catch {
-      return null
-    }
-  },
-  setItem(key, value) {
-    try {
-      globalThis.localStorage.setItem(key, value)
-      temporary.delete(key)
-    } catch {
-      temporary.set(key, value)
-    }
-  },
-}
-function browserStore(): Store {
-  return fallback
+// A synchronous, session-only projection for standalone simulations. The application injects
+// its own projection and submits the completed run to the async storage host outside the tick.
+const session: Store = {
+  getItem: key => temporary.get(key) ?? null,
+  setItem: (key, value) => temporary.set(key, value),
 }
 
-function scoreKey(level: Level | CatalogEntry) {
+export function scoreKey(level: Level | CatalogEntry) {
   const entry = 'revision' in level ? level : level.campaign
   if (entry) return `restlicht:best:campaign:${entry.id}:${entry.revision}`
   return `restlicht:best:${level.id}:${level.seed}:${level.version}`
 }
 
-export function bestTime(level: Level | CatalogEntry, storage: Store = browserStore()): number | null {
+export function bestTime(level: Level | CatalogEntry, storage: Store = session): number | null {
   try {
     const time = Number(storage?.getItem(scoreKey(level)))
     if (Number.isFinite(time) && time > 0) return time
@@ -90,7 +75,7 @@ export class Game {
   private since = 0
   private held = 0
 
-  constructor(level: Level, storage: Store = browserStore(), now = () => performance.now()) {
+  constructor(level: Level, storage: Store = session, now = () => performance.now()) {
     this.level = level
     this.solids = [...level.walls, ...level.obstacles]
     this.lowCeilings = (level.lowCeilings ?? []).filter((c) => c.clearance < eyeHeight(0) + HEAD)

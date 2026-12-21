@@ -1,7 +1,10 @@
+import { hallLensY, shortRatio, stripHalfLength } from './classicLamps'
 import type { MeshStandardMaterial } from 'three'
 import type { Kit } from './kit'
 import { reflectStrips } from './panorama'
 import { paint } from './textures'
+
+export { hallLensY, shortRatio }
 
 // Keep the cover luminous across its full length. The diffuser loses
 // brightness only where it turns into the channel and under the end caps.
@@ -40,9 +43,6 @@ export function lightstripFinish(mat: MeshStandardMaterial) {
   }
 }
 
-export const hallLensY = 6.4515
-export const shortRatio = 1.8 / 2.88
-
 export function hallLights(k: Kit, long: number[][], short: number[][]) {
   // The lens underside stays at its original height. Each shoe meets the
   // beam 91.5 mm above it. The four short spans scale on the rail axis only.
@@ -59,7 +59,7 @@ export function hallLights(k: Kit, long: number[][], short: number[][]) {
     g.filter = 'blur(2px)'
     g.fillRect(32, 39, 448, 18)
   })
-  const width = 2.88 * 512 / 448
+  const width = 2 * stripHalfLength * 512 / 448
   reflectStrips(k, long, k.level.width, y, width, 0.68, reflection, 0.067)
   reflectStrips(k, short, k.level.width, y, width * ratio, 0.68, reflection, 0.067)
 }
