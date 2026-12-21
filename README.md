@@ -1,5 +1,7 @@
 # RESTLICHT Game Engine
 
+[![RESTLICHT CI](https://github.com/konnilabs/restlicht/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/konnilabs/restlicht/actions/workflows/ci.yml)
+
 Die **RESTLICHT Engine** ist eine modulare TypeScript-Laufzeit für Browserspiele mit [Three.js](https://threejs.org/) und optionaler [XTend](https://github.com/konnilabs/xtend)-Oberfläche. Dieses Repository enthält die [sechs Engine-Module](engine/), das [Referenzspiel RESTLICHT](src/), das eigenständige Arcade-Beispiel [Farbflug](arcade/README.md) und die Werkzeuge zum Erstellen von Leveln und Modellen.
 
 [Entwicklung einrichten](#lokale-entwicklung) · [Engine einbinden](docs/engine/README.md) · [Mit Docker starten](#start-mit-docker) · [Tests](#materialien-und-prüfungen) · [Lizenz](LICENSE)

@@ -37,6 +37,14 @@ Das [typgeprüfte ausführbare Beispiel](../../arcade/main.ts) zeigt den vollst�
 4. Eine `ThreeSurface` aus `@engine/three` an die Canvas binden. Bei Bedarf `mount` aus `@engine/xtend` nach `readyXTend()` verwenden. Die [Punkteprojektion](../../arcade/hud.ts) sendet nur Punktzahl und Pausenstatus. Ein Tipp liefert die Zielkoordinaten als einmalige Aktion. [Round.step](../../arcade/round.ts) entscheidet über den Punkt, das HUD zeichnet die geänderte Zahl. Bei RESTLICHT führen M, 5 und die HUD-Taste über denselben Kartenbefehl zu Game und zur aktualisierten XTend-Ansicht.
 5. Optional löst `AssetPool` aus `@engine/assets` IDs gegen das eigene Manifest auf. Pro Nutzer eine Lease anfordern und wieder freigeben. `@engine/geometry` bietet Rechtecke sowie Kreis- und Wegprüfungen. Farbflug braucht beides nicht. Am Ende `rt.dispose()` aufrufen. Die Systeme geben in umgekehrter Reihenfolge ihre Listener, Abonnements und Ressourcen frei.
 
+## GitHub Actions
+
+Bei jedem Push auf einen Branch oder Tag läuft [RESTLICHT CI](https://github.com/konnilabs/restlicht/actions/workflows/ci.yml). Unter **Actions → RESTLICHT CI → Run workflow** lässt sich ein Lauf auch manuell anstoßen. Die [Workflow-Datei](../../.github/workflows/ci.yml) legt die einzelnen Schritte fest.
+
+Auf Ubuntu mit Node.js 24 lädt der Workflow den festgelegten XTend-Commit. `npm test` prüft das SDK, die Importgrenzen, die Engine, das Spiel und die GLBs. `npm run build:all` baut die Engine mit Typdeklarationen, die RESTLICHT-PWA sowie Farbflug mit und ohne HUD. Die Bundleprüfung kontrolliert unter anderem, dass die Variante ohne HUD frei von XTend und RESTLICHT-Inhalten bleibt.
+
+Chromium prüft die Adapter, beide Farbflug-Builds und die RESTLICHT-Steuerung. Der Kampagnentest startet die PWA offline neu und öffnet alle neun Kampagnenkarten und die drei Klassiker. Die vollständigen Zielläufe und der Bildvergleich mit den macOS-Referenzen bleiben Teil der separaten Abnahme. Der Workflow veröffentlicht keine Builds und führt kein Deployment durch.
+
 ## Wiederholbare Abnahme
 
 Nach der Einrichtung mit lokalen Playwright-Browsern im Projektstamm ausführen. Für die Browserprüfungen wird Chromium benötigt, für den zusätzlichen WebKit-Lauf auch WebKit. Fehlende Browser lassen sich mit `npx playwright install chromium webkit` installieren.

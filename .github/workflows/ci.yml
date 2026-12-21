@@ -1,0 +1,67 @@
+name: RESTLICHT CI
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Engine, RESTLICHT und Farbflug
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Quellcode und Laufzeit-Assets auschecken
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Include root files and the build inputs, skip video and gallery archives.
+          sparse-checkout: |
+            arcade
+            engine
+            public
+            sdk
+            src
+            tests
+            tools
+
+      - name: Node.js 24 einrichten
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Festgelegten XTend-Commit laden und prüfen
+        run: npm run sdk:sync
+
+      - name: SDK, Modulgrenzen, Engine, Spiel und Modelle testen
+        run: npm test
+
+      - name: Engine, RESTLICHT-PWA und beide Farbflug-Varianten bauen und Bundles prüfen
+        run: npm run build:all
+
+      - name: Chromium mit Systemabhängigkeiten installieren
+        run: npx playwright install --with-deps --no-shell chromium
+
+      - name: XTend-Oberflächen und Three.js-Ressourcen testen
+        run: npm run test:surfaces
+
+      - name: Farbflug mit und ohne XTend-HUD im Browser testen
+        run: npm run test:arcade
+
+      - name: RESTLICHT-Steuerung, alle zwölf Karten und Offline-Neustart testen
+        env:
+          GAME_URL: http://127.0.0.1:4173/
+        run: |
+          ./node_modules/.bin/vite preview --host 127.0.0.1 --port 4173 --strictPort &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 20 --retry-delay 1 --retry-connrefused "$GAME_URL" -o /dev/null
+          node tools/engine/smoke.mjs --tap
+          node tools/levels/browser.mjs --no-report
