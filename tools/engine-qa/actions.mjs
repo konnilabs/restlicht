@@ -1,7 +1,7 @@
 import { observeStorage } from '../engine/storage-observer.mjs'
 import { writeFile, mkdir } from 'node:fs/promises'
 import assert from 'node:assert/strict'
-import { readJSON, reference, mode, dest, click, sel, url, run, page } from './env.mjs'
+import { readJSON, reference, mode, dest, dist, click, sel, url, run, page } from './env.mjs'
 
 const dir = dest + '/actions'
 await mkdir(dest, { recursive: true })
@@ -27,10 +27,12 @@ async function healthy(p) {
   assert.deepEqual(p.errors, [])
   await p.close()
 }
-const save = {
-  'restlicht:best:office:2117:2': '66120',
-  'restlicht:best:campaign:office-01:6a6bdda249472b32': '78650',
-}
+// Exercise the selected build's Office map. The original migration fixture
+// predates the new collision body in the Office campaign.
+const oldKey = 'restlicht:best:campaign:office-01:6a6bdda249472b32'
+const office = (await readJSON(dist + '/levels/index.json')).levels.find((l) => l.id === 'office-01')
+const mapKey = 'restlicht:best:campaign:office-01:' + office.revision
+const save = { 'restlicht:best:office:2117:2': '66120', [mapKey]: '78650' }
 async function controls(browser) {
   const p = await page(browser, {}, { save, prefs: { fov: 81, bob: 31, sound: true } })
   await p.addInitScript(observeStorage)
@@ -336,5 +338,16 @@ await run(async (browser, system) => {
   await writeFile(dir + '/data.json', JSON.stringify({ system, exact, notes }, null, 2) + '\n', {
     flag: 'wx',
   })
-  if (mode !== 'vorher') assert.deepEqual(exact, (await readJSON(reference + '/actions/data.json')).exact)
+  if (mode !== 'vorher') {
+    const expected = (await readJSON(reference + '/actions/data.json')).exact
+    if (mapKey !== oldKey) {
+      const current = await readJSON('docs/engine/wege/aurora/routes.json')
+      assert.equal(mapKey, current.results.find((r) => r.id === office.id).key)
+      // The floor plan paints the cooler's footprint alongside the original obstacles.
+      expected.map.sha = '006e1be31b2310828b6f113952b1bc2c4baa8fda0f5fe6dd5624dce484041cc2'
+      expected.storage[mapKey] = expected.storage[oldKey]
+      delete expected.storage[oldKey]
+    }
+    assert.deepEqual(exact, expected)
+  }
 })

@@ -164,7 +164,8 @@ it('verteilt beide Pflanzenformen auf die sieben Topfpositionen und hält Schild
 
 it('lässt vor und hinter dem geschlossenen Schalter Platz und hält die Airport-Route frei', () => {
   const level = levels[1]
-  const counters = record(buildAirport, level).placements('counter')
+  const { placements } = record(buildAirport, level)
+  const counters = placements('counter')
   const pads = level.obstacles.filter((o) => o.kind === 'counter')
   expect(counters).toHaveLength(1)
   expect(pads).toHaveLength(1)
@@ -174,6 +175,11 @@ it('lässt vor und hinter dem geschlossenen Schalter Platz und hält die Airport
   expect(point(models.counter.anchors.status).z).toBeGreaterThan(z)
   expect(bounds.min.y).toBeCloseTo(0)
   expect(point(models.counter.anchors.worktop).y).toBeLessThan(1.15)
+  const mics = placements('gatemic')
+  expect(mics).toHaveLength(1)
+  expect(mics[0].yaw).toBe(counters[0].yaw)
+  expect(mics[0].bounds.min.y).toBeCloseTo(point(models.counter.anchors.worktop).y, 5)
+  expect(mics[0].point(models.gatemic.anchors.base).distanceTo(point([-0.46, 1.055, 0.14]))).toBeLessThan(1e-5)
   const size = bounds.getSize(new Vector3())
   expect(size.x).toBeCloseTo(w)
   expect(size.z).toBeCloseTo(d)
@@ -205,6 +211,17 @@ it('richtet beide Aktenschränke und alle sechs Einsteckkarten zum Gang aus', ()
   const cabinets = placements('cabinet')
   const pads = level.obstacles.filter((o) => o.kind === 'cabinet')
   expect(cabinets).toHaveLength(2)
+  const cartons = placements('archivebox')
+  expect(cartons).toHaveLength(1)
+  const copyRoom = cabinets.find(({ point }) => point(models.cabinet.anchors.floor).z > 8)!
+  expect(cartons[0].yaw).toBe(copyRoom.yaw)
+  const boxes = cartons[0].bounds
+  const support = copyRoom.bounds
+  expect(boxes.min.y).toBeCloseTo(support.max.y, 6)
+  for (const axis of ['x', 'z'] as const) {
+    expect(boxes.min[axis]).toBeGreaterThan(support.min[axis])
+    expect(boxes.max[axis]).toBeLessThan(support.max[axis])
+  }
   expect(pads).toHaveLength(2)
   for (const { x, z, yaw, w, d } of pads) {
     const cabinet = cabinets.find(({ point }) => point(models.cabinet.anchors.floor).equals(new Vector3(x, 0, z)))
@@ -478,6 +495,13 @@ it('hängt neun Traversen an die Decke und führt die vier Rohrachsen mittig dur
       expect(hole.z).toBeCloseTo(z, 5)
     }
   }
+  const joints = placements('bellows')
+  expect(joints).toHaveLength(1)
+  const axis = joints[0].point(models.bellows.anchors.axis)
+  const left = frames[4].point(models.traverse.anchors.pipe4)
+  const right = frames[5].point(models.traverse.anchors.pipe4)
+  expect(axis.distanceTo(left.lerp(right, 0.5))).toBeLessThan(1e-5)
+  expect(frames.some((frame) => frame.bounds.intersectsBox(joints[0].bounds))).toBe(false)
   const { ceiling, pipe1, pipe2, pipe3, pipe4 } = models.traverse.anchors
   for (const [i, { bounds, point }] of frames.entries()) {
     expect(point(ceiling).y).toBeCloseTo(level.ceiling, 5)
@@ -1005,4 +1029,78 @@ it('hält fünf Abluftgitter bündig im Büroraster und alle Leuchtflächen frei
     for (const a of [p.x, p.z]) expect(a / 0.625 % 1).toBeCloseTo(0.5, 6)
     for (const lamp of placements('panel')) expect(bounds.intersectsBox(lamp.bounds)).toBe(false)
   }
+})
+
+it('lässt zwischen der Garderobe im Office-Klassiker und dem nächsten Türrahmen 20 cm frei', () => {
+  const { placements } = record(buildOffice, levels[0])
+  const racks = placements('coatrack')
+  expect(racks).toHaveLength(1)
+  const rack = racks[0]
+  const doors = placements('sidedoor')
+  expect(rack.yaw).toBe(Math.PI)
+  expect(rack.bounds.max.z).toBeCloseTo(12.9)
+  const frame = doors.find((d) => Math.abs(d.point(models.sidedoor.anchors.wall).x - 2.6) < 1e-5)!
+  expect(rack.bounds.max.z).toBeCloseTo(frame.bounds.max.z, 5)
+  expect(rack.bounds.min.x - frame.bounds.max.x).toBeCloseTo(0.2, 5)
+})
+
+it('hält die beiden Blechschilder im Tunnels-Klassiker frei von Rohr und Leuchte', () => {
+  const { placements, labels } = record(buildTunnels, levels[2])
+  const signs = placements('pumpsign')
+  expect(signs.map((s) => s.variant).sort()).toEqual(['classic/02', 'classic/03'])
+  expect(labels.some(([label]) => /PUMPEN|P – 03/.test(label))).toBe(false)
+  for (const { bounds, yaw } of signs) {
+    const lamp = placements('cage').find((l) => {
+      const wall = l.point(models.cage.anchors.wall)
+      return yaw === l.yaw && wall.x >= bounds.min.x - 1e-5 && wall.x <= bounds.max.x + 1e-5 &&
+        wall.z >= bounds.min.z - 1e-5 && wall.z <= bounds.max.z + 1e-5
+    })
+    assert.isDefined(lamp)
+    expect(lamp.bounds.min.y - bounds.max.y).toBeCloseTo(0.09, 5)
+    expect(bounds.min.y).toBeGreaterThan(1.245 + 0.069)
+  }
+})
+
+it('lässt im Office-Klassiker drei Lampenfüße frei von Trennwandklemmen und Telefonen', () => {
+  const { placements } = record(buildOffice, levels[0])
+  const lamps = placements('tasklamp')
+  const tables = placements('desk')
+  const nearby = [...placements('partition'), ...placements('phone'), ...placements('workstation')]
+  expect(lamps).toHaveLength(3)
+  for (const { bounds, point, yaw } of lamps) {
+    const table = tables.find((desk) => supported(worktop(desk), bounds))
+    assert.isDefined(table)
+    expect(yaw).toBe(table.yaw)
+    expect(point(models.tasklamp.anchors.tabletop).distanceTo(table.point([0, 0.79, -0.215]))).toBeLessThan(1e-5)
+    expect(nearby.some((item) => bounds.intersectsBox(item.bounds))).toBe(false)
+  }
+})
+
+it('montiert die Stechuhr im Klassiker am östlichen Türpaar mit freiem Kartenfach', () => {
+  const { placements } = record(buildOffice, levels[0])
+  const clocks = placements('timeclock')
+  expect(clocks).toHaveLength(1)
+  const clock = clocks[0]
+  const door = placements('sidedoor').find((d) => Math.abs(d.point(models.sidedoor.anchors.wall).x - 16.9) < 1e-5)!
+  expect(clock.yaw).toBe(door.yaw)
+  expect(clock.bounds.max.z).toBeCloseTo(door.bounds.max.z, 5)
+  expect(door.bounds.min.x - clock.bounds.max.x).toBeCloseTo(0.18, 5)
+  expect(clock.bounds.min.y).toBeCloseTo(1.16, 5)
+  expect(placements('coatrack')[0].bounds.intersectsBox(clock.bounds)).toBe(false)
+})
+
+it('stellt die Fluggasttreppe im Klassiker mit acht Auflagepunkten zwischen die Bodenleuchten', () => {
+  const { placements, scene, pipes } = record(buildAirport, levels[1])
+  const stairs = placements('airstairs')
+  expect(stairs).toHaveLength(1)
+  const { bounds, point } = stairs[0]
+  const ground = new Box3().setFromObject(scene.getObjectByName('apron')!).expandByScalar(1e-5)
+  const anchors = models.airstairs.anchors
+  expect(point(anchors.floor).toArray()).toEqual([43.7, -0.7, 33])
+  for (const id of ['frontL', 'frontR', 'rearL', 'rearR', 'footFL', 'footFR', 'footRL', 'footRR'] as const)
+    expect(ground.containsPoint(point(anchors[id]))).toBe(true)
+  for (const [x, y, z, radius] of pipes.filter(([, y, , r]) => y === -0.698 && r === 0.137))
+    expect(bounds.distanceToPoint(new Vector3(x, y, z))).toBeGreaterThan(radius)
+  for (const type of ['tug', 'trailer', 'tower'] as const)
+    expect(placements(type)[0].bounds.intersectsBox(bounds)).toBe(false)
 })

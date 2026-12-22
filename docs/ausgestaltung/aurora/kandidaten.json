@@ -1,0 +1,2862 @@
+{
+  "schema": "restlicht.asset-review.v1",
+  "source": "faa7443",
+  "engine": "0.2.0",
+  "stage": "completed",
+  "units": {
+    "pose": [
+      "x_m",
+      "z_m",
+      "yaw_rad",
+      "pitch_rad",
+      "verticalFov_deg",
+      "quality",
+      "panelPower",
+      "crouch?"
+    ],
+    "point": [
+      "left_percent",
+      "top_percent"
+    ],
+    "anchor": [
+      "x_m",
+      "y_m",
+      "z_m",
+      "yaw_rad"
+    ],
+    "bounds": "world XYZ, metres"
+  },
+  "worlds": [
+    {
+      "theme": "office",
+      "maps": [
+        {
+          "id": "office-01",
+          "title": "Spätschicht",
+          "revision": "6a6bdda249472b32",
+          "modules": 42,
+          "placements": 396,
+          "inside": 390,
+          "models": {
+            "cabinet": 29,
+            "ceilingvent": 4,
+            "chair": 36,
+            "copier": 2,
+            "desk": 18,
+            "exit": 1,
+            "mug": 14,
+            "notepad": 22,
+            "panel": 130,
+            "pedestal": 36,
+            "phone": 3,
+            "pinboard": 2,
+            "plant": 8,
+            "plant_b": 17,
+            "shredder": 2,
+            "sidedoor": 22,
+            "tray": 2,
+            "vent": 6,
+            "wallclock": 6,
+            "workstation": 36
+          },
+          "portals": 43,
+          "sameTypes": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "id": "office-02",
+          "title": "Querflügel",
+          "revision": "e24f8320f1d124cb",
+          "modules": 56,
+          "placements": 630,
+          "inside": 623,
+          "models": {
+            "cabinet": 40,
+            "ceilingvent": 6,
+            "chair": 68,
+            "copier": 3,
+            "desk": 34,
+            "exit": 1,
+            "mug": 29,
+            "notepad": 39,
+            "panel": 164,
+            "pedestal": 68,
+            "phone": 4,
+            "pinboard": 3,
+            "plant": 24,
+            "plant_b": 17,
+            "shredder": 2,
+            "sidedoor": 31,
+            "tray": 3,
+            "vent": 7,
+            "wallclock": 19,
+            "workstation": 68
+          },
+          "portals": 58,
+          "sameTypes": []
+        },
+        {
+          "id": "office-03",
+          "title": "Glasarchiv",
+          "revision": "237614f6d84bc9b0",
+          "modules": 72,
+          "placements": 728,
+          "inside": 720,
+          "models": {
+            "cabinet": 46,
+            "ceilingvent": 8,
+            "chair": 70,
+            "copier": 3,
+            "desk": 35,
+            "exit": 1,
+            "mug": 39,
+            "notepad": 31,
+            "panel": 222,
+            "pedestal": 70,
+            "phone": 5,
+            "pinboard": 4,
+            "plant": 26,
+            "plant_b": 29,
+            "shredder": 2,
+            "sidedoor": 37,
+            "tray": 3,
+            "vent": 8,
+            "wallclock": 19,
+            "workstation": 70
+          },
+          "portals": 75,
+          "sameTypes": []
+        }
+      ],
+      "candidates": [
+        {
+          "priority": 1,
+          "type": "Ergänzung",
+          "title": "Archivkartons mit Griffschlitzen",
+          "place": "Office 01 · Kopierraum 20",
+          "count": "3–5 Paare je Karte",
+          "effort": "Gering",
+          "reason": "Über den drei Stahltüren endet jeder Schrank auf derselben Höhe. Zwei verschieden hohe Kartons zeichnen sich im warmen Licht neben dem Kopierer schon vom Eingang aus ab.",
+          "proposal": "Zwei leicht versetzte Archivkartons aus Kraftpappe und blaugrauem Karton. Deckelfalz, ausgestanzte Griffe und ein abgelöstes Klebeetikett bekommen echte Tiefe.",
+          "risk": "Beide Böden auf die Deckplatte bei 2,00 m setzen. Uhren und Schilder über Schränken aussparen. 105 von 115 Schränken bestehen die Platzprobe.",
+          "map": "office-01",
+          "pose": [
+            41.69,
+            18.48,
+            -0.36,
+            0.12,
+            57,
+            "Hoch",
+            1
+          ],
+          "point": [
+            58,
+            45
+          ],
+          "view": "../../Blender-Kandidaten.html#office/archivkartons-mit-griffschlitzen",
+          "baseline": {
+            "calls": 97,
+            "triangles": 355450
+          },
+          "preview": {
+            "type": "threejs-mockup",
+            "anchor": [
+              43.21,
+              2,
+              15.665,
+              0
+            ],
+            "bounds": [
+              [
+                42.75,
+                2,
+                15.445
+              ],
+              [
+                43.66,
+                2.325,
+                15.885
+              ]
+            ]
+          },
+          "status": "implemented",
+          "implementation": {
+            "model": "archivebox",
+            "triangles": 1392,
+            "instances": {
+              "office-01": 3,
+              "office-02": 4,
+              "office-03": 5,
+              "office": 1
+            },
+            "anchor": [
+              43.21,
+              2,
+              15.76,
+              0
+            ],
+            "views": [
+              {
+                "file": "../../ausbau6/office-main.jpg",
+                "map": "office-01",
+                "pose": [
+                  41.69,
+                  18.48,
+                  -0.36,
+                  0.12,
+                  57,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau6/office-detail.jpg",
+                "map": "office-01",
+                "pose": [
+                  42.53,
+                  17.92,
+                  -0.31,
+                  0.24,
+                  21,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau6/office-side.jpg",
+                "map": "office-02",
+                "pose": [
+                  4.75,
+                  12.58,
+                  -1.84,
+                  0.22,
+                  46,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau6/office-third.jpg",
+                "map": "office-03",
+                "pose": [
+                  56.1,
+                  26.64,
+                  2.55,
+                  0.14,
+                  46,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau6/office-classic.jpg",
+                "map": "office",
+                "pose": [
+                  9,
+                  10.96,
+                  -1.26,
+                  0.04,
+                  64,
+                  "Hoch",
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "priority": 2,
+          "type": "Ergänzung",
+          "title": "Wandgarderobe mit vergessenem Schal",
+          "place": "Office 02 · Fensternische 48",
+          "count": "1–2 Leisten je Karte",
+          "effort": "Mittel",
+          "reason": "Im Seitenraum neben dem Start stehen sich nur eine Uhr und eine geschlossene Tür gegenüber. Ein einzelner zurückgelassener Schal gibt dem Raum eine Geschichte.",
+          "proposal": "Schmale Eschenleiste mit vier gebogenen Doppelhaken. Ein rostfarbener Schal hängt mit unterschiedlich langen Enden über einem Haken. Breite Falten im Mesh, Webmuster in der Textur.",
+          "risk": "Nur auf der festen Wand neben der Tür montieren. 20 cm zum Rahmen und höchstens 16,5 cm Ausladung einhalten. Pro Karte nur eine Leiste mit Schal.",
+          "map": "office-02",
+          "pose": [
+            4.39,
+            47.55,
+            0.56,
+            -0.064,
+            60,
+            "Hoch",
+            1
+          ],
+          "point": [
+            43,
+            50
+          ],
+          "view": "../../Blender-Kandidaten.html#office/wandgarderobe-mit-vergessenem-schal",
+          "baseline": {
+            "calls": 80,
+            "triangles": 134678
+          },
+          "status": "implemented",
+          "implementation": {
+            "model": "coatrack",
+            "triangles": 2448,
+            "instances": {
+              "office-01": 1,
+              "office-02": 1,
+              "office-03": 1,
+              "office": 1
+            },
+            "anchor": [
+              2.425,
+              0.85,
+              45.1,
+              0
+            ],
+            "views": [
+              {
+                "file": "../../ausbau7/office-main.jpg",
+                "map": "office-02",
+                "pose": [
+                  4.39,
+                  47.55,
+                  0.56,
+                  -0.064,
+                  60,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/office-detail.jpg",
+                "map": "office-02",
+                "pose": [
+                  2.95,
+                  46.94,
+                  0.28,
+                  -0.1,
+                  47,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/office-hooks.jpg",
+                "map": "office-02",
+                "pose": [
+                  2,
+                  46.26,
+                  -0.37,
+                  0.13,
+                  34,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/office-night.jpg",
+                "map": "office-01",
+                "pose": [
+                  3.12,
+                  12.42,
+                  2.81,
+                  -0.04,
+                  49,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/office-corner.jpg",
+                "map": "office-03",
+                "pose": [
+                  3.7,
+                  3.54,
+                  0.18,
+                  -0.045,
+                  52,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/office-classic.jpg",
+                "map": "office",
+                "pose": [
+                  3.5,
+                  10.15,
+                  -3.04,
+                  -0.045,
+                  56,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/office-scarf.jpg",
+                "map": "office",
+                "pose": [
+                  4.33,
+                  11.38,
+                  2.88,
+                  -0.133,
+                  49,
+                  "Ultra",
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "priority": 3,
+          "type": "Ergänzung",
+          "title": "Gelenkleuchte am Doppeltisch",
+          "place": "Office 01 · Fensterplatz 28",
+          "count": "2–4 je Karte",
+          "effort": "Mittel",
+          "reason": "Zwischen den zwei dunklen Bildschirmen bleibt ein breiter Streifen der Platte frei. Das schaltbare Panel zeichnet den gefalteten Arm als Schatten auf Tisch und Wand.",
+          "proposal": "Gedrungene, ausgeschaltete Arbeitsleuchte mit flachem Fuß, doppeltem Gelenkarm, gerändelten Schrauben und cremefarbenem Reflektor. Die lackierten Kanten fangen das Fensterlicht.",
+          "risk": "Hinten mittig auf den Tischanker bei 79 cm setzen. Telefonposition vorn frei halten. Kein zusätzlicher Lichtkegel. Am Pilotplatz das Deckenpanel ein- und ausschalten.",
+          "map": "office-01",
+          "pose": [
+            4.88,
+            34.9,
+            2.65,
+            -0.32,
+            54,
+            "Hoch",
+            1
+          ],
+          "point": [
+            50,
+            42
+          ],
+          "view": "../../Blender-Kandidaten.html#office/gelenkleuchte-am-doppeltisch",
+          "baseline": {
+            "calls": 82,
+            "triangles": 265004
+          },
+          "status": "implemented",
+          "implementation": {
+            "model": "tasklamp",
+            "triangles": 2276,
+            "instances": {
+              "office-01": 2,
+              "office-02": 3,
+              "office-03": 4,
+              "office": 3
+            },
+            "anchor": [
+              3.75,
+              0.79,
+              37.005,
+              3.141593
+            ],
+            "views": [
+              {
+                "file": "../../ausbau8/office-main.jpg",
+                "map": "office-01",
+                "pose": [
+                  4.88,
+                  34.9,
+                  2.65,
+                  -0.32,
+                  54,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau8/office-on.jpg",
+                "map": "office-01",
+                "pose": [
+                  3.68,
+                  35.8,
+                  -3.14,
+                  -0.45,
+                  44,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau8/office-off.jpg",
+                "map": "office-01",
+                "pose": [
+                  3.68,
+                  35.8,
+                  -3.14,
+                  -0.45,
+                  44,
+                  "Ultra",
+                  0
+                ]
+              },
+              {
+                "file": "../../ausbau8/office-detail.jpg",
+                "map": "office-01",
+                "pose": [
+                  3.65,
+                  35.8,
+                  -3.1,
+                  0.02,
+                  36,
+                  "Hoch",
+                  1,
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau8/office-02.jpg",
+                "map": "office-02",
+                "pose": [
+                  3.699999521953918,
+                  43.125000017320595,
+                  3.1778090420724117,
+                  -0.36,
+                  51,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau8/office-03.jpg",
+                "map": "office-03",
+                "pose": [
+                  3.8,
+                  16.875,
+                  0.036216042072411594,
+                  -0.36,
+                  51,
+                  "Hoch",
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "priority": 4,
+          "type": "Ergänzung",
+          "title": "Stechuhr mit Kartenfach",
+          "place": "Office 03 · Nische 65",
+          "count": "1 je Karte",
+          "effort": "Mittel",
+          "reason": "Die Wand neben der Nebentür liegt auf Augenhöhe im kalten Deckenlicht. Ein fast geleertes Kartenfach passt zum verlassenen Büro nach Feierabend.",
+          "proposal": "Mechanischer Kartenstempler aus lackiertem Stahl, eingelassener Hebel, schmaler Papierschlitz und gestaffelte Fächer mit zwei vergilbten Zeitkarten.",
+          "risk": "Wandanker seitlich der Tür wählen. Türgriff und Bedienfläche freihalten. Keine Garderobe daneben, keine leuchtende Anzeige und keine interaktive Markierung.",
+          "map": "office-03",
+          "pose": [
+            17.2,
+            57.15,
+            -2.86,
+            -0.048,
+            55,
+            "Hoch",
+            1
+          ],
+          "point": [
+            56,
+            50
+          ],
+          "view": "../../Blender-Kandidaten.html#office/stechuhr-mit-kartenfach",
+          "baseline": {
+            "calls": 76,
+            "triangles": 210522
+          },
+          "status": "implemented",
+          "implementation": {
+            "model": "timeclock",
+            "triangles": 1598,
+            "instances": {
+              "office-01": 1,
+              "office-02": 1,
+              "office-03": 1,
+              "office": 1
+            },
+            "anchor": [
+              17.67,
+              1.16,
+              59.9,
+              3.141593
+            ],
+            "views": [
+              {
+                "file": "../../ausbau9/office-main.jpg",
+                "map": "office-03",
+                "pose": [
+                  17.2,
+                  57.15,
+                  -2.86,
+                  -0.048,
+                  55,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/office-face.jpg",
+                "map": "office-03",
+                "pose": [
+                  17.69,
+                  58.81,
+                  3.126,
+                  -0.106,
+                  43,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/office-dial.jpg",
+                "map": "office-03",
+                "pose": [
+                  17.96,
+                  59.15,
+                  2.939,
+                  -0.11,
+                  35,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/office-cards.jpg",
+                "map": "office-03",
+                "pose": [
+                  17.26,
+                  59.22,
+                  -2.61,
+                  -0.153,
+                  38,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/office-classic.jpg",
+                "map": "office",
+                "pose": [
+                  15.65,
+                  10.55,
+                  -2.95,
+                  -0.045,
+                  55,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/office-01-36.jpg",
+                "map": "office-01",
+                "pose": [
+                  10.46999942842314,
+                  43.249999896077036,
+                  2.9617395002075217,
+                  -0.08,
+                  47,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/office-02-16.jpg",
+                "map": "office-02",
+                "pose": [
+                  5.74999990196162,
+                  19.530000539211596,
+                  -1.7506494997924784,
+                  -0.08,
+                  47,
+                  "Hoch",
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "priority": 5,
+          "type": "Ergänzung",
+          "title": "Wasserspender mit Restfüllung",
+          "place": "Office 01 · Kreuzung 17",
+          "count": "1 je Karte",
+          "effort": "Hoch",
+          "reason": "Vier Deckenpanels beleuchten hier eine leere Kreuzung. Die gerippte Flasche gliedert die freie Ecke am breiten Durchgang und lässt die Sicht auf die Fensterfront offen.",
+          "proposal": "Bodenständer mit zwei Druckhebeln, vertiefter Tropfschale, blau getönter Flasche und schmalem Wasserstand. Die Rippen tragen den Glanz der Deckenpanels.",
+          "risk": "70 cm Bedienraum und eigenen Kollisionskörper reservieren. Alle drei geprüften Standorte ließen den berechneten Zielweg unverändert. Neue Hindernisse ändern trotzdem die Bestzeitenrevision.",
+          "map": "office-01",
+          "pose": [
+            25.54,
+            19.5,
+            2,
+            -0.19,
+            64,
+            "Hoch",
+            1
+          ],
+          "point": [
+            39,
+            54
+          ],
+          "view": "../../Blender-Kandidaten.html#office/wasserspender-mit-restfuellung",
+          "baseline": {
+            "calls": 131,
+            "triangles": 421066
+          },
+          "status": "implemented",
+          "implementation": {
+            "model": "cooler",
+            "triangles": 3548,
+            "instances": {
+              "office-01": 1,
+              "office-02": 1,
+              "office-03": 1,
+              "office": 0
+            },
+            "anchor": [
+              22.97,
+              0,
+              21.5225,
+              1.570796
+            ],
+            "views": [
+              {
+                "file": "../../ausbau10/office-main.jpg",
+                "map": "office-01",
+                "pose": [
+                  25.54,
+                  19.5,
+                  2,
+                  -0.19,
+                  64,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/office-face.jpg",
+                "map": "office-01",
+                "pose": [
+                  24.58,
+                  20.94,
+                  1.92,
+                  -0.42,
+                  52,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/office-bottle.jpg",
+                "map": "office-01",
+                "pose": [
+                  23.9,
+                  21.21,
+                  1.89,
+                  -0.39,
+                  42,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/office-tray.jpg",
+                "map": "office-01",
+                "pose": [
+                  23.87,
+                  21.79,
+                  1.28,
+                  -0.43,
+                  40,
+                  "Ultra",
+                  1,
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/office-02-41.jpg",
+                "map": "office-02",
+                "pose": [
+                  12.710000186273188,
+                  44.59250059476668,
+                  -1.2672855452193064,
+                  -0.4,
+                  57,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/office-03-52.jpg",
+                "map": "office-03",
+                "pose": [
+                  57.71000018627319,
+                  39.44750059476668,
+                  -1.2672855452193064,
+                  -0.4,
+                  57,
+                  "Ultra",
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "theme": "airport",
+      "maps": [
+        {
+          "id": "airport-01",
+          "title": "Letzter Aufruf",
+          "revision": "c6f8bd6f81727c84",
+          "modules": 72,
+          "placements": 519,
+          "inside": 513,
+          "models": {
+            "beacon": 3,
+            "bench": 114,
+            "cart": 34,
+            "chargebench": 6,
+            "counter": 3,
+            "departure": 15,
+            "exit": 1,
+            "gateplate": 3,
+            "kiosk": 2,
+            "lightstrip": 288,
+            "pillar": 34,
+            "sizer": 11,
+            "speaker": 2,
+            "tower": 1,
+            "trailer": 1,
+            "tug": 1
+          },
+          "portals": 76,
+          "sameTypes": [
+            [
+              5,
+              14
+            ],
+            [
+              14,
+              15
+            ],
+            [
+              33,
+              34
+            ],
+            [
+              46,
+              55
+            ],
+            [
+              47,
+              48
+            ],
+            [
+              58,
+              67
+            ],
+            [
+              61,
+              70
+            ],
+            [
+              62,
+              71
+            ]
+          ]
+        },
+        {
+          "id": "airport-02",
+          "title": "Doppelterminal",
+          "revision": "0185f8dd5afc8a01",
+          "modules": 99,
+          "placements": 712,
+          "inside": 705,
+          "models": {
+            "beacon": 4,
+            "bench": 150,
+            "cart": 48,
+            "chargebench": 8,
+            "counter": 3,
+            "departure": 34,
+            "exit": 1,
+            "gateplate": 3,
+            "kiosk": 3,
+            "lightstrip": 396,
+            "pillar": 44,
+            "sizer": 12,
+            "speaker": 3,
+            "tower": 1,
+            "trailer": 1,
+            "tug": 1
+          },
+          "portals": 105,
+          "sameTypes": [
+            [
+              36,
+              37
+            ],
+            [
+              37,
+              48
+            ],
+            [
+              45,
+              56
+            ],
+            [
+              61,
+              72
+            ],
+            [
+              66,
+              77
+            ],
+            [
+              68,
+              69
+            ],
+            [
+              70,
+              81
+            ],
+            [
+              72,
+              83
+            ],
+            [
+              77,
+              78
+            ],
+            [
+              81,
+              82
+            ],
+            [
+              95,
+              96
+            ]
+          ]
+        },
+        {
+          "id": "airport-03",
+          "title": "Transitsteg",
+          "revision": "9594ac2ae4703d08",
+          "modules": 120,
+          "placements": 863,
+          "inside": 855,
+          "models": {
+            "beacon": 5,
+            "bench": 194,
+            "cart": 56,
+            "chargebench": 10,
+            "counter": 3,
+            "departure": 24,
+            "exit": 1,
+            "gateplate": 3,
+            "kiosk": 3,
+            "lightstrip": 480,
+            "pillar": 61,
+            "sizer": 16,
+            "speaker": 4,
+            "tower": 1,
+            "trailer": 1,
+            "tug": 1
+          },
+          "portals": 128,
+          "sameTypes": [
+            [
+              1,
+              2
+            ],
+            [
+              5,
+              17
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              48,
+              60
+            ],
+            [
+              61,
+              62
+            ],
+            [
+              68,
+              80
+            ],
+            [
+              73,
+              85
+            ],
+            [
+              101,
+              113
+            ],
+            [
+              102,
+              103
+            ],
+            [
+              112,
+              113
+            ]
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "priority": 1,
+          "type": "Ergänzung",
+          "title": "Doppelseitige Fallblattuhr",
+          "place": "Airport 01 · Abflughalle, Raum 42",
+          "count": "1 je Kampagnenkarte",
+          "effort": "Mittel",
+          "reason": "Über den Sitzinseln bleibt die sieben Meter hohe Halle fast leer. Eine von beiden Seiten lesbare Uhr macht den Treffpunkt aus der Ferne erkennbar. Sie steht wie die Abflugtafeln auf 05:42 Uhr.",
+          "proposal": "Anthrazitfarbenes Gehäuse mit vier einzeln gelagerten Klappen, elfenbeinfarbenen Ziffern, feinen Trennfugen und zwei bernsteinfarbenen Punkten. Zwei Stahlrohre tragen die Uhr.",
+          "risk": "Die 2,40 m breite Uhr im Nordwestteil zwischen den Lichtbändern abhängen. Die Unterkante liegt auf 3,64 m. Die Sicht auf Gate-Schilder, Fenster und Abflugtafeln von beiden Seiten prüfen.",
+          "map": "airport-01",
+          "pose": [
+            69.6,
+            52.25,
+            0.28,
+            0.2,
+            60,
+            "Hoch",
+            1
+          ],
+          "point": [
+            49,
+            39
+          ],
+          "view": "../../Blender-Kandidaten.html#airport/doppelseitige-fallblattuhr",
+          "baseline": {
+            "calls": 117,
+            "triangles": 414580
+          },
+          "preview": {
+            "type": "threejs-mockup",
+            "anchor": [
+              67.45,
+              4.12,
+              45,
+              0
+            ],
+            "bounds": [
+              [
+                66.25,
+                3.64,
+                44.83
+              ],
+              [
+                68.65,
+                7.25,
+                45.17
+              ]
+            ]
+          },
+          "status": "implemented",
+          "implementation": {
+            "model": "flipclock",
+            "triangles": 2716,
+            "instances": {
+              "airport-01": 1,
+              "airport-02": 1,
+              "airport-03": 1,
+              "airport": 0
+            },
+            "anchor": [
+              67.45,
+              7.25,
+              45,
+              0
+            ],
+            "views": [
+              {
+                "file": "../../ausbau6/airport-main.jpg",
+                "map": "airport-01",
+                "pose": [
+                  69.6,
+                  52.25,
+                  0.28,
+                  0.2,
+                  60,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau6/airport-detail.jpg",
+                "map": "airport-01",
+                "pose": [
+                  66.54,
+                  49.94,
+                  -0.18,
+                  0.465,
+                  33,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau6/airport-back.jpg",
+                "map": "airport-01",
+                "pose": [
+                  68.88,
+                  41.1,
+                  2.79,
+                  0.55,
+                  42,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau6/airport-wing.jpg",
+                "map": "airport-02",
+                "pose": [
+                  69.65,
+                  71.94,
+                  0.29,
+                  0.26,
+                  58,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau6/airport-window.jpg",
+                "map": "airport-03",
+                "pose": [
+                  105.3,
+                  50.8,
+                  -2.67,
+                  0.435,
+                  66,
+                  "Hoch",
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "priority": 2,
+          "type": "Ergänzung",
+          "title": "Gepäckschließfächer",
+          "place": "Airport 03 · Westflügel, Raum 72",
+          "count": "1 Front je Kampagnenkarte",
+          "effort": "Mittel",
+          "reason": "Eine geschlossene Schließfachreihe gibt den großen weißen Wandflächen im Westflügel einen Zweck. Die nummerierten Türen unterscheiden den Abzweig von den benachbarten Wartebereichen.",
+          "proposal": "Sechs Spalten verschieden hoher Fächer mit gefalzten Blechtüren, kleinen Griffmulden, Nummern und einem dunklen Bedienfeld. Die untersten Kanten zeigen Schrammen von Gepäckrollen.",
+          "risk": "Nur auf durchgehenden Außenwänden einlassen. Die 3,80 m breite Front ragt höchstens 9 cm in den Raum und beginnt oberhalb der Fußleiste. Keine leuchtenden Tasten oder offenen Türen.",
+          "map": "airport-03",
+          "pose": [
+            5.2,
+            65.6,
+            1.7,
+            -0.04,
+            58,
+            "Hoch",
+            1
+          ],
+          "point": [
+            63,
+            53
+          ],
+          "view": "../../Blender-Kandidaten.html#airport/gepaeckschliessfaecher",
+          "baseline": {
+            "calls": 43,
+            "triangles": 194058
+          },
+          "status": "implemented",
+          "implementation": {
+            "model": "lockers",
+            "triangles": 3156,
+            "instances": {
+              "airport-01": 1,
+              "airport-02": 1,
+              "airport-03": 1,
+              "airport": 0
+            },
+            "anchor": [
+              0.1,
+              1.245,
+              65,
+              1.570796
+            ],
+            "views": [
+              {
+                "file": "../../ausbau7/airport-main.jpg",
+                "map": "airport-03",
+                "pose": [
+                  5.2,
+                  65.6,
+                  1.7,
+                  -0.04,
+                  58,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/airport-detail.jpg",
+                "map": "airport-03",
+                "pose": [
+                  3.7,
+                  66.45,
+                  1.21,
+                  -0.104,
+                  48,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/airport-console.jpg",
+                "map": "airport-03",
+                "pose": [
+                  1.08,
+                  64.7,
+                  1.8,
+                  -0.22,
+                  55,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/airport-wing.jpg",
+                "map": "airport-01",
+                "pose": [
+                  5,
+                  45,
+                  1.57,
+                  -0.09,
+                  51,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/airport-row.jpg",
+                "map": "airport-02",
+                "pose": [
+                  2.95,
+                  76.8,
+                  1.02,
+                  -0.123,
+                  56,
+                  "Hoch",
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "priority": 3,
+          "type": "Ergänzung",
+          "title": "Vergessener Kabinenkoffer",
+          "place": "Airport 03 · Gepäckwagen, Raum 71",
+          "count": "1 je Kampagnenkarte",
+          "effort": "Mittel",
+          "reason": "In den drei Kampagnenkarten stehen 138 leere Gepäckwagen. Ein einzelner zurückgelassener Koffer an der Abflughalle deutet an, dass hier vor Kurzem noch jemand war.",
+          "proposal": "Kompakte, gerippte Hartschale in mattem Bordeaux mit versenktem Griff, Doppelrollen, Reißverschluss und einem umgeknickten Papieranhänger.",
+          "risk": "Den Koffer flach auf die geneigte Ladefläche legen und am Wagen verankern. Der Drahtkorb und die seitlichen Rutschprofile bleiben frei. Im Klassiker bleiben die drei ineinandergeschobenen Wagen leer.",
+          "map": "airport-03",
+          "pose": [
+            110.21,
+            52.14,
+            -0.75,
+            -0.54,
+            58,
+            "Hoch",
+            1
+          ],
+          "point": [
+            56,
+            51
+          ],
+          "view": "../../Blender-Kandidaten.html#airport/vergessener-kabinenkoffer",
+          "baseline": {
+            "calls": 74,
+            "triangles": 230954
+          },
+          "status": "implemented",
+          "implementation": {
+            "model": "suitcase",
+            "triangles": 2728,
+            "instances": {
+              "airport-01": 1,
+              "airport-02": 1,
+              "airport-03": 1,
+              "airport": 0
+            },
+            "anchor": [
+              111.7525,
+              0.262975,
+              50.885,
+              0
+            ],
+            "views": [
+              {
+                "file": "../../ausbau8/airport-main.jpg",
+                "map": "airport-03",
+                "pose": [
+                  110.21,
+                  52.14,
+                  -0.75,
+                  -0.54,
+                  58,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau8/airport-close.jpg",
+                "map": "airport-03",
+                "pose": [
+                  110.85,
+                  51.58,
+                  -0.91,
+                  -0.77,
+                  55,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau8/airport-tag.jpg",
+                "map": "airport-03",
+                "pose": [
+                  111.05,
+                  51.13,
+                  -1.23,
+                  -0.76,
+                  39,
+                  "Ultra",
+                  1,
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau8/airport-wheel.jpg",
+                "map": "airport-03",
+                "pose": [
+                  111.97,
+                  51.59,
+                  0.3,
+                  -0.76,
+                  42,
+                  "Hoch",
+                  1,
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau8/airport-01.jpg",
+                "map": "airport-01",
+                "pose": [
+                  78.01499973856414,
+                  47.57500035947443,
+                  -2.199592286415433,
+                  -0.72,
+                  54,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau8/airport-02.jpg",
+                "map": "airport-02",
+                "pose": [
+                  69.04749961894873,
+                  78.01499972287189,
+                  2.512796713584567,
+                  -0.72,
+                  54,
+                  "Hoch",
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "priority": 4,
+          "type": "Ergänzung",
+          "title": "Mobile Fluggasttreppe",
+          "place": "Airport 02 · Vorfeld vor Raum 65",
+          "count": "1 je Karte inkl. Klassiker",
+          "effort": "Hoch",
+          "reason": "Der gelbe Schlepper und der ferne Tower lassen dazwischen viel freie Fläche. Die seitliche Silhouette einer abgestellten Treppe gibt dem Vorfeld beim Gehen am Glas eine weitere Tiefenebene.",
+          "proposal": "Schleppbare Treppe mit gestanzten Stufen, Radkästen, abgesenkten Stützfüßen und gelben Handläufen. Geschlossene Wangen bündeln die Silhouette aus der Entfernung.",
+          "risk": "Parallel zur Fensterfront außerhalb der Bodenlichter parken. Die Treppe braucht Kontaktschatten unter Rädern und Füßen. Die Blickachse zum Tower und den Schlepper freihalten.",
+          "map": "airport-02",
+          "pose": [
+            108.72,
+            58.74,
+            -1.58,
+            -0.04,
+            55,
+            "Hoch",
+            1
+          ],
+          "point": [
+            50,
+            49
+          ],
+          "view": "../../Blender-Kandidaten.html#airport/mobile-fluggasttreppe",
+          "baseline": {
+            "calls": 69,
+            "triangles": 112140
+          },
+          "status": "implemented",
+          "implementation": {
+            "model": "airstairs",
+            "triangles": 5256,
+            "instances": {
+              "airport-01": 1,
+              "airport-02": 1,
+              "airport-03": 1,
+              "airport": 1
+            },
+            "anchor": [
+              123.7,
+              -0.7,
+              59,
+              0
+            ],
+            "views": [
+              {
+                "file": "../../ausbau9/airport-main.jpg",
+                "map": "airport-02",
+                "pose": [
+                  108.72,
+                  58.74,
+                  -1.58,
+                  -0.04,
+                  55,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/airport-side.jpg",
+                "map": "airport-02",
+                "pose": [
+                  108.72,
+                  59,
+                  -1.571,
+                  -0.03,
+                  29,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/airport-03.jpg",
+                "map": "airport-03",
+                "pose": [
+                  119.15,
+                  66.27,
+                  -1.415,
+                  -0.045,
+                  55,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/airport-classic.jpg",
+                "map": "airport",
+                "pose": [
+                  28.38,
+                  32.87,
+                  -1.59,
+                  -0.035,
+                  53,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/airport-lower.jpg",
+                "map": "airport-02",
+                "pose": [
+                  108.72,
+                  53.42,
+                  -1.93,
+                  -0.016,
+                  43,
+                  "Hoch",
+                  1,
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/airport-dawn.jpg",
+                "map": "airport-02",
+                "pose": [
+                  108.72,
+                  64.5,
+                  -1.2,
+                  -0.04,
+                  48,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/airport-01.jpg",
+                "map": "airport-01",
+                "pose": [
+                  88.92,
+                  53.7,
+                  -1.59,
+                  -0.04,
+                  50,
+                  "Hoch",
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "priority": 5,
+          "type": "Ergänzung",
+          "title": "Durchsagemikrofon am Gate",
+          "place": "Airport 02 · Gate B3, Raum 60",
+          "count": "9 in der Kampagne, 1 im Klassiker",
+          "effort": "Gering",
+          "reason": "Auf der langen Theke zwischen Bildschirm und Scanner fehlt ein Gegenstand für die letzte Durchsage. Das stumme Mikrofon passt zu den bereits eingebauten Lautsprecherzeilen.",
+          "proposal": "Schwarzer Tischfuß mit eingelassener Sprechtaste, schmalem Schwanenhals, perforierter Kapsel und dunklem Kontrollring. Den Kabelauslass im Fuß verbergen.",
+          "risk": "Links der Mitte auf der 1,055 m hohen Passagiertheke montieren. Die Kapsel zeigt zum Personal. Den Schalter als Elternobjekt übernehmen und das Lesefenster frei lassen.",
+          "map": "airport-02",
+          "pose": [
+            53.2,
+            54.1,
+            -0.43,
+            -0.04,
+            57,
+            "Hoch",
+            1
+          ],
+          "point": [
+            55,
+            59
+          ],
+          "view": "../../Blender-Kandidaten.html#airport/durchsagemikrofon-am-gate",
+          "baseline": {
+            "calls": 93,
+            "triangles": 255636
+          },
+          "status": "implemented",
+          "implementation": {
+            "model": "gatemic",
+            "triangles": 1084,
+            "instances": {
+              "airport-01": 3,
+              "airport-02": 3,
+              "airport-03": 3,
+              "airport": 1
+            },
+            "anchor": [
+              54.54,
+              1.055,
+              51.8,
+              0
+            ],
+            "views": [
+              {
+                "file": "../../ausbau10/airport-main.jpg",
+                "map": "airport-02",
+                "pose": [
+                  53.2,
+                  54.1,
+                  -0.43,
+                  -0.04,
+                  57,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/airport-staff.jpg",
+                "map": "airport-02",
+                "pose": [
+                  54.98,
+                  50.84,
+                  2.685,
+                  -0.39,
+                  30,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/airport-capsule.jpg",
+                "map": "airport-02",
+                "pose": [
+                  54.28,
+                  50.835,
+                  -2.845,
+                  -0.275,
+                  15,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/airport-key.jpg",
+                "map": "airport-02",
+                "pose": [
+                  54.41,
+                  50.828,
+                  -3.002,
+                  -0.504,
+                  16,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/airport-face.jpg",
+                "map": "airport-02",
+                "pose": [
+                  54.19,
+                  52.61,
+                  -0.37,
+                  -0.414,
+                  48,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/airport-classic.jpg",
+                "map": "airport",
+                "pose": [
+                  17.82,
+                  12.53,
+                  -0.34,
+                  -0.404,
+                  49,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/airport-01-12.jpg",
+                "map": "airport-01",
+                "pose": [
+                  32.6499998758179,
+                  15.840000277775642,
+                  1.1503906487972573,
+                  -0.44,
+                  43,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/airport-03-12.jpg",
+                "map": "airport-03",
+                "pose": [
+                  3.04,
+                  16.17,
+                  1.05,
+                  -0.27,
+                  34,
+                  "Hoch",
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "theme": "tunnels",
+      "maps": [
+        {
+          "id": "tunnels-01",
+          "title": "Rücklauf",
+          "revision": "9a63fd7a80160316",
+          "modules": 168,
+          "placements": 761,
+          "inside": 761,
+          "models": {
+            "cage": 270,
+            "controller": 69,
+            "crate": 80,
+            "exit": 1,
+            "grille": 3,
+            "hosefeed": 23,
+            "hosereel": 23,
+            "junctionbox": 4,
+            "pipeclamp": 46,
+            "pipesleeve": 8,
+            "pump": 33,
+            "traverse": 168,
+            "valve": 33
+          },
+          "portals": 177,
+          "sameTypes": [
+            [
+              8,
+              9
+            ],
+            [
+              35,
+              36
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              49,
+              50
+            ],
+            [
+              78,
+              79
+            ],
+            [
+              80,
+              94
+            ],
+            [
+              93,
+              94
+            ],
+            [
+              95,
+              109
+            ],
+            [
+              96,
+              110
+            ],
+            [
+              100,
+              101
+            ],
+            [
+              112,
+              113
+            ],
+            [
+              115,
+              129
+            ],
+            [
+              120,
+              134
+            ],
+            [
+              130,
+              144
+            ],
+            [
+              132,
+              133
+            ],
+            [
+              143,
+              157
+            ],
+            [
+              144,
+              145
+            ],
+            [
+              148,
+              149
+            ],
+            [
+              148,
+              162
+            ],
+            [
+              149,
+              150
+            ],
+            [
+              151,
+              165
+            ],
+            [
+              164,
+              165
+            ]
+          ]
+        },
+        {
+          "id": "tunnels-02",
+          "title": "Druckkammer",
+          "revision": "7eeed3f8e96a0dcf",
+          "modules": 224,
+          "placements": 1036,
+          "inside": 1036,
+          "models": {
+            "cage": 356,
+            "controller": 82,
+            "crate": 120,
+            "exit": 1,
+            "grille": 4,
+            "hosefeed": 35,
+            "hosereel": 35,
+            "junctionbox": 5,
+            "pipeclamp": 70,
+            "pipesleeve": 12,
+            "pump": 46,
+            "traverse": 224,
+            "valve": 46
+          },
+          "portals": 236,
+          "sameTypes": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              19,
+              20
+            ],
+            [
+              23,
+              24
+            ],
+            [
+              37,
+              38
+            ],
+            [
+              39,
+              55
+            ],
+            [
+              44,
+              60
+            ],
+            [
+              51,
+              67
+            ],
+            [
+              60,
+              61
+            ],
+            [
+              63,
+              79
+            ],
+            [
+              65,
+              66
+            ],
+            [
+              66,
+              67
+            ],
+            [
+              70,
+              71
+            ],
+            [
+              106,
+              122
+            ],
+            [
+              112,
+              128
+            ],
+            [
+              122,
+              138
+            ],
+            [
+              128,
+              144
+            ],
+            [
+              130,
+              146
+            ],
+            [
+              141,
+              157
+            ],
+            [
+              154,
+              155
+            ],
+            [
+              174,
+              175
+            ],
+            [
+              177,
+              178
+            ],
+            [
+              179,
+              195
+            ],
+            [
+              195,
+              196
+            ]
+          ]
+        },
+        {
+          "id": "tunnels-03",
+          "title": "Unterstrom",
+          "revision": "38102a4db6acb23b",
+          "modules": 285,
+          "placements": 1296,
+          "inside": 1296,
+          "models": {
+            "cage": 451,
+            "controller": 98,
+            "crate": 168,
+            "exit": 1,
+            "grille": 5,
+            "hosefeed": 39,
+            "hosereel": 39,
+            "junctionbox": 6,
+            "pipeclamp": 78,
+            "pipesleeve": 16,
+            "pump": 55,
+            "traverse": 285,
+            "valve": 55
+          },
+          "portals": 300,
+          "sameTypes": [
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              24
+            ],
+            [
+              14,
+              33
+            ],
+            [
+              22,
+              41
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              27,
+              46
+            ],
+            [
+              28,
+              29
+            ],
+            [
+              46,
+              47
+            ],
+            [
+              54,
+              73
+            ],
+            [
+              58,
+              77
+            ],
+            [
+              60,
+              61
+            ],
+            [
+              68,
+              87
+            ],
+            [
+              74,
+              75
+            ],
+            [
+              74,
+              93
+            ],
+            [
+              75,
+              94
+            ],
+            [
+              92,
+              93
+            ],
+            [
+              103,
+              122
+            ],
+            [
+              106,
+              107
+            ],
+            [
+              108,
+              109
+            ],
+            [
+              109,
+              110
+            ],
+            [
+              111,
+              112
+            ],
+            [
+              118,
+              137
+            ],
+            [
+              129,
+              148
+            ],
+            [
+              141,
+              142
+            ],
+            [
+              147,
+              166
+            ],
+            [
+              149,
+              168
+            ],
+            [
+              160,
+              161
+            ],
+            [
+              176,
+              177
+            ],
+            [
+              185,
+              204
+            ],
+            [
+              192,
+              193
+            ],
+            [
+              195,
+              196
+            ],
+            [
+              227,
+              246
+            ],
+            [
+              234,
+              235
+            ],
+            [
+              244,
+              245
+            ],
+            [
+              245,
+              246
+            ],
+            [
+              255,
+              274
+            ],
+            [
+              260,
+              279
+            ]
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "priority": 1,
+          "type": "Ergänzung",
+          "title": "Geparkter Kettenzug über der Pumpe",
+          "place": "Tunnels 02 · Pumpenraum 101",
+          "count": "1 je Kampagnenkarte",
+          "effort": "Hoch",
+          "reason": "Zwei Pumpen stehen hier im selben Raum. Über der Maschine an der Ostwand ist Platz für eine kurze Laufschiene. Der Haken über dem blauen Motor hebt sich beim Eintritt vor der Betonwand ab.",
+          "proposal": "Zwei verschraubte Deckenplatten, ein stählerner I-Träger und eine ockergelbe Laufkatze. Die kurze Kette endet in einem gesicherten Lasthaken. Das seitliche Käfiglicht streift die Stahlkanten.",
+          "risk": "Schiene parallel zum Pumpensockel montieren. Haken auf 2,18 m parken. Mindestens 34 cm Abstand zur Pumpe und 51 cm zur Rohrtraverse lassen. Die Bedienseite bleibt frei.",
+          "map": "tunnels-02",
+          "pose": [
+            25.64,
+            38.04,
+            -1.84,
+            0.06,
+            56,
+            "Hoch",
+            1
+          ],
+          "point": [
+            44,
+            20
+          ],
+          "view": "../../Blender-Kandidaten.html#tunnels/geparkter-kettenzug-ueber-der-pumpe",
+          "baseline": {
+            "calls": 69,
+            "triangles": 403748
+          },
+          "preview": {
+            "type": "threejs-mockup",
+            "anchor": [
+              29,
+              3.35,
+              39,
+              -1.57079632679
+            ],
+            "bounds": [
+              [
+                28.838,
+                2.1802,
+                38
+              ],
+              [
+                29.162,
+                3.35,
+                40
+              ]
+            ]
+          },
+          "status": "implemented",
+          "implementation": {
+            "model": "hoist",
+            "triangles": 4984,
+            "instances": {
+              "tunnels-01": 1,
+              "tunnels-02": 1,
+              "tunnels-03": 1,
+              "tunnels": 0
+            },
+            "anchor": [
+              29,
+              3.35,
+              39,
+              -1.570796
+            ],
+            "views": [
+              {
+                "file": "../../ausbau6/tunnels-main.jpg",
+                "map": "tunnels-02",
+                "pose": [
+                  25.64,
+                  38.04,
+                  -1.84,
+                  0.06,
+                  56,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau6/tunnels-near.jpg",
+                "map": "tunnels-03",
+                "pose": [
+                  2.4,
+                  51.58,
+                  1.46,
+                  0.63,
+                  38,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau6/tunnels-bright.jpg",
+                "map": "tunnels-03",
+                "pose": [
+                  4.6,
+                  52.46,
+                  1.19,
+                  0.06,
+                  56,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau6/tunnels-detail.jpg",
+                "map": "tunnels-02",
+                "pose": [
+                  27.41,
+                  39.16,
+                  -1.24,
+                  0.56,
+                  48,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau6/tunnels-dark.jpg",
+                "map": "tunnels-01",
+                "pose": [
+                  68.5,
+                  26.68,
+                  1.98,
+                  0.54,
+                  48,
+                  "Hoch",
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "priority": 2,
+          "type": "Ersetzen",
+          "title": "Emailliertes Pumpenraumschild",
+          "place": "Tunnels 01 · Zugang zu Pumpenraum 68",
+          "count": "19 Zugänge insgesamt",
+          "effort": "Gering",
+          "reason": "Bei 11 von 19 Zugängen ragt der obere Rand der flachen Schilder in die Deckenrohre. Eine schmalere Emailletafel passt zwischen Rohr und Zarge. Die Raumnummer bleibt beim Anlaufen gut sichtbar.",
+          "proposal": "Gefalztes Trägerblech, abgerundeter Emaille-Rand, vier Schraubenköpfe und helle Schrift auf rotbraunem Grund. Dieselbe Tafel erhält je nach Raum eine eigene Nummer.",
+          "risk": "Die bisherige Textfläche ersetzen. Schildmitte auf 2,78 m, Höhe 24 cm. Zur Zarge bleiben 30 mm und zu den Leitungen 35 mm. Schrift bündig in die Vorderfläche legen.",
+          "map": "tunnels-01",
+          "pose": [
+            69,
+            33,
+            0,
+            0.24,
+            55,
+            "Hoch",
+            1
+          ],
+          "point": [
+            50,
+            36
+          ],
+          "view": "../../Blender-Kandidaten.html#tunnels/emailliertes-pumpenraumschild",
+          "baseline": {
+            "calls": 75,
+            "triangles": 292985
+          },
+          "status": "implemented",
+          "implementation": {
+            "model": "pumpsign",
+            "triangles": 624,
+            "instances": {
+              "tunnels-01": 6,
+              "tunnels-02": 6,
+              "tunnels-03": 7,
+              "tunnels": 2
+            },
+            "anchor": [
+              69,
+              2.78,
+              30.1,
+              0
+            ],
+            "views": [
+              {
+                "file": "../../ausbau7/tunnels-main.jpg",
+                "map": "tunnels-01",
+                "pose": [
+                  69,
+                  33,
+                  0,
+                  0.24,
+                  55,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/tunnels-detail.jpg",
+                "map": "tunnels-01",
+                "pose": [
+                  68.75,
+                  31.76,
+                  -0.13,
+                  0.6,
+                  43,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/tunnels-side.jpg",
+                "map": "tunnels-02",
+                "pose": [
+                  21,
+                  39,
+                  -1.57,
+                  0.32,
+                  48,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/tunnels-shadow.jpg",
+                "map": "tunnels-02",
+                "pose": [
+                  87,
+                  45.4,
+                  3.141592653589793,
+                  0.3,
+                  48,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/tunnels-third.jpg",
+                "map": "tunnels-03",
+                "pose": [
+                  3,
+                  57,
+                  0,
+                  0.32,
+                  50,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/tunnels-02-classic.jpg",
+                "map": "tunnels",
+                "pose": [
+                  19.96,
+                  16.3,
+                  0,
+                  0.1,
+                  60,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau7/tunnels-03-classic.jpg",
+                "map": "tunnels",
+                "pose": [
+                  20.9,
+                  28.32,
+                  1.5707963267948966,
+                  0.1,
+                  58,
+                  "Hoch",
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "priority": 3,
+          "type": "Ergänzung",
+          "title": "Gesperrte Steigleiter mit Deckenluke",
+          "place": "Tunnels 01 · Abzweig 143",
+          "count": "1 je Kampagnenkarte",
+          "effort": "Mittel",
+          "reason": "Gegenüber dem westlichen Zugang stehen nur Beton und eine Käfigleuchte. Ein schmaler Aufstieg neben der Lampe macht den Abzweig aus beiden Laufrichtungen wiedererkennbar.",
+          "proposal": "Verzinkte Holme mit geriffelten Sprossen, angeschraubte Wandfüße und eine geschlossene Luke am oberen Ende. Ein verriegeltes Sperrblech verdeckt die unteren Sprossen.",
+          "risk": "Auf eine durchgehende Wand begrenzen. 18 cm Ausladung, 75 cm freier Raum davor. Deckenleiste und Rohre aussparen. Luke dunkel und ohne Leuchtsignal halten.",
+          "map": "tunnels-01",
+          "pose": [
+            20.4,
+            62.15,
+            -1.47,
+            0.12,
+            63,
+            "Hoch",
+            1
+          ],
+          "point": [
+            48,
+            56
+          ],
+          "view": "../../Blender-Kandidaten.html#tunnels/gesperrte-steigleiter-mit-deckenluke",
+          "baseline": {
+            "calls": 65,
+            "triangles": 297674
+          },
+          "status": "implemented",
+          "implementation": {
+            "model": "ladder",
+            "triangles": 2388,
+            "instances": {
+              "tunnels-01": 1,
+              "tunnels-02": 1,
+              "tunnels-03": 1,
+              "tunnels": 0
+            },
+            "anchor": [
+              23.9,
+              0.42,
+              61.64,
+              -1.570796
+            ],
+            "views": [
+              {
+                "file": "../../ausbau8/tunnels-main.jpg",
+                "map": "tunnels-01",
+                "pose": [
+                  20.4,
+                  62.15,
+                  -1.47,
+                  0.12,
+                  63,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau8/tunnels-hatch.jpg",
+                "map": "tunnels-01",
+                "pose": [
+                  22.08,
+                  61.97,
+                  -1.39,
+                  0.84,
+                  56,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau8/tunnels-lock.jpg",
+                "map": "tunnels-01",
+                "pose": [
+                  22.96,
+                  61.97,
+                  -1.233,
+                  -0.28,
+                  37,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau8/tunnels-low.jpg",
+                "map": "tunnels-01",
+                "pose": [
+                  22.03,
+                  61.07,
+                  -1.866,
+                  0.14,
+                  60,
+                  "Sparsam",
+                  1,
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau8/tunnels-02.jpg",
+                "map": "tunnels-02",
+                "pose": [
+                  81.65000015359341,
+                  73.17000116012191,
+                  1.702424853097356,
+                  0.12,
+                  63,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau8/tunnels-03.jpg",
+                "map": "tunnels-03",
+                "pose": [
+                  14.35000015359379,
+                  26.110001160121858,
+                  -1.4391671469026441,
+                  0.12,
+                  63,
+                  "Hoch",
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "priority": 4,
+          "type": "Ergänzung",
+          "title": "Kabeltrommel auf der Wartungskiste",
+          "place": "Tunnels 03 · Kiste in Raum 125",
+          "count": "2–3 je Kampagnenkarte",
+          "effort": "Mittel",
+          "reason": "Die 368 Wartungskisten der Kampagne haben gleichförmige Deckel. Eine einzelne Trommel im Streiflicht deutet unterbrochene Wartungsarbeiten an. Die Maschine im Nachbarraum bleibt sichtbar.",
+          "proposal": "Dunkler Rohrbügel auf vier Gummifüßen. Aufgerolltes orangefarbenes Kabel, versenkte Steckdosen und ein eingeklipster Stecker geben der runden Silhouette Tiefe.",
+          "risk": "Vier Auflagepunkte bei 1,0985 m liegen auf den Deckelsicken. Der bisherige Deckelanker läge 21,5 mm zu hoch. Kein loses Kabel im Gang und keine Stapelung über der Trommel.",
+          "map": "tunnels-03",
+          "pose": [
+            70.53,
+            39.12,
+            -0.2,
+            -0.26,
+            52,
+            "Hoch",
+            1
+          ],
+          "point": [
+            50,
+            38
+          ],
+          "view": "../../Blender-Kandidaten.html#tunnels/kabeltrommel-auf-der-wartungskiste",
+          "baseline": {
+            "calls": 67,
+            "triangles": 254136
+          },
+          "status": "implemented",
+          "implementation": {
+            "model": "cablereel",
+            "triangles": 2194,
+            "instances": {
+              "tunnels-01": 2,
+              "tunnels-02": 3,
+              "tunnels-03": 3,
+              "tunnels": 0
+            },
+            "anchor": [
+              70.9725,
+              1.0985,
+              36.94,
+              0
+            ],
+            "views": [
+              {
+                "file": "../../ausbau9/tunnels-main.jpg",
+                "map": "tunnels-03",
+                "pose": [
+                  70.53,
+                  39.12,
+                  -0.2,
+                  -0.26,
+                  52,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/tunnels-coil.jpg",
+                "map": "tunnels-03",
+                "pose": [
+                  71.5425,
+                  37.96,
+                  0.50959,
+                  -0.27,
+                  34,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/tunnels-side.jpg",
+                "map": "tunnels-03",
+                "pose": [
+                  69.85,
+                  37.79,
+                  -0.935,
+                  -0.217,
+                  38,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/tunnels-02-125.jpg",
+                "map": "tunnels-02",
+                "pose": [
+                  80.43,
+                  46.04,
+                  3.65118,
+                  -0.27,
+                  34,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/tunnels-feet.jpg",
+                "map": "tunnels-03",
+                "pose": [
+                  70.56,
+                  38.26,
+                  -0.29,
+                  0.19,
+                  39,
+                  "Hoch",
+                  1,
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/tunnels-face.jpg",
+                "map": "tunnels-03",
+                "pose": [
+                  70.96,
+                  38.12,
+                  -0.017,
+                  -0.273,
+                  34,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/tunnels-01-94.jpg",
+                "map": "tunnels-01",
+                "pose": [
+                  62.66999944574369,
+                  39.46000011431547,
+                  3.344990888725354,
+                  -0.19,
+                  42,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/tunnels-01-69.jpg",
+                "map": "tunnels-01",
+                "pose": [
+                  81.4600001078424,
+                  27.330000522871817,
+                  -1.367398111274646,
+                  -0.19,
+                  42,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/tunnels-02-96.jpg",
+                "map": "tunnels-02",
+                "pose": [
+                  3.460000107842401,
+                  37.357500522871824,
+                  -1.367398111274646,
+                  -0.19,
+                  42,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/tunnels-02-65.jpg",
+                "map": "tunnels-02",
+                "pose": [
+                  8.540000107842232,
+                  26.67000052287185,
+                  1.774193888725354,
+                  -0.19,
+                  42,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/tunnels-03-203.jpg",
+                "map": "tunnels-03",
+                "pose": [
+                  81.4600001078424,
+                  63.33000052287182,
+                  -1.367398111274646,
+                  -0.19,
+                  42,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau9/tunnels-03-252.jpg",
+                "map": "tunnels-03",
+                "pose": [
+                  33.460000107842404,
+                  81.33000052287181,
+                  -1.367398111274646,
+                  -0.19,
+                  42,
+                  "Hoch",
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "priority": 5,
+          "type": "Ergänzung",
+          "title": "Faltenbalg am Deckenrohr",
+          "place": "Tunnels 03 · Rohrstrang in Raum 137",
+          "count": "2–4 je Kampagnenkarte",
+          "effort": "Mittel",
+          "reason": "Vier gerade Leitungen verlaufen durch alle 677 Raumfelder. Ein kurzer Kompensator gibt den grauen Rohren an ausgewählten Stellen eine feinere Kontur im Lampenlicht.",
+          "proposal": "Zwei geflanschte Endringe um einen Edelstahlbalg mit sechs Wellen. Zwei Zuganker mit gekonterten Muttern fangen glatte Reflexe zwischen den dunklen Falten ein.",
+          "risk": "Auf das äußere graue Rohr mit 25 cm Durchmesser setzen. Maximal 33 cm Außendurchmesser lassen 8 cm zur Nachbarleitung. Traverse, Durchführungen und Rohrenden freihalten.",
+          "map": "tunnels-03",
+          "pose": [
+            27.15,
+            47.2,
+            -0.15,
+            0.42,
+            56,
+            "Hoch",
+            1
+          ],
+          "point": [
+            53,
+            52
+          ],
+          "view": "../../Blender-Kandidaten.html#tunnels/faltenbalg-am-deckenrohr",
+          "baseline": {
+            "calls": 54,
+            "triangles": 269588
+          },
+          "status": "implemented",
+          "implementation": {
+            "model": "bellows",
+            "triangles": 1488,
+            "instances": {
+              "tunnels-01": 2,
+              "tunnels-02": 3,
+              "tunnels-03": 4,
+              "tunnels": 1
+            },
+            "anchor": [
+              27.875,
+              3.06,
+              43.9,
+              0
+            ],
+            "views": [
+              {
+                "file": "../../ausbau10/tunnels-main.jpg",
+                "map": "tunnels-03",
+                "pose": [
+                  27.15,
+                  47.2,
+                  -0.15,
+                  0.42,
+                  56,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/tunnels-near.jpg",
+                "map": "tunnels-03",
+                "pose": [
+                  28.925,
+                  44.36,
+                  1.1579,
+                  0.8985,
+                  28,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/tunnels-side.jpg",
+                "map": "tunnels-03",
+                "pose": [
+                  26.63,
+                  44.04,
+                  -1.45,
+                  0.86,
+                  39,
+                  "Hoch",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/tunnels-classic.jpg",
+                "map": "tunnels",
+                "pose": [
+                  22.05,
+                  24.005,
+                  1.1579,
+                  0.9217,
+                  28,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/tunnels-01-97.jpg",
+                "map": "tunnels-01",
+                "pose": [
+                  82.735,
+                  38.839999999999996,
+                  0.7409829481505374,
+                  0.892,
+                  42,
+                  "Ultra",
+                  1
+                ]
+              },
+              {
+                "file": "../../ausbau10/tunnels-02-161.jpg",
+                "map": "tunnels-02",
+                "pose": [
+                  10.9,
+                  61.1,
+                  2.249,
+                  0.82,
+                  35,
+                  "Ultra",
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "inventory": {
+    "models": 54,
+    "campaignModels": 47,
+    "absentFromCampaign": [
+      "sign",
+      "drain",
+      "shaft",
+      "partition",
+      "cornerguard",
+      "condensate",
+      "upperclamp"
+    ]
+  }
+}

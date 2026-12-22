@@ -1,5 +1,9 @@
 # RESTLICHT · Ausgestaltung der Welten
 
+**Aurora Borealis** · [Wasserspender, Durchsagemikrofon und Faltenbalg](../ausbau10/README.md) · [Stechuhr, Fluggasttreppe und Kabeltrommel](../ausbau9/README.md) · [Gelenkleuchte, Kabinenkoffer und Steigleiter](../ausbau8/README.md) · [Garderobe, Schließfächer und Emailletafeln](../ausbau7/README.md) · [Archivkartons, Fallblattuhr und Kettenzug](../ausbau6/README.md) · [Alle 15 Modelle im Spiel](aurora/README.md) · [Interaktive Auswahl](../Blender-Kandidaten.html)
+
+## Abgeschlossene erste Runde
+
 [Interaktiven Bildvergleich öffnen](index.html) · [Airport](Airport.md) · [Office](Office.md) · [Tunnels](Tunnels.md) · [Vorhandene Blender-Modelle](../Blender-Kandidaten.html)
 
 **Stand nach der Prüfung.** Alle 13 Blender-Vorschläge sind umgesetzt. Den Abschluss bildet die [Lautsprecherzeile am Flughafen](index.html#airport/7) mit [13 Einbauorten](../ausbau5/README.md). Der [vorige Bildvergleich](../ausbau4/README.md) zeigt 18 Markierungsleuchten, sieben Aktenvernichter und zehn Doppelschellen. Die oberen Wandrohrpaare gibt es nur im Tunnels-Klassiker.

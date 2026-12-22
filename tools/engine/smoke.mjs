@@ -13,9 +13,16 @@ try {
  const click=a=>p.locator('[data-act="'+a+'"]').first().click()
  const screen=s=>p.waitForSelector('#ui[data-screen="'+s+'"]')
  await click('classics')
+ // The first WebGL frame can take longer on software-rendered CI runners.
+ // Keep the 15 s interaction timeout for every subsequent screen change.
+ const started=performance.now()
  await click('level0')
+ await p.waitForFunction(
+   ()=>window.last?.id==='office' && document.querySelector('#ui[data-screen="play"] .run') !== null,
+   undefined, {timeout:45000}
+ )
  await screen('play')
- await p.waitForFunction(()=>window.last)
+ console.log('Office · erster Spielframe nach',Math.round(performance.now()-started),'ms')
  const start=await p.evaluate(()=>{window.canvas=document.querySelector('#world');return window.last.pose})
  await p.keyboard.press('m')
  await screen('map')

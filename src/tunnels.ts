@@ -147,8 +147,15 @@ export function buildTunnels(level: Level) {
       k.model('crate', x, 0, z, z > level.depth - 1.2 ? Math.PI : yaw)
     }
   }
-  k.label('P – 03', 18.126, 1.73, 28.32, 1.25, 0.38, half, '#332d23', '#f9b350', 0.81)
-  k.label('02    /    PUMPEN', 19.96, 1.8, 13.118, 2.26, 0.36, 0, '#38352e', '#ffca73', 0.82)
+  // Both signs sit 90 mm below the cage lights and above the return pipe.
+  const signs: [number[], string][] = [
+    [[19.96, 13, 0], 'classic/02'],
+    [[18, 28.32, half], 'classic/03'],
+  ]
+  for (const [location, variant] of signs) {
+    for (const [x, z, yaw] of wallMounts(level, [location], 0.83))
+      k.model('pumpsign', x, 1.67, z, yaw, variant)
+  }
   shaft(k)
   return k
 }

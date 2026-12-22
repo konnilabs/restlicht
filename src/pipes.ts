@@ -243,6 +243,8 @@ function overhead(k: Kit) {
     // The supply lines turn up into ceiling penetrations at both ends.
     run(k, [at(ends[0], h), at(ends[0], height), at(ends[1], height), at(ends[1], h)], 0.125, steel, 0.218, false)
   }
+  // Halfway between the two adjacent hangers on the outer supply line.
+  k.model('bellows', centers[3], height, 23.545)
   // Each pair shares one plate. Its 64 mm lip ends 8 mm before the elbow.
   for (let i = 0; i < centers.length; i += 2) {
     const x = (centers[i] + centers[i + 1]) / 2

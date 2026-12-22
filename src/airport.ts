@@ -3,6 +3,7 @@ import { airportLights } from './classicLamps'
 import { parkedTug } from './tug'
 import { terminalArt } from './wayfinding'
 import { gateplates } from './gateplates'
+import { gatemicMount } from './gatemicMount'
 import { baggageSizer } from './sizer'
 import { base } from './architecture'
 import { lamp } from './light'
@@ -46,6 +47,8 @@ export function buildAirport(level: Level) {
     }
     if (kind === 'counter') {
       k.model('counter', x, 0, z, yaw)
+      const mic = gatemicMount({ x, z, yaw })
+      k.model('gatemic', mic.x, mic.y, mic.z, yaw)
       // Printed insert, 2 mm in front of the status anchor.
       k.picture(closedSign(), x + Math.sin(yaw) * 0.48, 0.581, z + Math.cos(yaw) * 0.48, 1.28, 0.32, yaw, 0.87)
     }

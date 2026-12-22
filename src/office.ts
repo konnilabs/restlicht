@@ -1,4 +1,5 @@
 import { officeLights } from './classicLamps'
+import { archiveMount } from './archiveMount'
 import { Mesh, MeshBasicMaterial, PlaneGeometry, SpotLight } from 'three'
 import type { Level } from './types'
 import { random } from './levels'
@@ -115,6 +116,9 @@ export function buildOffice(level: Level) {
       // A shared phone on alternating sides of the two-desk rows.
       const row = Math.floor(deskIndex / 2)
       if (deskIndex % 2 === row % 2) k.model('phone', x, 0.79, z - 0.12, Math.PI)
+      // Leave over 7 cm between the weighted foot and the centre partition clamp.
+      if (deskIndex === 1 || deskIndex === 2 || deskIndex === 7)
+        k.model('tasklamp', x, 0.79, z + 0.215, Math.PI)
       deskIndex++
       for (const s of [-1, 1]) {
         k.model('pedestal', x + s * 1.16, 0, z - 0.06, Math.PI)
@@ -131,6 +135,11 @@ export function buildOffice(level: Level) {
       const archive = z < 8,
         c = Math.cos(yaw),
         s = Math.sin(yaw)
+      // Keep the wall lettering above the archive cabinet unobstructed.
+      if (!archive) {
+        const mount = archiveMount({ x, z, yaw })
+        k.model('archivebox', mount.x, 2, mount.z, yaw)
+      }
       // Printed cards sit 2 mm in front of card1…card3, behind the steel lips.
       for (let i = 0; i < 3; i++) {
         const u = 0.181 + (i - 1) * 0.792
@@ -169,5 +178,9 @@ export function buildOffice(level: Level) {
   notepads(k, pads)
   mugs(k, cups)
   serviceDoors(k)
+  // Same 20 cm trim clearance as the campaign, beside the west service doors.
+  k.model('coatrack', 3.925, 0.85, 12.9, Math.PI)
+  // The east pair has an unobstructed wall beside the first door at X=16.9.
+  k.model('timeclock', 15.82, 1.16, 12.9, Math.PI)
   return k
 }

@@ -13,6 +13,7 @@ import {
 } from '@engine/storage'
 import { Progress, fileFormat } from '../src/storage'
 import { levels } from '../src/levels'
+import catalog from '../public/levels/index.json'
 import { scoreKey } from '../src/sim'
 import { settingsKey } from '../src/options'
 import type { Options } from '../src/types'
@@ -157,6 +158,25 @@ describe('portable RESTLICHT files', () => {
     expect(reload.best(entry)).toBe(67000)
     expect(decodeSave(fileFormat, await reload.exportFile()).settings).toMatchObject({ fov: 75, bob: 41 })
     expect(old[scoreKey(entry)]).toBe('88000')
+  })
+
+  it('keeps the previous Office record separate after placing the cooler', async () => {
+    const current = catalog.levels.find((row) => row.id === entry.id)! as CatalogEntry
+    const store = new MemoryStore()
+    const old = await player(store)
+    await old.confirm(await old.preview(bytes(48000)), false)
+    const game = await player(store)
+    await game.levels([current])
+    expect(game.best(current)).toBeNull()
+    const update = encodeSave(fileFormat, {
+      settings: {},
+      bestTimes: [{ ...campaign, revision: current.revision, timeMs: 53000 }],
+    })
+    await game.confirm(await game.preview(update), false)
+    const restart = await player(store)
+    await restart.levels([current])
+    expect(restart.best(entry)).toBe(48000)
+    expect(restart.best(current)).toBe(53000)
   })
 
   it('transfers through a JSON-only host, accepts selected settings and keeps better times', async () => {
